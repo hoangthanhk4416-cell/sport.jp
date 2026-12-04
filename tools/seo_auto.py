@@ -88,6 +88,11 @@ def generate_sitemap(html_files):
     
     urls = []
     for filepath, rel_path in html_files:
+        with open(filepath, encoding='utf-8') as source:
+            head = BeautifulSoup(source.read(), 'lxml').head
+        robots = head.find('meta', attrs={'name': 'robots'}) if head else None
+        if robots and 'noindex' in robots.get('content', '').lower():
+            continue
         url, priority = get_url_and_priority(rel_path)
         lastmod = get_file_mod_time(filepath)
         urls.append({

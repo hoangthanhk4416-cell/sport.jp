@@ -211,12 +211,14 @@ JERSEY_NAMES_MAP = {
 
 def product_name(product):
     pid = str(product.get("id") or "")
-    if pid in JERSEY_NAMES_MAP:
+    if not product.get("orderByInquiry") and pid in JERSEY_NAMES_MAP:
         return JERSEY_NAMES_MAP[pid]
     return str(product.get("name") or pid or "TEAMSPIRIT-JP 商品")
 
 
 def product_description(product):
+    if product.get("orderByInquiry"):
+        return str(product.get("description") or product_name(product))
     name = product_name(product)
     return f"{name}のカスタムオーダーサッカーユニフォーム。上下セット4,800円（定価9,600円・50%OFF/パンツ・背番号・チーム名・ロゴ昇華プリント代すべて込み）。シャツ単品3,500円。1枚から全国注文OK！LINEで簡単デザイン相談受付中。" 
 
@@ -290,10 +292,38 @@ def page(title, description, canonical_path, body, schema, site, robots="index, 
 def product_card(product):
     slug = slugify(product.get("id"))
     image = escape(product.get("image") or "", quote=True)
-    return f"""<article class=\"product-card\"><a href=\"/products/{slug}/\"><img src=\"{image}\" width=\"900\" height=\"900\" loading=\"lazy\" decoding=\"async\" alt=\"{escape(product_name(product), quote=True)}\"><h2>{escape(product_name(product))}</h2>{price_markup(product, 'card-pricing')}</a></article>"""
+    pricing = '<p class="catalog-inquiry">価格・ご注文のご相談</p>' if product.get("orderByInquiry") else price_markup(product, 'card-pricing')
+    return f"""<article class=\"product-card\"><a href=\"/products/{slug}/\"><img src=\"{image}\" width=\"900\" height=\"900\" loading=\"lazy\" decoding=\"async\" alt=\"{escape(product_name(product), quote=True)}\"><h2>{escape(product_name(product))}</h2>{pricing}</a></article>"""
+
+
+def inquiry_product_page(product, site):
+    path = f"/products/{slugify(product['id'])}/"
+    name = product_name(product)
+    description = product_description(product)
+    images = list(dict.fromkeys([product["image"], *(product.get("gallery") or [])]))
+    pictures = "".join(
+        f'<img src="{escape(src, quote=True)}" width="900" height="900" '
+        f'loading="{"eager" if i == 0 else "lazy"}" decoding="async" alt="{escape(name, quote=True)} 商品画像 {i + 1}">'
+        for i, src in enumerate(images)
+    )
+    line = escape(product.get("lineLink") or site.get("defaultLINELink") or "/pages/line/", quote=True)
+    instagram = escape(product.get("instagramLink") or site.get("defaultInstagramLink") or "/contact/", quote=True)
+    category = product["category"]
+    body = f'''<nav class="breadcrumbs" aria-label="現在位置"><a href="/">ホーム</a> / <a href="/collections/{category}/">{escape(COLLECTIONS[category][0])}</a> / {escape(name)}</nav>
+<div class="catalog-detail"><div class="catalog-photos">{pictures}</div><section class="product-info">
+<h1>{escape(name)}</h1><p>{escape(description)}</p><p>品番 <strong>{escape(product['id'].upper())}</strong></p>
+<p>価格、サイズ、納期はご注文前にご案内します。お問い合わせ時に品番とご希望の数量をお知らせください。</p>
+<div class="catalog-order"><a href="{line}" target="_blank" rel="noopener">LINEで注文</a><a href="{instagram}" target="_blank" rel="noopener">Instagramで注文</a></div>
+</section></div>'''
+    schema = {"@context": "https://schema.org", "@type": "Product", "brand": {"@type": "Brand", "name": BRAND},
+              "name": name, "description": description, "sku": product["id"], "image": [absolute_url(src) for src in images]}
+    return path, page(f"{name} | TEAMSPIRIT-JP", description, path, body, schema, site,
+                      extra_head='<link rel="stylesheet" href="/assets/catalog.css">')
 
 
 def product_page(product, site):
+    if product.get("orderByInquiry"):
+        return inquiry_product_page(product, site)
     slug = slugify(product.get("id"))
     path = f"/products/{slug}/"
     name = product_name(product)
@@ -895,20 +925,33 @@ if(sizeCard){
 
 
 COLLECTIONS = {
-    "all-products": ("全商品", "TEAMSPIRIT-JPのカスタムサッカーユニフォームと団体チームウェアをご覧ください。"),
+    "all-products": ("全商品", "競技別のカスタムユニフォームやチームウェアをご覧ください。"),
+    "football": ("サッカー", "サッカーチームやクラブ向けの団体ユニフォームをご覧ください。"),
+    "volleyball": ("バレーボール", "バレーボールチーム向けのユニフォーム一覧です。"),
+    "basketball": ("バスケットボール", "バスケットボールチーム向けのゲームウェアをご覧ください。"),
+    "badminton": ("バドミントン", "バドミントンのクラブやチーム向けのウェアをご覧ください。"),
+    "pickleball": ("ピックルボール", "ピックルボールのクラブやグループ向けのウェアをご覧ください。"),
+    "kids": ("キッズ", "ジュニアチーム向けのユニフォームをご覧ください。"),
+    "halfzip": ("ハーフジップ", "トレーニングや移動時に着用するジップ付きチームウェアをご覧ください。"),
     "custom": ("カスタムユニフォーム", "チームロゴ、カラー、背番号を反映できるカスタムユニフォームです。"),
-    "football": ("サッカーウェア", "サッカーチームやクラブ向けの団体ユニフォームをご覧ください。"),
     "accessory": ("アクセサリー", "チーム活動やトレーニングに必要なスポーツアクセサリーです。"),
     "uniform": ("ユニフォーム", "団体注文に対応するユニフォーム商品一覧です。"),
-    "halfzip": ("ハーフジップ", "トレーニングや移動に適したハーフジップ商品一覧です。"),
-    "trackjacket": ("トラックジャケット", "団体チームウェアとして製作できるトラックジャケットです。"),
-    "windbreaker": ("ウィンドブレーカー", "チーム向けにカスタム製作できるウィンドブレーカーです。"),
     "paddedvest": ("中綿ベスト", "冬季チームウェア用の中綿ベスト商品一覧です。"),
 }
+CATALOG_TABS = tuple(COLLECTIONS)[:8]
+MERGED_COLLECTIONS = {"trackjacket": "halfzip", "windbreaker": "halfzip"}
+
+
+def merged_collection_page(destination):
+    target = f"/collections/{destination}/"
+    label = COLLECTIONS[destination][0]
+    return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{SITE_URL}{target}"><meta http-equiv="refresh" content="0;url={target}"><title>{label} | TEAMSPIRIT-JP</title></head><body><a href="{target}">{label}を見る</a></body></html>'''
 
 
 def products_for_collection(products, slug):
     if slug == "all-products": return products
+    if slug == "halfzip":
+        return [p for p in products if p.get("category") in {"halfzip", *MERGED_COLLECTIONS}]
     exact = [p for p in products if slug in (p.get("collections") or []) or p.get("category") == slug]
     if exact: return exact
     if slug in ("custom", "football", "uniform"): return [p for p in products if p.get("category") in ("custom", "professional")]
@@ -921,8 +964,12 @@ def collection_page(slug, products, site):
     selected = products_for_collection(products, slug)
     cards = "".join(product_card(p) for p in selected) or '<p class="empty">このカテゴリーには公開中の商品がありません。</p>'
     path = f"/collections/{slug}/"
-    tabs = "".join(f'<a class="chip{(" active" if s == slug else "")}" href="/collections/{s}/">{escape(v[0])}</a>' for s,v in COLLECTIONS.items())
-    body = f'<nav class="breadcrumbs" aria-label="現在位置"><a href="/">ホーム</a> / <a href="/collections/all-products/">カテゴリー</a> / {escape(label)}</nav><section class="page-heading"><p class="eyebrow">TEAMSPIRIT-JP COLLECTION</p><h1>{escape(label)}</h1><p>{escape(description)}</p></section><nav class="chips" aria-label="商品カテゴリー">{tabs}</nav><section class="product-grid">{cards}</section>'
+    tabs = "".join(
+        '<a class="chip active" aria-current="page" href="/collections/{0}/">{1}</a>'.format(s, escape(COLLECTIONS[s][0]))
+        if s == slug else '<a class="chip" href="/collections/{0}/">{1}</a>'.format(s, escape(COLLECTIONS[s][0]))
+        for s in CATALOG_TABS
+    )
+    body = f'<nav class="breadcrumbs" aria-label="現在位置"><a href="/">ホーム</a> / <a href="/collections/all-products/">カテゴリー</a> / {escape(label)}</nav><section class="page-heading"><h1>{escape(label)}</h1><p>{escape(description)}</p></section><nav class="chips catalog-tabs" aria-label="商品カテゴリー">{tabs}</nav><section class="product-grid">{cards}</section>'
     
     collection_schema = {
         "@type": "CollectionPage",
@@ -965,9 +1012,9 @@ def collection_page(slug, products, site):
         "@context": "https://schema.org",
         "@graph": [collection_schema, breadcrumb_schema],
     }
-    page_title = f"{label} | カスタムサッカーユニフォーム・チームオーダー | TEAMSPIRIT-JP"
-    meta_desc = f"{description} 1枚から上下セット4,800円（定価9,600円・パンツ＆昇華プリント代込み）。全国対応・LINEで簡単相談。"
-    return path, page(page_title, meta_desc, path, body, schema, site)
+    page_title = f"{label} | チームユニフォーム | TEAMSPIRIT-JP"
+    return path, page(page_title, description, path, body, schema, site,
+                      extra_head='<link rel="stylesheet" href="/assets/catalog.css">')
 
 
 BUSINESS_PAGES = {
@@ -1079,6 +1126,8 @@ def generate_seo_pages(site_root: Path, site: dict):
     # 2. Collection Pages
     for slug in COLLECTIONS:
         outputs.append(collection_page(slug, products, site))
+    for slug, destination in MERGED_COLLECTIONS.items():
+        outputs.append((f"/collections/{slug}/", merged_collection_page(destination)))
         
     # 3. Business & Content Pages
     for slug, item in BUSINESS_PAGES.items():
@@ -1131,7 +1180,7 @@ def generate_seo_pages(site_root: Path, site: dict):
             xml.append('    <image:image>')
             xml.append(f'      <image:loc>{escape(p_img)}</image:loc>')
             xml.append(f'      <image:title>{escape(p_name)}</image:title>')
-            xml.append(f'      <image:caption>{escape(p_name)} - オーダーサッカーユニフォーム上下セット4,800円</image:caption>')
+            xml.append(f'      <image:caption>{escape(p_name)}</image:caption>')
             xml.append('    </image:image>')
         xml.append('  </url>')
         
