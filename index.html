@@ -9487,7 +9487,10 @@ ${sportCatalogSection()}
  const productMatch=location.hash.match(/product\/(.+)/),categoryMatch=location.hash.match(/category\/([^/?]+)/);
  if(productMatch && data.products.some(product=>product.id===productMatch[1]&&product.orderByInquiry)){openProduct(productMatch[1]);return}
  if(categoryMatch && ["trackjacket","windbreaker"].includes(categoryMatch[1])){openCategory("halfzip");return}
- productMatch?detail(productMatch[1]):categoryMatch?categoryPage(categoryMatch[1]):home();if(productMatch)renderProductReviews(productBy(productMatch[1]));applyNoticeMode();updateCartCount();window.scrollTo(0,0);
+ productMatch?detail(productMatch[1]):categoryMatch?categoryPage(categoryMatch[1]):home();if(productMatch)renderProductReviews(productBy(productMatch[1]));applyNoticeMode();updateCartCount();
+ if(location.hash==="#sport-catalog"){
+   requestAnimationFrame(()=>document.getElementById("sport-catalog")?.scrollIntoView({block:"start"}));
+ }else window.scrollTo(0,0);
  if(!window.SITE_DATA && !document.querySelector(".edit-page-link")){
  const a=document.createElement("a");
  a.className="edit-page-link";
