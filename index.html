@@ -1535,7 +1535,7 @@ html[data-theme="night"] .sim-feature-item p {
   }
 }
 
-</style><link rel="stylesheet" href="/assets/catalog.css"></head>
+</style><link rel="stylesheet" href="/assets/sport-catalog.css?v=1"></head>
 <body>
 <noscript><main class="wrap section"><h1>オーダーサッカーユニフォーム・チームウェア | TEAMSPIRIT-jp</h1><p>TEAMSPIRIT-jpは、サッカーユニフォームやチームウェアのオーダーメイド制作を承ります。</p><p>商品一覧とご注文案内をご利用いただくには、ブラウザーのJavaScriptを有効にしてください。</p></main></noscript>
 <div id="app"><section class="benefits-strip" aria-label="TEAMSPIRIT-JPの特徴"><h1 class="visually-hidden">オーダーサッカーユニフォーム・チームウェア | TEAMSPIRIT-jp</h1><p class="visually-hidden">サッカーユニフォームや団体チームウェアを、ご希望のデザインでオーダーメイド制作します。 デザイン・カラー・フォントのご相談からご注文まで、LINEまたはInstagramでお気軽にお問い合わせください。</p><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8 8 12 3 24l8 4 3-6v18h20V22l3 6 8-4-5-12-8-4c-2 4-14 4-16 0Z"/><path d="M18 8c1 5 11 5 12 0M14 20v20M34 20v20"/></svg></span><div class="benefit-copy"><strong>専門メーカー</strong><p>スポーツ用品カスタムのプロフェッショナル</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 5h25v35H9z"/><path d="M15 13h13M15 20h13M15 27h8M29 33l4 4 8-10"/></svg></span><div class="benefit-copy"><strong>ご注文は1枚から</strong><p>99%以上の商品を1枚からご注文いただけます</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24 24 5h15l4 4v15L24 43Z"/><circle cx="34" cy="14" r="3"/><path d="m17 30 13-13M19 19h.1M29 30h.1"/></svg></span><div class="benefit-copy"><strong>業界最安値</strong><p>最高品質の商品を適正価格でご提供します</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 13h27v22H3zM30 21h8l7 8v6H30z"/><path d="M8 19h13M5 24h13M2 29h13"/><circle cx="13" cy="37" r="4"/><circle cx="38" cy="37" r="4"/></svg></span><div class="benefit-copy"><strong>最短納期</strong><p>業界最速クラスの製造スピード</p></div></article></section></div>
@@ -8902,6 +8902,7 @@ html[data-theme="night"] .sim-feature-item p {
     ]
   }
 };</script>
+<script src="/assets/sport-catalog.js?v=1"></script>
 <script>(async function(){
  document.title="オーダーサッカーユニフォーム・チームウェア | TEAMSPIRIT-jp";
  const $=s=>document.querySelector(s);
@@ -9000,14 +9001,42 @@ html[data-theme="night"] .sim-feature-item p {
  : product.category===slug||(Array.isArray(product.collections)&&product.collections.includes(slug))
  ));
  }
- function sportCatalogLinks(){
- return productCollections.map(([slug,label])=>{
- const product=productsForCollection(slug)[0];
- const preview=product
- ? `<img src="${attr(product.image)}" width="116" height="86" alt="" loading="lazy" decoding="async">`
- : '<span class="catalog-empty-image" aria-hidden="true"></span>';
- return `<a href="/collections/${slug}/">${preview}<span>${label}</span></a>`;
- }).join("");
+ const sportIcons={football:"⚽",volleyball:"🏐",basketball:"🏀",badminton:"🏸",pickleball:"🏓",kids:"👕",halfzip:"🧥"};
+ let sportCatalogController;
+
+ function sportCatalogSection(){
+ const categories=productCollections.map(([slug,label],index)=>`<a class="sport-catalog-chip" href="/collections/${slug}/" data-sport-category="${slug}"${index===0?' aria-current="true"':''}><span aria-hidden="true">${sportIcons[slug]}</span><span>${label}</span></a>`).join("");
+ return `<section class="wrap section sport-catalog" id="sport-catalog" aria-labelledby="sport-catalog-heading">
+ <div class="sport-catalog-head"><h2 id="sport-catalog-heading">競技別ユニフォーム</h2><button type="button" class="sport-catalog-auto" data-sport-auto>自動切替を停止</button></div>
+ <nav class="sport-catalog-strip" data-sport-strip aria-label="競技別商品カテゴリー">${categories}</nav>
+ <div class="sport-catalog-selection"><h3 id="sport-category-heading" data-sport-title>サッカー</h3><span class="visually-hidden">商品一覧</span></div>
+ <div class="sport-catalog-products" data-sport-products role="group" aria-labelledby="sport-category-heading"></div>
+ <p class="sport-catalog-empty" data-sport-empty role="status" hidden>商品情報は現在更新中です。</p>
+ <div class="sport-catalog-controls" data-sport-controls aria-label="商品一覧のページ操作" hidden>
+ <button type="button" data-sport-prev aria-label="前の商品">‹</button><span data-sport-count></span><button type="button" data-sport-next aria-label="次の商品">›</button>
+ </div></section>`;
+ }
+
+ function sportProducts(slug){
+ const items=productsForCollection(slug);
+ const updating=(data.products||[]).filter(product=>product.category===slug&&!product.hidden&&product.name&&!isDraftName(product.name)&&!product.image&&!product.hoverImage);
+ return items.concat(updating);
+ }
+
+ function sportProductCard(product){
+ const title=attr(product.name||product.id);
+ const src=product.image||product.hoverImage;
+ if(!src){
+ return `<article class="sport-catalog-card"><span class="sport-catalog-name">${title}</span><button type="button" class="sport-catalog-unavailable" data-sport-unavailable aria-expanded="false">商品情報</button><p data-sport-updating hidden>商品情報は現在更新中です。</p></article>`;
+ }
+ const path="/products/"+seoSlug(product.id)+"/";
+ const inquiry=product.orderByInquiry||!product.price;
+ const discount=discountPercent(product);
+ const price=inquiry?"価格はお問い合わせください":`${discount?`<del>${attr(product.oldPrice)}</del>`:""}${attr(product.price)}`;
+ return `<article class="sport-catalog-card" data-product-id="${attr(product.id)}">
+ <a class="sport-catalog-item" href="${path}"><img src="${attr(src)}" width="400" height="500" loading="lazy" decoding="async" alt=""><span class="sport-catalog-name">${title}</span><span class="sport-catalog-price">${price}</span></a>
+ <a class="sport-catalog-order" href="${path}" aria-label="${inquiry?"お見積り・商品詳細":"注文・無料サンプル"} − ${title}">${inquiry?"お見積り・商品詳細":"注文・無料サンプル"}</a>
+ </article>`;
  }
  function navigationMenu(){return `<a class="menu-trigger" href="/test/" target="_blank" rel="noopener" style="color:#0284c7;font-weight:900;">3Dデザイン</a><div class="menu-item product-list-menu"><button class="menu-trigger product-list-trigger" type="button" onclick="openCategory('products')" aria-haspopup="true">全商品</button><div class="product-category-dropdown">${productCollections.map(([slug,label])=>`<button type="button" onclick="openCategory('${slug}')">${label}</button>`).join("")}</div></div>${mainCategories.map(([slug,label])=>`<button class="menu-trigger" type="button" onclick="openCategory('${slug}')">${label}</button>`).join("")}`}
  function mobileCategoryMenu(){const main=[["sim3d","3Dデザイン"],["products","全商品"],...mainCategories];return `<button class="mobile-menu-button" type="button" aria-label="Open categories" aria-expanded="false" onclick="toggleMobileMenu(this)"><span aria-hidden="true">☰</span></button><div class="mobile-category-panel" role="menu" aria-label="Mobile categories"><h3>CATEGORIES</h3><div class="mobile-category-grid">${main.map(([slug,label],index)=>`<button class="${index===0?'primary':index===1?'primary':''}" type="button" role="menuitem" onclick="${slug==='sim3d'?'window.open(\'/test/\',\'_blank\')':`openCategory('${slug}')`}">${label}</button>`).join("")}</div><div class="mobile-category-sub"><p>PRODUCT LIST</p><div class="mobile-category-grid">${productCollections.map(([slug,label])=>`<button type="button" role="menuitem" onclick="openCategory('${slug}')">${label}</button>`).join("")}</div></div></div>`}
@@ -9051,7 +9080,7 @@ html[data-theme="night"] .sim-feature-item p {
  function productBy(id){const visible=data.products.filter(isPublicProduct);return visible.find(p=>p.id===id)||visible[0]}
  function seoSlug(value){return String(value||"product").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"product"}
  window.openProduct=function(id){location.href="/products/"+seoSlug(id)+"/"}
- window.openCategory=function(slug){if(slug==="about"){location.href="/about/";return}location.href="/collections/"+(slug==="products"?"all-products":seoSlug(slug))+"/"}
+ window.openCategory=function(slug){if(sportCatalogController?.select(slug)){const button=document.querySelector(".mobile-menu-button[aria-expanded=true]");if(button)toggleMobileMenu(button);return;}if(slug==="about"){location.href="/about/";return}location.href="/collections/"+(slug==="products"?"all-products":seoSlug(slug))+"/"}
  window.showHome=function(){location.hash="";render()}
 function home(){
  const persistentFloatingTools=document.querySelector("body > .floating-tools");
@@ -9068,6 +9097,7 @@ function home(){
  app.innerHTML=`<header class="head"><div class="top"><div class="top-track">${data.topNotice}</div></div><div class="util"><a href="pages/line/index.html">LINE 相談</a><a href="pages/login/index.html">ログイン</a><a href="pages/signup/index.html">新規登録</a><a href="pages/orders/index.html">注文確認</a><a href="pages/language/index.html">日本語</a></div><div class="nav">${mobileCategoryMenu()}<a class="brand" onclick="showHome()">${data.brand}</a><nav class="menu" aria-label="商品カテゴリー">${navigationMenu()}</nav><div class="nav-actions"><form class="site-search" role="search" onsubmit="event.preventDefault();const first=document.querySelector('#searchResults .menu-product');if(first)first.click()"><span class="search-symbol" aria-hidden="true">⌕</span><input type="search" aria-label="商品検索" placeholder="商品名または品番を検索" oninput="searchProducts(this.value)" autocomplete="off"></form></div><div class="search-results" id="searchResults" hidden></div></div></header>
 <main><section class="wrap hero"><div class="hero-slide" style="background-image:url('${banners[0]||""}')"><div class="hero-copy"><h1>カスタム サッカー ユニフォーム 制作<br>団体 チームウェア <em>TEAMSPIRIT-jp</em></h1><p>デザイン・ロゴ・背番号のご相談からご注文まで<br>LINEまたはInstagramでお気軽にお問い合わせください。</p><div class="hero-actions"><a class="hero-action line" href="${LINE_LINK}" target="_blank" rel="noopener"><span class="talk-mini">LINE</span> LINEで相談</a><button class="hero-action outline" type="button" onclick="openContactChoice('デザインを相談する')">デザインを相談する</button></div></div></div><div class="dots">${banners.map((image,index)=>`<button class="hero-dot ${index===0?"active":""}" aria-label="Banner ${index+1}" onclick="showHeroSlide(${index})"></button>`).join("")}</div></section><section class="benefits-strip" aria-label="TEAMSPIRIT-JPの特徴"><h1 id="homeSeoTitle" class="visually-hidden">オーダーサッカーユニフォーム・チームウェア | TEAMSPIRIT-jp</h1><p class="visually-hidden">サッカーユニフォームや団体チームウェアを、ご希望のデザインでオーダーメイド制作します。 デザイン・カラー・フォントのご相談からご注文まで、LINEまたはInstagramでお気軽にお問い合わせください。</p><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8 8 12 3 24l8 4 3-6v18h20V22l3 6 8-4-5-12-8-4c-2 4-14 4-16 0Z"/><path d="M18 8c1 5 11 5 12 0M14 20v20M34 20v20"/></svg></span><div class="benefit-copy"><strong>専門メーカー</strong><p>スポーツ用品カスタムのプロフェッショナル</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 5h25v35H9z"/><path d="M15 13h13M15 20h13M15 27h8M29 33l4 4 8-10"/></svg></span><div class="benefit-copy"><strong>ご注文は1枚から</strong><p>99%以上の商品を1枚からご注文いただけます</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24 24 5h15l4 4v15L24 43Z"/><circle cx="34" cy="14" r="3"/><path d="m17 30 13-13M19 19h.1M29 30h.1"/></svg></span><div class="benefit-copy"><strong>業界最安値</strong><p>最高品質の商品を適正価格でご提供します</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 13h27v22H3zM30 21h8l7 8v6H30z"/><path d="M8 19h13M5 24h13M2 29h13"/><circle cx="13" cy="37" r="4"/><circle cx="38" cy="37" r="4"/></svg></span><div class="benefit-copy"><strong>最短納期</strong><p>業界最速クラスの製造スピード</p></div></article></section>
 
+${sportCatalogSection()}
 <section class="wrap combo-sale-section" id="monthly-combo">
   <div class="combo-header">
     <span class="combo-badge-top">MONTHLY SPECIAL COMBO</span>
@@ -9213,7 +9243,7 @@ function home(){
 <section class="shortcuts" aria-label="カスタム 制作 ご案内">${data.shortcuts.map((x,index)=>index<3?`<div class="shortcut shortcut-action" role="button" tabindex="0" onclick="openContactChoice(decodeURIComponent('${encodeURIComponent(x.title||'')}'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openContactChoice(decodeURIComponent('${encodeURIComponent(x.title||'')}'))}"><div class="ico shortcut-icon-${index+1}" role="img" aria-label="${attr(String(x.title||'').replace(/\n/g,' '))}"></div>${x.title}</div>`:index===3?`<div class="shortcut shortcut-action" role="link" tabindex="0" onclick="location.href='/test/'" onkeydown="if(event.key==='Enter'){location.href='/test/'}"><div class="ico shortcut-icon-${index+1}" role="img" aria-label="${attr(String(x.title||'').replace(/\n/g,' '))}"></div>${x.title}</div>`:index===4?`<div class="shortcut shortcut-action" role="link" tabindex="0" onclick="location.href='/pages/custom-uniform-order/'" onkeydown="if(event.key==='Enter'){location.href='/pages/custom-uniform-order/'}"><div class="ico shortcut-icon-${index+1}" role="img" aria-label="${attr(String(x.title||'').replace(/\n/g,' '))}"></div>${x.title}</div>`:index===5?`<div class="shortcut shortcut-action" role="link" tabindex="0" onclick="location.href='/pages/color-font-guide/'" onkeydown="if(event.key==='Enter'){location.href='/pages/color-font-guide/'}"><div class="ico shortcut-icon-${index+1}" role="img" aria-label="${attr(String(x.title||'').replace(/\n/g,' '))}"></div>${x.title}</div>`:index===6?`<div class="shortcut shortcut-action" role="link" tabindex="0" onclick="location.href='/pages/order-form-guide/'" onkeydown="if(event.key==='Enter'){location.href='/pages/order-form-guide/'}"><div class="ico shortcut-icon-${index+1}" role="img" aria-label="${attr(String(x.title||'').replace(/\n/g,' '))}"></div>${x.title}</div>`:`<div class="shortcut"><div class="ico shortcut-icon-${index+1}" role="img" aria-label="${attr(String(x.title||'').replace(/\n/g,' '))}"></div>${x.title}</div>`).join("")}</section>
  <div class="contact-choice" id="contactChoice" hidden role="dialog" aria-modal="true" aria-labelledby="contactChoiceHeading" onclick="if(event.target===this)closeContactChoice()"><div class="contact-dialog"><button class="contact-close" type="button" aria-label="閉じる" onclick="closeContactChoice()">×</button><h2 id="contactChoiceHeading">ご希望の相談方法を選択</h2><p><strong id="contactChoiceTitle"></strong><br>ご希望の相談方法をお選びください。</p><div class="contact-options"><button class="contact-option instagram" type="button" onclick="chooseContact('instagram')"><span aria-hidden="true">◎</span> Instagram</button><button class="contact-option line" type="button" onclick="chooseContact('line')"><span aria-hidden="true">●</span> LINE</button></div><p class="contact-choice-status" id="contactChoiceStatus" role="status" aria-live="polite"></p></div></div>
  <aside class="floating-tools" aria-label="クイックメニュー"><button class="floating-tool line" type="button" onclick="openFloatingContact('line')" aria-label="LINEで相談"><img class="line-mark-image" src="/assets/line-logo.svg" alt="" aria-hidden="true"></button><button class="floating-tool cart" type="button" onclick="openCart()" aria-label="カート"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L20 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="cart-count" hidden></span></button><a class="floating-tool order-lookup" href="/pages/orders/" aria-label="注文・配送状況"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v8L12 20l-8-4.5z"/><path d="M4 7.5 12 12l8-4.5M12 12v8"/><circle cx="18.2" cy="17.8" r="2.7"/><path d="m20.1 19.7 1.7 1.7"/></svg></a><button class="floating-tool instagram" type="button" onclick="openFloatingContact('instagram')" aria-label="Instagramで相談"><span class="instagram-mark" aria-hidden="true"></span></button></aside><div class="floating-toast" id="floatingToast" role="status" aria-live="polite" hidden></div>
- <section class="wrap section"><div class="section-head"><h2>競技別ユニフォーム</h2></div><nav class="catalog-links" aria-label="商品カテゴリー">${sportCatalogLinks()}</nav></section>
+
  <section class="wrap section"><div class="center-title">今人気の商品🔥</div><div class="carousel-row popular" data-product-section="popular" data-card-cart="true">${productSectionSlice("popular",popular).map(p=>card(p,true)).join("")}</div>${productSectionPager("popular")}</section>
 
 
@@ -9221,6 +9251,7 @@ function home(){
  ${data.youtubeUrl?`<section class="wrap video-sec"><h2>Highlight🎥</h2><div class="video"><iframe src="${data.youtubeUrl}" title="teamspirit Highlight" allowfullscreen></iframe></div></section>`:""}</main>${footer()}`;
  const floatingTools=app.querySelector(".floating-tools");const floatingToast=app.querySelector(".floating-toast");if(persistentFloatingTools){if(floatingTools)floatingTools.remove()}else if(floatingTools)document.body.appendChild(floatingTools);if(persistentFloatingToast){if(floatingToast)floatingToast.remove()}else if(floatingToast)document.body.appendChild(floatingToast);stabilizeFloatingTools();
  const galleryShortcut=document.querySelector(".shortcuts .shortcut:nth-child(4)");if(galleryShortcut){galleryShortcut.classList.add("shortcut-action");galleryShortcut.setAttribute("role","link");galleryShortcut.tabIndex=0;galleryShortcut.onclick=()=>location.href="/test/";galleryShortcut.onkeydown=event=>{if(event.key==="Enter")location.href="/test/"};}const faqShortcut=document.querySelector(".shortcuts .shortcut:nth-child(8)");if(faqShortcut){faqShortcut.classList.add("shortcut-action");faqShortcut.setAttribute("role","link");faqShortcut.tabIndex=0;faqShortcut.onclick=()=>location.href="/pages/team-custom-faq/";faqShortcut.onkeydown=event=>{if(event.key==="Enter")location.href="/pages/team-custom-faq/"};}
+ sportCatalogController=window.mountSportCatalog(document.getElementById("sport-catalog"),sportProducts,sportProductCard);
  startHeroCarousel(banners);
  startKitCarousel(kitSlides);
  enableProductSectionAutoplay("popular",0);
@@ -9448,6 +9479,8 @@ function home(){
 }
  function renderProductReviews(product){const container=document.querySelector(".review-card");if(!container)return;const reviews=Array.isArray(product.reviews)?product.reviews.filter(review=>review&&(review.text||(Array.isArray(review.images)&&review.images.length))):[];container.className="product-reviews";container.innerHTML=reviews.map(review=>{const stars=Math.max(0,Math.min(5,Number(review.stars)||0));const images=Array.isArray(review.images)?review.images.filter(Boolean):[];const author=review.author?`<small class="product-review-author">${attr(review.author)}${review.date?` - ${attr(review.date)}`:""}</small>`:"";const rating=stars?`${"\u2605".repeat(stars)}${"\u2606".repeat(5-stars)}`:"Review note";const label=stars?`${stars} of 5 rating`:"Review note without rating";return `<article class="product-review"><div class="product-review-stars" aria-label="${label}">${rating}</div>${review.text?`<p class="product-review-text">${attr(review.text)}</p>`:""}${author}${images.length?`<div class="product-review-images">${images.map((image,index)=>`<img src="${attr(image)}" alt="${attr(product.name||product.id)} feedback image ${index+1}" loading="lazy">`).join("")}</div>`:""}</article>`}).join("")||`<div class="product-review-empty">No real customer feedback has been added yet.</div>`}
  function render(){
+ sportCatalogController?.destroy();
+ sportCatalogController=null;
  clearInterval(heroTimer);
  clearInterval(kitTimer);
  Object.keys(productSectionTimers).forEach(stopProductSectionCarousel);
