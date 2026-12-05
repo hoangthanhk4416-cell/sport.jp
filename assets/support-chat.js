@@ -24,11 +24,11 @@
     ["tracking", "注文・配送状況を確認したい"], ["contact", "担当者に相談したい"]
   ];
   const answers = {
-    price: "商品価格は各商品ページに ¥ で表示しています。現在、多くのユニフォームは1枚 ¥4,500です。枚数を入力すると合計金額を計算できます。例：「45枚はいくら？」",
+    price: "価格表示のある商品は、商品ページで内容を選び、例「45枚はいくら？」と入力すると商品代の目安を確認できます。価格表示のない商品は、LINEで品番と数量をお知らせください。",
     size: "上着は90(S)〜120(4XL)を目安にお選びいただけます。商品ページの画像2と下部のサイズ表で、着丈・身幅・肩幅・袖丈・身長・体重の目安をご確認ください。",
     order: "商品ページまたは商品一覧の「注文・無料サンプル」ボタンから、サイズ、カラー、数量、背番号、マーキング名、ご要望、配送情報を入力してご注文いただけます。詳しいご相談は、下のLINEからお気軽にお問い合わせください。",
     sample: "商品ページまたは商品一覧の「注文・無料サンプル」ボタンからお申し込みいただけます。担当者がサンプル条件と製作内容を確認します。詳しいご相談は、下のLINEからお気軽にお問い合わせください。",
-    delivery: "デザインと注文内容の確定後、製作・処理・配送の目安は約3〜9日です。確定日程は担当者からご案内します。",
+    delivery: "デザイン確定後、製作・処理・配送を含む目安は約14〜21日です。お届け希望日がある場合は、LINEで品番と数量を添えてご相談ください。",
     custom: "はい。チームロゴ、カラー、背番号、選手名、フォントなどを変更でき、ご希望に合わせたオリジナルデザインも承ります。高品質な生地を幅広くご用意し、先進的なプリント技術で製作します。「注文・無料サンプル」ボタン、または下のLINEからお気軽にご相談ください。",
     tracking: "注文番号（例：TS-20260815-ABC123）または注文時の電話番号を入力してください。この画面でGoogle Sheetsの最新状況を確認します。",
     contact: "担当者への個別相談は、下のLINEまたはInstagramをご利用ください。"
@@ -44,9 +44,10 @@
   let history = loadHistory();
 
   function currentUnitPrice() {
-    const visible = document.querySelector(".current-price,.big-price,.product-info .price")?.textContent || "";
-    const digits = visible.replace(/[^\d]/g, "");
-    return digits ? Number(digits) : 4500;
+    if (!productSlug() || document.querySelector(".catalog-line-quote")) return null;
+    const visible = (document.querySelector(".current-price,.big-price,.product-info .price")?.textContent || "").normalize("NFKC").trim();
+    const match = visible.match(/^¥\s*(\d+(?:,\d{3})*)$/);
+    return match ? Number(match[1].replace(/,/g, "")) || null : null;
   }
   function currentPublicPageContext() {
     const description=document.querySelector('meta[name="description"]')?.content||"";
@@ -56,14 +57,15 @@
   }
   function quantityFrom(question) {
     const text = String(question || "").normalize("NFKC");
-    const patterns = [/(\d{1,4})\s*(?:枚|着|個|点|セット)/, /(\d{1,4})\s*(?:áo|ao|cái|cai|bộ|bo)\b/i, /(?:数量|số lượng|so luong)\s*[:：]?\s*(\d{1,4})/i];
+    const patterns = [/(\d{1,4})\s*(?:枚|着|個|点|セット)/, /(\d{1,4})\s*(?:áo|ao|cái|cai|bộ|bo)\b/i, /(\d{1,4})\s*(?:shirts?|sets?|kits?|units?|pieces?|items?)\b/i, /(?:数量|số lượng|so luong|quantity)\s*[:：]?\s*(\d{1,4})/i];
     for (const pattern of patterns) { const match = text.match(pattern); if (match) return Number(match[1]); }
-    if (/(?:いくら|価格|値段|合計|bao nhiêu|bao nhieu|giá|gia)/i.test(text)) { const match = text.match(/\b(\d{1,4})\b/); if (match) return Number(match[1]); }
+    if (/(?:いくら|価格|値段|合計|bao nhiêu|bao nhieu|giá|gia|price|cost|how much|total)/i.test(text)) { const match = text.match(/\b(\d{1,4})\b/); if (match) return Number(match[1]); }
     return 0;
   }
   function priceAnswer(question) {
-    const quantity = quantityFrom(question); if (!quantity) return "";
-    const unit = currentUnitPrice(), total = unit * quantity, format = value => new Intl.NumberFormat("ja-JP").format(value);
+    const quantity = quantityFrom(question.replace(modelCodePattern(), "")); if (!quantity) return "";
+    const unit = currentUnitPrice(); if (!unit) return "";
+    const total = unit * quantity, format = value => new Intl.NumberFormat("ja-JP").format(value);
     const lang=questionLanguage(question);
     if(lang==="vi") return `${quantity} áo × ¥${format(unit)} = ¥${format(total)}.\nĐây là giá sản phẩm tạm tính theo đơn giá hiển thị. Giá cuối cùng, nội dung thiết kế và phí giao hàng sẽ được nhân viên xác nhận trước khi sản xuất. Bạn có thể bấm “Đặt hàng/Mẫu thử miễn phí” hoặc liên hệ LINE để được tư vấn chi tiết nhé.`;
     if(lang==="en") return `${quantity} items × ¥${format(unit)} = ¥${format(total)}.\nThis is an estimate based on the displayed unit price. Staff will confirm customization, shipping and the final total before production. Please use the Order/Free Sample button or contact us on LINE for details.`;
@@ -74,12 +76,71 @@
     { slug: "badminton", match: /\bcau long\b|\bbadminton\b|バドミントン/i, vi: "cầu lông", en: "badminton", ja: "バドミントン" },
     { slug: "pickleball", match: /\bpickle\s?ball\b|ピックルボール/i, vi: "pickleball", en: "pickleball", ja: "ピックルボール" },
     { slug: "kids", match: /\btre em\b|\bthieu nhi\b|\bkids\b|\bjunior\b|キッズ|ジュニア/i, vi: "trẻ em", en: "kids’ sportswear", ja: "キッズ" },
-    { slug: "halfzip", match: /\bao khoa keo\b|\bhalf[\s-]?zip\b|ハーフジップ/i, vi: "áo khóa kéo", en: "half-zip teamwear", ja: "ハーフジップ" }
+    { slug: "halfzip", match: /\bao khoa keo\b|\bhalf[\s-]?zip\b|ハーフジップ|ジップアップ|\bzip[\s-]?up\b/i, vi: "áo khóa kéo", en: "half-zip teamwear", ja: "ハーフジップ" }
   ];
+
+  function catalogMatches(question, folded) {
+    return catalogCollections.filter(collection => collection.match.test(folded) || collection.match.test(question));
+  }
+  function productSlug() {
+    return location.pathname.toLowerCase().match(/^\/products\/([^/]+)\/?(?:index\.html)?$/)?.[1] || "";
+  }
+  const modelCodePattern = () => /\b(?:TEAMSPIRIT[-\s]?)?(?:JP(?:NEW)?[-\s]?\d{2}|(?:BB|BD|PB|JR)[-\s]?\d{2})\b/gi;
+
+  function purchaseAnswer(question) {
+    const text = question.normalize("NFKC");
+    const folded = text.normalize("NFKD").replace(/\p{M}/gu, "").replace(/[đĐ]/g, "d").toLowerCase();
+    const detected = questionLanguage(text);
+    const lang = detected === "ja" && !/[ぁ-ヿ一-龯]/.test(text)
+      ? (/\b(?:bao lau|may ngay|bao nhieu|phieu|kich co|giao hang|bao gia|bong ro|cau long|bong chuyen)\b/.test(folded) ? "vi"
+        : /\b(?:delivery|lead time|size|sizes|sizing|quote|how much|cost|shirts|units|pieces|when)\b/.test(folded) ? "en" : "ja")
+      : detected;
+    const say = (vi, en, ja) => lang === "vi" ? vi : lang === "en" ? en : ja;
+    const lead = /納期|何日|いつ(?:届|着)|配送(?:日数|期間)|製作期間|どれ(?:くらい|ぐらい)|\b(?:bao lau|may ngay|khi nao (?:giao|nhan)|thoi gian (?:giao|san xuat)|lead time|how (?:many days|long)|when (?:will|can)|delivery time)\b/i.test(text + " " + folded);
+    const size = /サイズ|寸法|\b(?:kich co|chon size|size|sizes|sizing|measurements)\b/i.test(text + " " + folded);
+    const material = /生地|素材|洗濯|ロゴ|\b(?:chat lieu|vai|fabric|material|wash|logo)\b/i.test(text + " " + folded);
+    const prices = /いくら|価格|値段|単価|合計|見積|\b(?:gia|bao gia|bao nhieu|price|pricing|quote|cost|how much|total)\b/i.test(text + " " + folded);
+    const shippingFee = /送料|配送料|\b(?:phi (?:ship|giao hang|van chuyen)|shipping (?:fee|cost)|delivery (?:fee|cost))\b/i.test(text + " " + folded);
+    const qty = quantityFrom(text.replace(modelCodePattern(), ""));
+    const collection = catalogMatches(text, folded);
+    const volleyball = /バレー(?:ボール)?|\b(?:volleyball|bong chuyen)\b/i.test(text + " " + folded);
+    const codes = Array.from(text.matchAll(modelCodePattern()), ([value]) => value.toLowerCase().replace(/^teamspirit[-\s]?/, "").replace(/[-\s]/g, ""));
+    const slug = productSlug().replace(/^teamspirit-/, "").replace(/-/g, "");
+    const quoteOnly = collection.length || volleyball || document.querySelector(".catalog-line-quote") || codes.some(code => /^(?:jp(?:27|28|29|30|31)$|(?:bb|bd|pb|jr)\d)/.test(code));
+    const consult = () => say(
+      "Bạn gửi mã mẫu và số lượng qua LINE để nhân viên báo giá. Nếu chưa chọn mẫu, bạn có thể gửi môn thể thao và số lượng dự kiến.",
+      "Please send the product code and quantity via LINE for a quote. If you have not chosen a design, tell us the sport and estimated quantity.",
+      "お見積もりは、LINEで品番と数量をお知らせください。品番が未定の場合は、競技名とご希望の数量をお知らせください。"
+    );
+    if (lead) return say(
+      "Sau khi chốt thiết kế, thời gian dự kiến gồm sản xuất, xử lý và giao hàng là khoảng 14–21 ngày. Nếu có hạn nhận, hãy gửi mã mẫu, số lượng và ngày cần nhận qua LINE để được xác nhận.",
+      "Allow about 14–21 days after design approval, including production, processing and delivery. For a deadline, please send the product code, quantity and requested date via LINE.",
+      answers.delivery
+    );
+    if (size) return say(
+      "Bạn xem bảng size trên trang của mẫu đã chọn. Nếu mẫu chưa có bảng size, gửi mã mẫu qua LINE để nhân viên tư vấn.",
+      "Check the size chart on the selected product page. If no chart is shown, send the product code via LINE for help.",
+      "サイズは、ご希望の商品ページのサイズ表をご確認ください。サイズ表がない場合は、LINEで品番をお知らせください。"
+    );
+    if (material || shippingFee) return "";
+    if (quoteOnly && (prices || qty)) return consult();
+    if (prices) {
+      const conflictingCode = codes.some(code => code !== slug);
+      const namedVariant = /シャツ単品|パンツ単品|上下セット|半袖|長袖|\b(?:ao le|quan le|shirt only|shorts only|full kit)\b/i.test(text + " " + folded);
+      if (conflictingCode || namedVariant) return consult();
+      if (qty) return priceAnswer(text) || consult();
+      return say(
+        "Với mẫu có giá, bạn chọn loại sản phẩm trên trang chi tiết rồi nhập số lượng để chat tính tạm. Với mẫu chưa có giá, gửi mã mẫu và số lượng qua LINE.",
+        "For priced items, choose the product option on its page and enter a quantity for an estimate. For unpriced items, send the product code and quantity via LINE.",
+        answers.price
+      );
+    }
+    return "";
+  }
 
   function catalogAnswer(question) {
     const folded = question.normalize("NFKD").replace(/\p{M}/gu, "").replace(/[đĐ]/g, "d").toLowerCase();
-    const matches = catalogCollections.filter(collection => collection.match.test(folded) || collection.match.test(question));
+    const matches = catalogMatches(question, folded);
     if (matches.length !== 1) return null;
     if (/\b(?:giao hang|giao den|van chuyen|bao lau|may ngay|doi tra|hoan tien|chat lieu|giat|kich co|size|logo|shipping|delivery|return|fabric|wash)\b|配送|納期|返品|素材|洗濯|サイズ|ロゴ/i.test(question + " " + folded)) return null;
     const collection = matches[0];
@@ -186,9 +247,10 @@
       try {
         const lookup=lookupParameters(question); if(lookup.orderId||lookup.phone){add("assistant","注文情報を確認しています…");const data=await trackingRequest(lookup);history.pop();add("assistant",trackingAnswer(data));return;}
         if (/(?:注文|配送).*(?:状況|確認|追跡)|追跡|伝票|運送状況|mã đơn|ma don|van don|vận đơn|số điện thoại|so dien thoai/i.test(question) && !lookup.orderId && !lookup.phone){add("assistant",answers.tracking);return;}
-        const catalog = catalogAnswer(question);
+        const purchase = purchaseAnswer(question);
+        if (purchase) { add("assistant", purchase); return; }
+        const catalog = catalogAnswer(question.normalize("NFKC"));
         if (catalog) { add("assistant", catalog.text, catalog); return; }
-        const calculated=priceAnswer(question); if(calculated){add("assistant",calculated);return;}
         const guided=guidedSalesAnswer(question); if(guided){add("assistant",guided);return;}
         if(!cfg.aiEnabled||!cfg.aiEndpoint){add("assistant","AI相談は現在利用できません。LINEまたはInstagramからお問い合わせください。");return;}
         const day=new Date().toISOString().slice(0,10),key=`ts-support-ai-${day}`,used=Number(localStorage.getItem(key)||0);
