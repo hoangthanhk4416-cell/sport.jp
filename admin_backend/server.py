@@ -327,10 +327,14 @@ def normalize_site(site):
         product.setdefault("hidden", False)
         product.setdefault("lineLink", "")
         product.setdefault("instagramLink", "")
-        # All products share the approved Japanese size chart as image 2.
-        # Normalize prices here so saves, syncs and publishes cannot restore
-        # the broken question-mark/yen text produced by older editor builds.
-        product["hoverImage"] = SIZE_CHART_IMAGE
+        # Kids and badminton show the model first and the full kit second.
+        has_kit_preview = (
+            product.get("category") in {"kids", "badminton"}
+            and str(product.get("hoverImage") or "").startswith("/uploads/kit-posters/")
+        )
+        if not has_kit_preview:
+            product["hoverImage"] = SIZE_CHART_IMAGE
+        # Keep prices normalized on saves, syncs and publishes.
         product["price"] = yen_price(product.get("price"), 4500)
         product["oldPrice"] = yen_price(product.get("oldPrice"), 6500)
         if not isinstance(product["reviews"], list):
