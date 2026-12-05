@@ -231,7 +231,10 @@
         this.glCanvas.getContext('webgl', { alpha: false, antialias: true }) ||
         this.glCanvas.getContext('experimental-webgl');
       this.gl = gl;
-      if (!gl) return;
+      if (!gl) {
+        this.root.classList.add('teamspirit-static-background');
+        return;
+      }
 
       const compile = (type, src) => {
         const s = gl.createShader(type);

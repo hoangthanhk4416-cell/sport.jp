@@ -286,7 +286,7 @@ def page(title, description, canonical_path, body, schema, site, robots="index, 
 
     support_scripts = '<script src="/assets/support-chat-config.js?v=20260815-9"></script><script src="/assets/support-chat.js?v=20260815-9" defer></script>'
 
-    storefront_layout = ('<link rel="stylesheet" href="/assets/storefront.css?v=3">'
+    storefront_layout = ('<link rel="stylesheet" href="/assets/storefront.css?v=4">'
                          '<script src="/assets/storefront.js?v=3" defer></script>')
     storefront_class = "storefront-page"
     if canonical_path.startswith(("/collections/", "/products/")):
@@ -499,7 +499,8 @@ def inquiry_product_page(product, site):
 </section>
 {guide}
 {delivery_specs(inquiry=True)}
-</article>'''
+</article>
+{real_photo_section()}'''
     schema = {"@context": "https://schema.org", "@type": "Product", "brand": {"@type": "Brand", "name": BRAND},
               "name": name, "description": description, "sku": product["id"], "image": [absolute_url(src) for src in images]}
     return path, page(f"{name} | TEAMSPIRIT-JP", description, path, body, schema, site,
@@ -534,6 +535,15 @@ def real_photo_gallery():
         '  <img alt="">\n'
         '</dialog>'
     )
+
+
+def real_photo_section(extra_html=""):
+    return f'''<section class="quality-showcase-section" id="team-photos" aria-labelledby="team-photos-title">
+      <h3 id="team-photos-title" style="margin-top:0;color:#f8fafc;font-size:18px;">📸 チーム製作実績 &amp; 実物写真ギャラリー</h3>
+      <p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">全国のクラブチーム、学校・部活動、社会人チームで実際に採用されているTEAMSPIRITユニフォームの実物写真です。</p>
+      {real_photo_gallery()}
+{extra_html}
+    </section>'''
 
 
 def product_page(product, site):
@@ -591,11 +601,7 @@ def product_page(product, site):
     product_reviews = normalized_reviews(product)
     combined_reviews = (product_reviews if len(product_reviews) > 0 else default_reviews)
 
-    real_photos_html = f'''
-    <div class="quality-showcase-section" id="team-photos">
-      <h3 style="margin-top:0;color:#f8fafc;font-size:18px;">📸 チーム製作実績 & 実物写真ギャラリー</h3>
-      <p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">全国のクラブチーム、学校・部活動、社会人チームで実際に採用されているTEAMSPIRITユニフォームの実物写真です。</p>
-      {real_photo_gallery()}
+    quality_features_html = '''
       <div class="quality-feature-list">
         <div class="quality-feature-item">
           <h4>✨ 高機能マイクロメッシュ生地</h4>
@@ -610,8 +616,8 @@ def product_page(product, site):
           <p>繊維自体を染め抜く熱転写技術により、ひび割れや色落ちがなく、何年使っても美しい発色を維持します。</p>
         </div>
       </div>
-    </div>
     '''
+    real_photos_html = real_photo_section(quality_features_html)
 
     review_cards_html = "".join(
         f'<article class="customer-review-card">'
