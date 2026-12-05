@@ -293,14 +293,27 @@ def product_card(product):
     slug = slugify(product.get("id"))
     image = escape(product.get("image") or "", quote=True)
     pricing = '<p class="catalog-inquiry">価格・ご注文のご相談</p>' if product.get("orderByInquiry") else price_markup(product, 'card-pricing')
-    return f"""<article class=\"product-card\"><a href=\"/products/{slug}/\"><img src=\"{image}\" width=\"900\" height=\"900\" loading=\"lazy\" decoding=\"async\" alt=\"{escape(product_name(product), quote=True)}\"><h2>{escape(product_name(product))}</h2>{pricing}</a></article>"""
+    photos = (
+        f'<img src="{image}" width="900" height="900" loading="lazy" '
+        f'decoding="async" alt="{escape(product_name(product), quote=True)}">'
+    )
+    secondary = product.get("hoverImage")
+    if product.get("orderByInquiry") and secondary and secondary != product.get("image"):
+        hover = escape(secondary, quote=True)
+        photos = (
+            f'<span class="product-card-photos">{photos}'
+            f'<img class="product-card-photo-hover" src="{hover}" width="900" height="900" '
+            'loading="lazy" decoding="async" alt=""></span>'
+        )
+    return f'<article class="product-card"><a href="/products/{slug}/">{photos}<h2>{escape(product_name(product))}</h2>{pricing}</a></article>'
 
 
 def inquiry_product_page(product, site):
     path = f"/products/{slugify(product['id'])}/"
     name = product_name(product)
     description = product_description(product)
-    images = list(dict.fromkeys([product["image"], *(product.get("gallery") or [])]))
+    images = [product["image"], product.get("hoverImage"), *(product.get("gallery") or [])]
+    images = list(dict.fromkeys(src for src in images if src))
     pictures = "".join(
         f'<img src="{escape(src, quote=True)}" width="900" height="900" '
         f'loading="{"eager" if i == 0 else "lazy"}" decoding="async" alt="{escape(name, quote=True)} 商品画像 {i + 1}">'
@@ -318,7 +331,7 @@ def inquiry_product_page(product, site):
     schema = {"@context": "https://schema.org", "@type": "Product", "brand": {"@type": "Brand", "name": BRAND},
               "name": name, "description": description, "sku": product["id"], "image": [absolute_url(src) for src in images]}
     return path, page(f"{name} | TEAMSPIRIT-JP", description, path, body, schema, site,
-                      extra_head='<link rel="stylesheet" href="/assets/catalog.css">')
+                      extra_head='<link rel="stylesheet" href="/assets/catalog.css?v=2">')
 
 
 def product_page(product, site):
@@ -1014,7 +1027,7 @@ def collection_page(slug, products, site):
     }
     page_title = f"{label} | チームユニフォーム | TEAMSPIRIT-JP"
     return path, page(page_title, description, path, body, schema, site,
-                      extra_head='<link rel="stylesheet" href="/assets/catalog.css">')
+                      extra_head='<link rel="stylesheet" href="/assets/catalog.css?v=2">')
 
 
 BUSINESS_PAGES = {

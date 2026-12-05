@@ -48,6 +48,40 @@
   background: #eef0f2;
 }
 
+.product-card-photos {
+  position: relative;
+  display: block;
+}
+
+.pic > .product-card-photos {
+  position: absolute;
+  inset: 0;
+}
+
+.pic > .product-card-photos img {
+  object-fit: contain;
+}
+
+.product-card-photos > .product-card-photo-hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .card:hover .product-card-photo-hover,
+  .sport-catalog-card:hover .product-card-photo-hover,
+  .product-card:hover .product-card-photo-hover {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-card-photos > .product-card-photo-hover {
+    transition: opacity .32s;
+  }
+}
+
 .catalog-tabs.chips {
   grid-auto-columns: max-content;
   justify-content: start;
@@ -80,7 +114,7 @@
   background: #eef0f2;
 }
 
-.catalog-inquiry {
+.product-card .catalog-inquiry {
   margin: 0;
   padding: 0 12px 12px;
   font-weight: 700;
