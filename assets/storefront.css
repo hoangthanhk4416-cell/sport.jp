@@ -138,6 +138,18 @@ body.storefront-shopping::before {
   background: #eef0f2;
 }
 
+img[src^="/uploads/kit-posters/"] {
+  object-fit: contain !important;
+}
+
+.storefront-shopping .product-card img[src^="/uploads/kit-posters/"] {
+  aspect-ratio: 1122 / 1402;
+}
+
+.storefront-shopping .product-gallery:has(.product-thumbnail img[src^="/uploads/kit-posters/"]) .product-gallery-main {
+  aspect-ratio: 1122 / 1402;
+}
+
 .storefront-shopping .product-card h2 {
   min-height: 0;
   margin: 9px 2px 3px;

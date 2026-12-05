@@ -275,9 +275,10 @@ def page(title, description, canonical_path, body, schema, site, robots="index, 
 
     og_type = "product" if is_product else "website"
 
+    image_width, image_height = (1122, 1402) if '/uploads/kit-posters/' in str(schema_image) else (900, 900)
     image_meta = f"""<meta property="og:image" content="{escape(str(schema_image), quote=True)}">
-<meta property="og:image:width" content="900">
-<meta property="og:image:height" content="900">
+<meta property="og:image:width" content="{image_width}">
+<meta property="og:image:height" content="{image_height}">
 <meta property="og:image:alt" content="{escape(title, quote=True)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{escape(title, quote=True)}">
@@ -286,7 +287,7 @@ def page(title, description, canonical_path, body, schema, site, robots="index, 
 
     support_scripts = '<script src="/assets/support-chat-config.js?v=20260815-9"></script><script src="/assets/support-chat.js?v=20260815-9" defer></script>'
 
-    storefront_layout = ('<link rel="stylesheet" href="/assets/storefront.css?v=4">'
+    storefront_layout = ('<link rel="stylesheet" href="/assets/storefront.css?v=5">'
                          '<script src="/assets/storefront.js?v=3" defer></script>')
     storefront_class = "storefront-page"
     if canonical_path.startswith(("/collections/", "/products/")):
