@@ -304,8 +304,15 @@ def product_card(product):
         f'<img src="{image}" width="900" height="900" loading="lazy" '
         f'decoding="async" alt="{escape(product_name(product), quote=True)}">'
     )
-    secondary = product.get("hoverImage")
-    if product.get("orderByInquiry") and secondary and secondary != product.get("image"):
+    gallery = product.get("gallery")
+    if not isinstance(gallery, list):
+        gallery = []
+    secondary = next((
+        candidate for candidate in (product.get("hoverImage"), *gallery)
+        if isinstance(candidate, str) and candidate.strip() and candidate != product.get("image")
+        and not re.search(r"size[-_ ]?(?:chart|guide)|サイズ表", candidate, re.IGNORECASE)
+    ), None)
+    if secondary:
         hover = escape(secondary, quote=True)
         photos = (
             f'<span class="product-card-photos">{photos}'
@@ -1134,7 +1141,7 @@ def collection_page(slug, products, site):
     }
     page_title = f"{label} | チームユニフォーム | TEAMSPIRIT-JP"
     return path, page(page_title, description, path, body, schema, site,
-                      extra_head='<link rel="stylesheet" href="/assets/catalog.css?v=2">')
+                      extra_head='<link rel="stylesheet" href="/assets/catalog.css?v=4">')
 
 
 BUSINESS_PAGES = {
