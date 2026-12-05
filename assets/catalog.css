@@ -41,6 +41,13 @@
   object-fit: contain;
 }
 
+.product-card img[src^="/uploads/multisport/"] {
+  aspect-ratio: 1122 / 1402;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #eef0f2;
+}
+
 .catalog-tabs.chips {
   grid-auto-columns: max-content;
   justify-content: start;
@@ -59,6 +66,7 @@
 
 .catalog-photos {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 
@@ -66,7 +74,10 @@
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1122 / 1402;
+  object-fit: contain;
   border-radius: 12px;
+  background: #eef0f2;
 }
 
 .catalog-inquiry {
@@ -109,9 +120,5 @@
 @media (max-width: 680px) {
   .catalog-detail {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .catalog-photos {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
   }
 }
