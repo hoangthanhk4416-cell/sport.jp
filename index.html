@@ -419,14 +419,15 @@ html[data-theme="night"] .shortcut{color:#fff}html[data-theme="night"] .shortcut
 
 
 /* --- Combo Sale Section in index.html --- */
-.combo-sale-section{background:linear-gradient(135deg,rgba(15,23,42,.96),rgba(30,41,59,.96));border:1px solid rgba(56,189,248,.3);border-radius:16px;padding:30px 24px;margin:34px auto;box-shadow:0 16px 48px rgba(0,0,0,.35)}
-.combo-header{text-align:center;margin-bottom:24px}
+.combo-sale-section{background:transparent;padding:30px 24px;margin:34px auto}
+.combo-header{width:fit-content;max-width:100%;margin:0 auto 24px;padding:10px 16px;text-align:center;border-radius:10px;background:#131f28}
 .combo-badge-top{display:inline-block;background:linear-gradient(90deg,#ef4444,#f59e0b);color:#fff;font-size:11px;font-weight:900;padding:3px 12px;border-radius:20px;letter-spacing:1px}
 .combo-title{font-size:26px;font-weight:900;color:#f8fafc;margin:6px 0 8px}
 .combo-subtitle{font-size:13px;color:#94a3b8;line-height:1.5}
-.star-combo-banner{background:radial-gradient(circle at top left,rgba(56,189,248,.15),transparent 70%),rgba(2,6,23,.75);border:2px solid #38bdf8;border-radius:14px;padding:22px;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;margin-bottom:28px}
+.star-combo-banner{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;margin-bottom:28px}
 @media(max-width:768px){.star-combo-banner{grid-template-columns:1fr;gap:18px}}
-.star-combo-images{display:flex;align-items:center;justify-content:center;gap:10px}
+.star-combo-images{display:flex;align-items:center;justify-content:center;gap:14px}
+.star-combo-details{padding:18px;border:1px solid rgba(56,189,248,.38);border-radius:12px;background:#131f28}
 .star-combo-img-wrap{width:46%;aspect-ratio:1/1;background:#000;border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,.2);position:relative;display:block;text-decoration:none;transition:transform .2s ease,border-color .2s ease;cursor:pointer}
 .star-combo-img-wrap:hover{border-color:#38bdf8;transform:scale(1.02)}
 .star-combo-img-wrap img{width:100%;height:100%;object-fit:cover}
@@ -445,11 +446,11 @@ html[data-theme="night"] .shortcut{color:#fff}html[data-theme="night"] .shortcut
 .star-combo-actions .outline-btn{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3)}
 .combo-carousel-wrap{position:relative;margin-top:22px}
 .combo-carousel-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.combo-carousel-heading h4{font-size:15px;font-weight:800;color:#f8fafc;margin:0}
+.combo-carousel-heading h4{font-size:15px;font-weight:800;color:#f8fafc;margin:0;padding:6px 10px;border-radius:7px;background:#131f28}
 .carousel-nav-arrows{display:flex;gap:8px}
 .carousel-arrow-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(15,23,42,.8);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px}
 .carousel-arrow-btn:hover{background:#38bdf8;color:#0b1120;border-color:#38bdf8}
-.combo-carousel-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding:6px 2px 14px;scrollbar-width:thin;scrollbar-color:#38bdf8 rgba(255,255,255,.08)}
+.combo-carousel-track{display:flex;gap:clamp(14px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding:6px 2px 14px;scrollbar-width:thin;scrollbar-color:#38bdf8 rgba(255,255,255,.08)}
 .combo-carousel-track::-webkit-scrollbar{height:6px}
 .combo-carousel-track::-webkit-scrollbar-thumb{background:#38bdf8;border-radius:10px}
 .combo-card{flex:0 0 220px;scroll-snap-align:start;background:rgba(15,23,42,.75);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:11px;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .2s ease,border-color .2s ease}
@@ -1535,7 +1536,7 @@ html[data-theme="night"] .sim-feature-item p {
   }
 }
 
-</style><link rel="stylesheet" href="/assets/sport-catalog.css?v=2"><link rel="stylesheet" href="/assets/catalog.css?v=4"><link rel="stylesheet" href="/assets/storefront.css?v=5"></head>
+</style><link rel="stylesheet" href="/assets/sport-catalog.css?v=3"><link rel="stylesheet" href="/assets/catalog.css?v=4"><link rel="stylesheet" href="/assets/storefront.css?v=6"></head>
 <body>
 <noscript><main class="wrap section"><h1>オーダーサッカーユニフォーム・チームウェア | TEAMSPIRIT-jp</h1><p>TEAMSPIRIT-jpは、サッカーユニフォームやチームウェアのオーダーメイド制作を承ります。</p><p>商品一覧とご注文案内をご利用いただくには、ブラウザーのJavaScriptを有効にしてください。</p></main></noscript>
 <div id="app"><section class="benefits-strip" aria-label="TEAMSPIRIT-JPの特徴"><h1 class="visually-hidden">オーダーサッカーユニフォーム・チームウェア | TEAMSPIRIT-jp</h1><p class="visually-hidden">サッカーユニフォームや団体チームウェアを、ご希望のデザインでオーダーメイド制作します。 デザイン・カラー・フォントのご相談からご注文まで、LINEまたはInstagramでお気軽にお問い合わせください。</p><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8 8 12 3 24l8 4 3-6v18h20V22l3 6 8-4-5-12-8-4c-2 4-14 4-16 0Z"/><path d="M18 8c1 5 11 5 12 0M14 20v20M34 20v20"/></svg></span><div class="benefit-copy"><strong>専門メーカー</strong><p>スポーツ用品カスタムのプロフェッショナル</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 5h25v35H9z"/><path d="M15 13h13M15 20h13M15 27h8M29 33l4 4 8-10"/></svg></span><div class="benefit-copy"><strong>ご注文は1枚から</strong><p>99%以上の商品を1枚からご注文いただけます</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24 24 5h15l4 4v15L24 43Z"/><circle cx="34" cy="14" r="3"/><path d="m17 30 13-13M19 19h.1M29 30h.1"/></svg></span><div class="benefit-copy"><strong>業界最安値</strong><p>最高品質の商品を適正価格でご提供します</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 13h27v22H3zM30 21h8l7 8v6H30z"/><path d="M8 19h13M5 24h13M2 29h13"/><circle cx="13" cy="37" r="4"/><circle cx="38" cy="37" r="4"/></svg></span><div class="benefit-copy"><strong>最短納期</strong><p>業界最速クラスの製造スピード</p></div></article></section></div>

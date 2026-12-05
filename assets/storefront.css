@@ -823,11 +823,6 @@ img[src^="/uploads/kit-posters/"] {
   }
 }
 
-html body #sport-catalog :is(.sport-catalog-head h2, .sport-catalog-selection h3) {
-  color: #172623 !important;
-  text-shadow: none !important;
-}
-
 .hero .hero-actions {
   display: flex;
   align-items: center;
