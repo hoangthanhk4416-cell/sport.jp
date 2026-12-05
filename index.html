@@ -8926,7 +8926,7 @@ html[data-theme="night"] .sim-feature-item p {
  const hasCompleteSizeChart=rows=>Array.isArray(rows)&&rows.some(row=>row&&row.size&&[row.height,row.weight,row.length,row.chest,row.pantsLength,row.shoulder,row.shortSleeve,row.longSleeve].some(value=>String(value||"").trim()));
  const productSizes=product=>hasCompleteSizeChart(product&&product.sizeChart)?product.sizeChart.filter(row=>row&&row.size):COMMON_SIZE_CHART;
  function navigationProducts(label,index){const visible=(data.products||[]).filter(isPublicProduct);let matches=[];if(label==="カスタム")matches=visible.filter(product=>product.category==="custom");if(label==="サッカーウェア")matches=visible.filter(product=>["football","professional"].includes(product.category));if(label==="アクセサリー"){const ids=new Set((data.teamKitSlides||[]).flatMap(slide=>slide.productIds||[]));matches=visible.filter(product=>["accessory","teamkit","training","kids"].includes(product.category)||ids.has(product.id))}if(!matches.length)matches=visible.slice(index%Math.max(visible.length,1)).concat(visible).slice(0,3);return matches.slice(0,4)}
- const productCollections=[["football","サッカー"],["volleyball","バレーボール"],["basketball","バスケットボール"],["badminton","バドミントン"],["pickleball","ピックルボール"],["kids","キッズ"],["halfzip","ハーフジップ"]];
+ const productCollections=[["football","サッカー"],["basketball","バスケットボール"],["badminton","バドミントン"],["pickleball","ピックルボール"],["kids","キッズ"],["halfzip","ハーフジップ"],["volleyball","バレーボール"]];
  const categoryLabels={products:"全商品",...Object.fromEntries(productCollections),custom:"カスタム",accessory:"アクセサリー",about:"私たちについて"};
  const mainCategories=[["custom","カスタム"],["accessory","アクセサリー"],["about","私たちについて"]];
 
