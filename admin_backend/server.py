@@ -23,7 +23,7 @@ from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from seo_generator import generate_seo_pages
+from seo_generator import STANDARD_PANTS_SIZES, STANDARD_SHIRT_SIZES, generate_seo_pages
 
 
 APP_NAME = "TEAMSPIRIT-JP Workspace"
@@ -262,23 +262,6 @@ NOTICE_OVERRIDE_RE = re.compile(r"\s*<script>window\.SITE_DATA\.topNotice\s*=\s*
 
 
 def normalize_site(site):
-    common_sizes = [
-        {"size": "90 (S)", "length": "67", "bodyWidth": "48", "shoulder": "42", "sleeve": "19", "height": "160〜165", "weight": "50〜60"},
-        {"size": "95 (M)", "length": "69", "bodyWidth": "50", "shoulder": "44", "sleeve": "20", "height": "165〜170", "weight": "60〜70"},
-        {"size": "100 (L)", "length": "71", "bodyWidth": "52", "shoulder": "46", "sleeve": "21", "height": "170〜175", "weight": "70〜80"},
-        {"size": "105 (XL)", "length": "73", "bodyWidth": "54", "shoulder": "48", "sleeve": "22", "height": "175〜180", "weight": "80〜90"},
-        {"size": "110 (2XL)", "length": "75", "bodyWidth": "56", "shoulder": "50", "sleeve": "23", "height": "180〜185", "weight": "90〜100"},
-        {"size": "115 (3XL)", "length": "77", "bodyWidth": "58", "shoulder": "52", "sleeve": "24", "height": "185〜190", "weight": "100〜110"},
-        {"size": "120 (4XL)", "length": "79", "bodyWidth": "60", "shoulder": "54", "sleeve": "25", "height": "190〜195", "weight": "110〜120"},
-    ]
-    common_pants_sizes = [
-        {"size": "S", "length": "40", "waist": "52", "hip": "64"},
-        {"size": "M", "length": "42", "waist": "54", "hip": "67"},
-        {"size": "L", "length": "44", "waist": "56", "hip": "69"},
-        {"size": "XL", "length": "46", "waist": "58", "hip": "71"},
-        {"size": "2XL", "length": "48", "waist": "60", "hip": "74"},
-        {"size": "3XL", "length": "50", "waist": "62", "hip": "76"},
-    ]
     defaults = {
         "brand": "TEAMSPIRIT-jp",
         "topNotice": "",
@@ -377,14 +360,14 @@ def normalize_site(site):
             for row in rows
         )
         if not has_current_shirt_chart:
-            product["sizeChart"] = [dict(row) for row in common_sizes]
+            product["sizeChart"] = [dict(row) for row in STANDARD_SHIRT_SIZES]
         pants_rows = product.get("pantsSizeChart")
         has_current_pants_chart = isinstance(pants_rows, list) and len(pants_rows) == 6 and all(
             isinstance(row, dict) and str(row.get("waist", "")).strip() and str(row.get("hip", "")).strip()
             for row in pants_rows
         )
         if not has_current_pants_chart:
-            product["pantsSizeChart"] = [dict(row) for row in common_pants_sizes]
+            product["pantsSizeChart"] = [dict(row) for row in STANDARD_PANTS_SIZES]
     return site
 
 

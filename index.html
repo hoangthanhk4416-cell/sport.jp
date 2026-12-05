@@ -8993,9 +8993,11 @@ html[data-theme="night"] .sim-feature-item p {
  const inquiry=product.orderByInquiry||!product.price;
  const discount=discountPercent(product);
  const price=inquiry?"価格はお問い合わせください":`${discount?`<del>${attr(product.oldPrice)}</del>`:""}${attr(product.price)}`;
+ const quoteLink=product.orderByInquiry?(contactLink(product.lineLink)||LINE_LINK):"";
+ const orderLabel=quoteLink?"LINEで見積もりを依頼":(inquiry?"商品詳細":"注文・無料サンプル");
  return `<article class="sport-catalog-card" data-product-id="${attr(product.id)}">
  <a class="sport-catalog-item" href="${path}">${catalogCardPhotos(product,src,400,500)}<span class="sport-catalog-name">${shortName}</span><span class="sport-catalog-code">${attr(product.id.toUpperCase())}</span><span class="sport-catalog-price">${price}</span></a>
- <a class="sport-catalog-order" href="${path}" aria-label="${inquiry?"お見積り・商品詳細":"注文・無料サンプル"} − ${title}">${inquiry?"お見積り・商品詳細":"注文・無料サンプル"}</a>
+ <a class="sport-catalog-order" href="${attr(quoteLink||path)}"${quoteLink?' target="_blank" rel="noopener"':""} aria-label="${orderLabel} − ${title}">${orderLabel}</a>
  </article>`;
  }
  function navigationMenu(){return `<a class="menu-trigger" href="/test/" target="_blank" rel="noopener" style="color:#0284c7;font-weight:900;">3Dデザイン</a><div class="menu-item product-list-menu"><button class="menu-trigger product-list-trigger" type="button" onclick="openCategory('products')" aria-haspopup="true">全商品</button><div class="product-category-dropdown">${productCollections.map(([slug,label])=>`<button type="button" onclick="openCategory('${slug}')">${label}</button>`).join("")}</div></div>${mainCategories.map(([slug,label])=>`<button class="menu-trigger" type="button" onclick="openCategory('${slug}')">${label}</button>`).join("")}`}
@@ -9042,7 +9044,7 @@ html[data-theme="night"] .sim-feature-item p {
  function card(p,cart=false){
  const hover=p.hoverImage||p.image;
  if(p.orderByInquiry){
- return `<article class="card" data-id="${attr(p.id)}"><a href="/products/${seoSlug(p.id)}/"><div class="pic">${catalogCardPhotos(p,p.image,900,900,p.name)}</div><div class="name">${attr(p.name)}</div><p class="catalog-inquiry">価格・ご注文のご相談</p></a></article>`;
+ return `<article class="card" data-id="${attr(p.id)}"><a href="/products/${seoSlug(p.id)}/"><div class="pic">${catalogCardPhotos(p,p.image,900,900,p.name)}</div><div class="name">${attr(p.name)}</div><p class="catalog-inquiry">価格はお問い合わせください</p></a></article>`;
  }
  const favorite=favoriteIds().includes(p.id);
  return `<article class="card" data-id="${p.id}">

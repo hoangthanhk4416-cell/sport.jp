@@ -85,7 +85,7 @@ if(workspaceEditor)workspaceEditor.onclick=()=>{window.focus();window.scrollTo({
 if(workspaceBrowser)workspaceBrowser.onclick=()=>{const input=window.prompt('Nhập địa chỉ trang cần mở','https://');if(!input)return;let url=input.trim();if(!/^https?:\/\//i.test(url))url='https://'+url;if(!/^https?:\/\//i.test(url)){setStatus('Chỉ mở địa chỉ http hoặc https');return}window.open(url,'teamspirit-custom-browser','noopener')};
 const liveButton=document.getElementById('openLiveButton');if(liveButton)liveButton.onclick=()=>window.open(settings.siteUrl||'https://teamspiritsport.jp/','_blank','noopener');
 // New products are safe drafts: Korean placeholders, shared size chart and no public exposure until completed.
-$("#addProductButton").onclick=()=>{const category=productFilter==='all'?'custom':productFilter;site.products.push({id:'product-'+Date.now(),name:'新商品',category,price:'価格はお問い合わせください',oldPrice:'',sale:'',badge:'',image:'',hoverImage:'',gallery:[],sizeChart:defaultSizes(),collections:[],hidden:true,homeFeatured:false,lineLink:'',instagramLink:'',reviews:[]});openProduct=site.products.length-1;renderProducts();renderStats();markDirty()};
+$("#addProductButton").onclick=()=>{const category=productFilter==='all'?'custom':productFilter;site.products.push({id:'product-'+Date.now(),name:'新商品',category,price:'価格はお問い合わせください',oldPrice:'',sale:'',badge:'',image:'',hoverImage:'',gallery:[],sizeChart:defaultSizes(),collections:[],hidden:true,homeFeatured:false,orderByInquiry:true,lineLink:'',instagramLink:'',reviews:[]});openProduct=site.products.length-1;renderProducts();renderStats();markDirty()};
 
 // Desktop workspace bridge: all work pages open in WebView windows owned by the EXE.
 const fallbackWindowOpen=window.open.bind(window);

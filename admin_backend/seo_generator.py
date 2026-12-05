@@ -286,8 +286,8 @@ def page(title, description, canonical_path, body, schema, site, robots="index, 
 
     support_scripts = '<script src="/assets/support-chat-config.js?v=20260815-9"></script><script src="/assets/support-chat.js?v=20260815-9" defer></script>'
 
-    storefront_layout = ('<link rel="stylesheet" href="/assets/storefront.css?v=1">'
-                         '<script src="/assets/storefront.js?v=1" defer></script>')
+    storefront_layout = ('<link rel="stylesheet" href="/assets/storefront.css?v=2">'
+                         '<script src="/assets/storefront.js?v=2" defer></script>')
     storefront_class = "storefront-page"
     if canonical_path.startswith(("/collections/", "/products/")):
         storefront_class += " storefront-shopping"
@@ -298,7 +298,7 @@ def page(title, description, canonical_path, body, schema, site, robots="index, 
 def product_card(product):
     slug = slugify(product.get("id"))
     image = escape(product.get("image") or "", quote=True)
-    pricing = '<p class="catalog-inquiry">価格・ご注文のご相談</p>' if product.get("orderByInquiry") else price_markup(product, 'card-pricing')
+    pricing = '<p class="catalog-inquiry">価格はお問い合わせください</p>' if product.get("orderByInquiry") else price_markup(product, 'card-pricing')
     photos = (
         f'<img src="{image}" width="900" height="900" loading="lazy" '
         f'decoding="async" alt="{escape(product_name(product), quote=True)}">'
@@ -314,50 +314,28 @@ def product_card(product):
     return f'<article class="product-card"><a href="/products/{slug}/">{photos}<h2>{escape(product_name(product))}</h2>{pricing}</a></article>'
 
 
-def inquiry_product_page(product, site):
-    path = f"/products/{slugify(product['id'])}/"
-    name = product_name(product)
-    description = product_description(product)
-    images = [product["image"], product.get("hoverImage"), *(product.get("gallery") or [])]
-    images = list(dict.fromkeys(src for src in images if src))
-    pictures = "".join(
-        f'<img src="{escape(src, quote=True)}" width="900" height="900" '
-        f'loading="{"eager" if i == 0 else "lazy"}" decoding="async" alt="{escape(name, quote=True)} 商品画像 {i + 1}">'
-        for i, src in enumerate(images)
-    )
-    line = escape(product.get("lineLink") or site.get("defaultLINELink") or "/pages/line/", quote=True)
-    instagram = escape(product.get("instagramLink") or site.get("defaultInstagramLink") or "/contact/", quote=True)
-    category = product["category"]
-    body = f'''<nav class="breadcrumbs" aria-label="現在位置"><a href="/">ホーム</a> / <a href="/collections/{category}/">{escape(COLLECTIONS[category][0])}</a> / {escape(name)}</nav>
-<div class="catalog-detail"><div class="catalog-photos">{pictures}</div><section class="product-info">
-<h1>{escape(name)}</h1><p>{escape(description)}</p><p>品番 <strong>{escape(product['id'].upper())}</strong></p>
-<p>価格、サイズ、納期はご注文前にご案内します。お問い合わせ時に品番とご希望の数量をお知らせください。</p>
-<div class="catalog-order"><a href="{line}" target="_blank" rel="noopener">LINEで注文</a><a href="{instagram}" target="_blank" rel="noopener">Instagramで注文</a></div>
-</section></div>'''
-    schema = {"@context": "https://schema.org", "@type": "Product", "brand": {"@type": "Brand", "name": BRAND},
-              "name": name, "description": description, "sku": product["id"], "image": [absolute_url(src) for src in images]}
-    return path, page(f"{name} | TEAMSPIRIT-JP", description, path, body, schema, site,
-                      extra_head='<link rel="stylesheet" href="/assets/catalog.css?v=2">')
+STANDARD_SHIRT_SIZES = [
+    {"size": "90 (S)", "length": "67", "bodyWidth": "48", "shoulder": "42", "sleeve": "19", "height": "160〜165", "weight": "50〜60"},
+    {"size": "95 (M)", "length": "69", "bodyWidth": "50", "shoulder": "44", "sleeve": "20", "height": "165〜170", "weight": "60〜70"},
+    {"size": "100 (L)", "length": "71", "bodyWidth": "52", "shoulder": "46", "sleeve": "21", "height": "170〜175", "weight": "70〜80"},
+    {"size": "105 (XL)", "length": "73", "bodyWidth": "54", "shoulder": "48", "sleeve": "22", "height": "175〜180", "weight": "80〜90"},
+    {"size": "110 (2XL)", "length": "75", "bodyWidth": "56", "shoulder": "50", "sleeve": "23", "height": "180〜185", "weight": "90〜100"},
+    {"size": "115 (3XL)", "length": "77", "bodyWidth": "58", "shoulder": "52", "sleeve": "24", "height": "185〜190", "weight": "100〜110"},
+    {"size": "120 (4XL)", "length": "79", "bodyWidth": "60", "shoulder": "54", "sleeve": "25", "height": "190〜195", "weight": "110〜120"},
+]
+STANDARD_PANTS_SIZES = [
+    {"size": "S", "length": "40", "waist": "52", "hip": "64"},
+    {"size": "M", "length": "42", "waist": "54", "hip": "67"},
+    {"size": "L", "length": "44", "waist": "56", "hip": "69"},
+    {"size": "XL", "length": "46", "waist": "58", "hip": "71"},
+    {"size": "2XL", "length": "48", "waist": "60", "hip": "74"},
+    {"size": "3XL", "length": "50", "waist": "62", "hip": "76"},
+]
 
 
-def product_page(product, site):
-    if product.get("orderByInquiry"):
-        return inquiry_product_page(product, site)
-    slug = slugify(product.get("id"))
-    path = f"/products/{slug}/"
-    name = product_name(product)
-    description = product_description(product)
-    image = product.get("image") or ""
-    gallery = [image, product.get("hoverImage"), *(product.get("gallery") or [])]
-    gallery = list(dict.fromkeys(x for x in gallery if x))
-    main_image = gallery[0] if gallery else ""
-    gallery_thumbs = "".join(
-        f'<button class="product-thumbnail{(" active" if i == 0 else "")}" type="button" data-gallery-src="{escape(x, quote=True)}" aria-label="商品画像 {i+1} を表示"><img src="{escape(x, quote=True)}" width="120" height="120" loading="lazy" decoding="async" alt="{escape(name, quote=True)} サッカーユニフォーム プレビュー {i+1}"></button>'
-        for i, x in enumerate(gallery)
-    )
-    gallery_html = f'<div class="product-gallery-main"><img id="productMainImage" src="{escape(main_image, quote=True)}" width="900" height="900" decoding="async" fetchpriority="high" alt="{escape(name, quote=True)} メイン写真 - サッカーユニフォーム"></div><div class="product-thumbnails" aria-label="商品画像を選択">{gallery_thumbs}</div>'
-    shirt_sizes = product.get("sizeChart") or []
-    pants_sizes = product.get("pantsSizeChart") or []
+def size_guide(product, *, inquiry=False, default_tab="tab-shirt"):
+    shirt_sizes = product.get("sizeChart") or (STANDARD_SHIRT_SIZES if inquiry else [])
+    pants_sizes = product.get("pantsSizeChart") or (STANDARD_PANTS_SIZES if inquiry else [])
     cells_th = lambda rows, key: "".join(f"<th>{escape(str(row.get(key, '')))}</th>" for row in rows)
     cells_td = lambda rows, key: "".join(f"<td>{escape(str(row.get(key, '')))}</td>" for row in rows)
 
@@ -387,7 +365,21 @@ def product_page(product, site):
         + '<tr><th>身幅 (cm)</th><td>36</td><td>39</td><td>42</td><td>45</td><td>48</td></tr></tbody></table>'
     )
 
-    size_guide_html = f'''<div class="product-size-guide-card" id="sizeGuideCard">
+    def tab_attributes(tab):
+        selected = tab == default_tab
+        return f'role="tab" aria-selected="{str(selected).lower()}" aria-controls="{tab}"'
+
+    def panel_attributes(tab):
+        selected = tab == default_tab
+        active = " active" if selected else ""
+        visibility = "" if selected else ' style="display:none;"'
+        return f'class="size-panel{active}" id="{tab}" role="tabpanel"{visibility}'
+
+    reminder = (
+        '<p class="size-note">※ サイズ表は参考値です。モデルごとの実寸・対応サイズは公式LINEでご確認ください。</p>'
+        if inquiry else ""
+    )
+    return f'''<div class="product-size-guide-card" id="sizeGuideCard">
   <div class="size-guide-header">
     <div class="size-guide-title">
       <span class="size-guide-icon">📏</span>
@@ -396,28 +388,28 @@ def product_page(product, site):
     <span class="size-guide-badge">男女兼用・キッズ対応（昇華プリント込）</span>
   </div>
   <div class="size-guide-tabs" role="tablist" aria-label="サイズ寸法表タブ">
-    <button type="button" class="size-tab-btn active" data-tab="tab-shirt" role="tab" aria-selected="true"><span class="tab-emoji">🎽</span> 上着（シャツ）</button>
-    <button type="button" class="size-tab-btn" data-tab="tab-pants" role="tab" aria-selected="false"><span class="tab-emoji">🩳</span> ハーフパンツ</button>
-    <button type="button" class="size-tab-btn" data-tab="tab-kids" role="tab" aria-selected="false"><span class="tab-emoji">🧒</span> ジュニア・キッズ</button>
-    <button type="button" class="size-tab-btn" data-tab="tab-all" role="tab" aria-selected="false"><span class="tab-emoji">📋</span> 全て表示</button>
+    <button type="button" class="size-tab-btn{" active" if default_tab == "tab-shirt" else ""}" data-tab="tab-shirt" {tab_attributes("tab-shirt")}><span class="tab-emoji">🎽</span> 上着（シャツ）</button>
+    <button type="button" class="size-tab-btn{" active" if default_tab == "tab-pants" else ""}" data-tab="tab-pants" {tab_attributes("tab-pants")}><span class="tab-emoji">🩳</span> ハーフパンツ</button>
+    <button type="button" class="size-tab-btn{" active" if default_tab == "tab-kids" else ""}" data-tab="tab-kids" {tab_attributes("tab-kids")}><span class="tab-emoji">🧒</span> ジュニア・キッズ</button>
+    <button type="button" class="size-tab-btn{" active" if default_tab == "tab-all" else ""}" data-tab="tab-all" {tab_attributes("tab-all")}><span class="tab-emoji">📋</span> 全て表示</button>
   </div>
   <div class="size-guide-panels">
-    <div class="size-panel active" id="tab-shirt" role="tabpanel">
+    <div {panel_attributes("tab-shirt")}>
       <div class="size-panel-caption"><span>【上着（シャツ）大人用 実寸寸法表】</span><span class="size-scroll-hint">👉 左右スワイプで全サイズ表示</span></div>
       <div class="size-guide-table-wrap">{shirt_table}</div>
       <p class="size-note">※ 伸縮性マイクロメッシュ素材。測定方法により1〜2cm程度の誤差が生じる場合があります。</p>
     </div>
-    <div class="size-panel" id="tab-pants" role="tabpanel" style="display:none;">
+    <div {panel_attributes("tab-pants")}>
       <div class="size-panel-caption"><span>【パンツ（ハーフパンツ）大人用 実寸寸法表】</span><span class="size-scroll-hint">👉 左右スワイプで全サイズ表示</span></div>
       <div class="size-guide-table-wrap">{pants_table}</div>
       <p class="size-note">※ ウエストは平置き採寸です。ゴム＋内側調整紐付きで柔軟に伸縮します。</p>
     </div>
-    <div class="size-panel" id="tab-kids" role="tabpanel" style="display:none;">
+    <div {panel_attributes("tab-kids")}>
       <div class="size-panel-caption"><span>【ジュニア・キッズ（120〜160cm）実寸目安表】</span><span class="size-scroll-hint">👉 左右スワイプで全サイズ表示</span></div>
       <div class="size-guide-table-wrap">{kids_table}</div>
       <p class="size-note">※ お子様の成長期を考慮し、ややゆとりのある1サイズ大きめのご注文もおすすめです。</p>
     </div>
-    <div class="size-panel" id="tab-all" role="tabpanel" style="display:none;">
+    <div {panel_attributes("tab-all")}>
       <div class="size-panel-caption"><span>【1. 上着（シャツ）実寸寸法表】</span></div>
       <div class="size-guide-table-wrap">{shirt_table}</div>
       <div class="size-panel-caption" style="margin-top:10px;"><span>【2. パンツ（ハーフパンツ）実寸寸法表】</span></div>
@@ -427,11 +419,29 @@ def product_page(product, site):
       <p class="size-note">※ 全サイズ共通：測定方法により1〜2cm程度の誤差が生じる場合があります。</p>
     </div>
   </div>
+  {reminder}
   <div class="size-guide-footer">
     <span>💡 <strong>サイズ選びでお悩みですか？</strong> 公式LINEにて着用者の身長・体重をご相談いただければ、専任スタッフが最適な推奨サイズをご案内いたします。</span>
   </div>
 </div>'''
-    delivery_specs_html = f'''<div class="product-delivery-specs-card">
+
+
+def delivery_specs(*, inquiry=False):
+    print_details = (
+        "標準の昇華プリントは、チーム名・背番号・胸番号・ロゴまで追加料金なし。対応範囲はモデル別にご案内します。"
+        if inquiry else "チーム名・背番号・胸番号・チームロゴ・エンブレムまで<strong>何箇所入れても追加プリント料金0円</strong>。生地と一体化し剥がれ・色落ち永久ゼロ。"
+    )
+    fabric_details = (
+        "ユニフォームには吸汗速乾ポリエステルメッシュを使用。生地・縫製の仕様はモデル別にご案内します。"
+        if inquiry else "超軽量ポリエステル100%吸汗速乾メッシュ生地。耐久性の高いダブルステッチ補強二重縫製で、激しい運動や洗濯でも型崩れしません。"
+    )
+    reorder_details = (
+        "<strong>1枚から追加注文のご相談が可能</strong>です。追加分の料金・サイズ・納期は公式LINEでご案内します。"
+        if inquiry else "新メンバー加入時も初回と同じ割引価格（上下セット¥4,800 / 単品）で<strong>1枚からいつでも追加注文可能</strong>。サイズ相談は公式LINEで24h受付。"
+    )
+    print_title = "昇華プリント・チーム名入れ" if inquiry else "フル昇華プリント無料"
+    fabric_title = "生地・縫製の仕様" if inquiry else "プロ仕様高機能マイクロメッシュ"
+    return f'''<div class="product-delivery-specs-card">
   <div class="specs-card-header">
     <span class="specs-icon">🚚</span>
     <strong>お届け・納期・製品仕様・安心保証</strong>
@@ -442,19 +452,78 @@ def product_page(product, site):
       <p>全国一律 <strong>600円</strong>（10,000円以上で<strong>送料無料</strong>）。デザイン確定後、通常約14〜21日でお手元へ納品（特急仕上げも公式LINEにてご相談可能）。</p>
     </div>
     <div class="specs-item">
-      <span class="specs-item-title">🎨 フル昇華プリント無料</span>
-      <p>チーム名・背番号・胸番号・チームロゴ・エンブレムまで<strong>何箇所入れても追加プリント料金0円</strong>。生地と一体化し剥がれ・色落ち永久ゼロ。</p>
+      <span class="specs-item-title">🎨 {print_title}</span>
+      <p>{print_details}</p>
     </div>
     <div class="specs-item">
-      <span class="specs-item-title">✨ プロ仕様高機能マイクロメッシュ</span>
-      <p>超軽量ポリエステル100%吸汗速乾メッシュ生地。耐久性の高いダブルステッチ補強二重縫製で、激しい運動や洗濯でも型崩れしません。</p>
+      <span class="specs-item-title">✨ {fabric_title}</span>
+      <p>{fabric_details}</p>
     </div>
     <div class="specs-item">
       <span class="specs-item-title">🛡️ 1枚からの追加注文OK & サポート</span>
-      <p>新メンバー加入時も初回と同じ割引価格（上下セット¥4,800 / 単品）で<strong>1枚からいつでも追加注文可能</strong>。サイズ相談は公式LINEで24h受付。</p>
+      <p>{reorder_details}</p>
     </div>
   </div>
 </div>'''
+
+
+def inquiry_product_page(product, site):
+    path = f"/products/{slugify(product['id'])}/"
+    name = product_name(product)
+    description = product_description(product)
+    images = [product["image"], product.get("hoverImage"), *(product.get("gallery") or [])]
+    images = list(dict.fromkeys(src for src in images if src))
+    pictures = "".join(
+        f'<img src="{escape(src, quote=True)}" width="900" height="900" '
+        f'loading="{"eager" if i == 0 else "lazy"}" decoding="async" alt="{escape(name, quote=True)} 商品画像 {i + 1}">'
+        for i, src in enumerate(images)
+    )
+    line = escape(product.get("lineLink") or site.get("defaultLINELink") or "/pages/line/", quote=True)
+    category = product.get("category") or "all-products"
+    if category not in COLLECTIONS:
+        category = MERGED_COLLECTIONS.get(category, "all-products")
+    sku = escape(str(product["id"]).upper())
+    guide = size_guide(product, inquiry=True, default_tab="tab-kids" if category == "kids" else "tab-shirt")
+    body = f'''<nav class="breadcrumbs" aria-label="現在位置"><a href="/">ホーム</a> / <a href="/collections/{category}/">{escape(COLLECTIONS[category][0])}</a> / {escape(name)}</nav>
+<article class="catalog-detail">
+<div class="catalog-media"><div class="catalog-photos">{pictures}</div></div>
+<section class="product-info">
+<p class="eyebrow">TEAMSPIRIT-JP COLLECTION</p>
+<h1>{escape(name)}</h1>
+<p class="catalog-quote-price">価格はお問い合わせください</p>
+<div class="catalog-order"><a class="catalog-line-quote" href="{line}" target="_blank" rel="noopener">LINEで見積もりを依頼</a></div>
+<p>{escape(description)}</p>
+<p class="catalog-sku">品番 <strong>{sku}</strong></p>
+<p class="catalog-quote-details">お見積もりの際は、品番・ご希望のサイズ・数量をLINEでお知らせください。セット内容・名入れ・納期もご相談いただけます。</p>
+<a class="catalog-size-link" href="#sizeGuideCard">サイズ表を見る</a>
+</section>
+{guide}
+{delivery_specs(inquiry=True)}
+</article>'''
+    schema = {"@context": "https://schema.org", "@type": "Product", "brand": {"@type": "Brand", "name": BRAND},
+              "name": name, "description": description, "sku": product["id"], "image": [absolute_url(src) for src in images]}
+    return path, page(f"{name} | TEAMSPIRIT-JP", description, path, body, schema, site,
+                      extra_head='<link rel="stylesheet" href="/assets/catalog.css?v=3">')
+
+
+def product_page(product, site):
+    if product.get("orderByInquiry"):
+        return inquiry_product_page(product, site)
+    slug = slugify(product.get("id"))
+    path = f"/products/{slug}/"
+    name = product_name(product)
+    description = product_description(product)
+    image = product.get("image") or ""
+    gallery = [image, product.get("hoverImage"), *(product.get("gallery") or [])]
+    gallery = list(dict.fromkeys(x for x in gallery if x))
+    main_image = gallery[0] if gallery else ""
+    gallery_thumbs = "".join(
+        f'<button class="product-thumbnail{(" active" if i == 0 else "")}" type="button" data-gallery-src="{escape(x, quote=True)}" aria-label="商品画像 {i+1} を表示"><img src="{escape(x, quote=True)}" width="120" height="120" loading="lazy" decoding="async" alt="{escape(name, quote=True)} サッカーユニフォーム プレビュー {i+1}"></button>'
+        for i, x in enumerate(gallery)
+    )
+    gallery_html = f'<div class="product-gallery-main"><img id="productMainImage" src="{escape(main_image, quote=True)}" width="900" height="900" decoding="async" fetchpriority="high" alt="{escape(name, quote=True)} メイン写真 - サッカーユニフォーム"></div><div class="product-thumbnails" aria-label="商品画像を選択">{gallery_thumbs}</div>'
+    size_guide_html = size_guide(product)
+    delivery_specs_html = delivery_specs()
     default_reviews = [
         {
             "author": "FCクラッキ様（社会人サッカーチーム代表）",

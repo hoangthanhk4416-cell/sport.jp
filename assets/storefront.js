@@ -101,6 +101,47 @@
     update();
   }
 
+  function enhanceInquirySizeGuide(guide) {
+    if (!guide) return;
+    const tabs = [...guide.querySelectorAll('.size-tab-btn')];
+    const panels = [...guide.querySelectorAll('.size-panel')];
+    function select(tab) {
+      tabs.forEach(button => {
+        const active = button === tab;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-selected', String(active));
+        button.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach(panel => {
+        const active = panel.id === tab.getAttribute('aria-controls');
+        panel.classList.toggle('active', active);
+        panel.style.display = active ? '' : 'none';
+      });
+    }
+    tabs.forEach((button, index) => {
+      button.id = button.dataset.tab + '-button';
+      panels.find(panel => panel.id === button.dataset.tab)?.setAttribute('aria-labelledby', button.id);
+      button.addEventListener('click', () => select(button));
+      button.addEventListener('keydown', event => {
+        const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+        if (!offset && event.key !== 'Home' && event.key !== 'End') return;
+        event.preventDefault();
+        const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs.at(-1)
+          : tabs[(index + offset + tabs.length) % tabs.length];
+        select(next);
+        next.focus();
+      });
+    });
+    guide.querySelectorAll('.size-guide-table-wrap').forEach(wrapper => {
+      if (!wrapper.previousElementSibling) return;
+      wrapper.tabIndex = 0;
+      wrapper.setAttribute('role', 'region');
+      wrapper.setAttribute('aria-label', wrapper.previousElementSibling.textContent.trim());
+    });
+    const selected = tabs.find(button => button.getAttribute('aria-selected') === 'true');
+    if (selected) select(selected);
+  }
+
   function enableProductSwipe() {
     const gallery = document.querySelector('.product-gallery-main');
     const thumbnails = [...document.querySelectorAll('.product-thumbnail')];
@@ -128,7 +169,7 @@
     if (!heading) return;
     const price = info.querySelector('.current-price');
     const priced = Boolean(price);
-    const quote = info.querySelector('.catalog-order a[href*="lin.ee"]');
+    const quote = info.querySelector('.catalog-line-quote');
     const options = info.querySelector('.product-options h2');
     if (!priced && !quote) return;
 
@@ -142,7 +183,7 @@
     const actions = create('div', 'storefront-early-actions');
     const bar = create('div', 'storefront-order-bar');
     const barPrice = create('span', 'storefront-bar-price');
-    const order = create('a', 'storefront-action', priced ? '注文・無料サンプル' : 'LINEで見積もり');
+    const order = create('a', 'storefront-action', priced ? '注文・無料サンプル' : quote.textContent.trim());
     if (priced) {
       const pricing = price.closest('.product-pricing');
       heading.after(pricing, actions);
@@ -155,14 +196,12 @@
       });
       enableProductSwipe();
     } else {
-      const originalActions = quote.closest('.catalog-order');
-      heading.after(originalActions);
-      quote.textContent = 'LINEで見積もり';
       order.href = quote.href;
       order.target = quote.target;
       order.rel = quote.rel;
       const gallery = detail.querySelector('.catalog-photos');
       if (gallery) enhanceInquiryGallery(gallery);
+      enhanceInquirySizeGuide(detail.querySelector('#sizeGuideCard'));
     }
     const mobileOrder = order.cloneNode(true);
     if (priced) {
@@ -183,7 +222,7 @@
     document.body.classList.add('storefront-with-order-bar');
 
     function updatePrice() {
-      const value = price?.textContent.trim() || '価格はお見積もり';
+      const value = price?.textContent.trim() || info.querySelector('.catalog-quote-price')?.textContent.trim() || '';
       summaryPrice.textContent = value;
       barPrice.textContent = value;
     }
