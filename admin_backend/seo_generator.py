@@ -286,7 +286,13 @@ def page(title, description, canonical_path, body, schema, site, robots="index, 
 
     support_scripts = '<script src="/assets/support-chat-config.js?v=20260815-9"></script><script src="/assets/support-chat.js?v=20260815-9" defer></script>'
 
-    return f"""<!doctype html><html lang="ja"><head><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-G78TR6SZLW"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-G78TR6SZLW');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}"><meta name="robots" content="{robots}"><meta name="theme-color" content="#0b1120"><meta name="format-detection" content="telephone=no"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="ja-JP" href="{canonical}"><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/seo-pages.css?v=20260815-3"><link rel="stylesheet" href="/assets/contact-icons.css"><link rel="stylesheet" href="/assets/support-chat.css?v=20260815-10">{extra_head}<meta property="og:type" content="{og_type}"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="TEAMSPIRIT-JP"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:url" content="{canonical}">{image_meta}<script type="application/ld+json">{encoded_schema}</script></head><body>{header()}<main>{body}</main>{footer(site)}{extra_scripts}{support_scripts}</body></html>"""
+    storefront_layout = ('<link rel="stylesheet" href="/assets/storefront.css?v=1">'
+                         '<script src="/assets/storefront.js?v=1" defer></script>')
+    storefront_class = "storefront-page"
+    if canonical_path.startswith(("/collections/", "/products/")):
+        storefront_class += " storefront-shopping"
+
+    return f"""<!doctype html><html lang="ja"><head><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-G78TR6SZLW"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-G78TR6SZLW');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}"><meta name="robots" content="{robots}"><meta name="theme-color" content="#0b1120"><meta name="format-detection" content="telephone=no"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="ja-JP" href="{canonical}"><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/seo-pages.css?v=20260815-3"><link rel="stylesheet" href="/assets/contact-icons.css"><link rel="stylesheet" href="/assets/support-chat.css?v=20260815-10">{extra_head}<meta property="og:type" content="{og_type}"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="TEAMSPIRIT-JP"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:url" content="{canonical}">{image_meta}<script type="application/ld+json">{encoded_schema}</script>{storefront_layout}</head><body class="{storefront_class}">{header()}<main>{body}</main>{footer(site)}{extra_scripts}{support_scripts}</body></html>"""
 
 
 def product_card(product):
@@ -932,7 +938,7 @@ if(sizeCard){
     }
 
     order_head = '<link rel="stylesheet" href="/assets/order-flow.css?v=20260814-1">'
-    order_scripts = '<script src="/assets/order-config.js"></script><script src="/assets/order-flow.js?v=20260814-1" defer></script>'
+    order_scripts = '<script src="/assets/order-config.js"></script><script src="/assets/order-flow.js?v=20260814-1" defer></script><script src="/assets/product-fabric-notice.js?v=20261204-1" defer></script>'
     page_title = f"{name} | サッカーユニフォーム オーダー・上下セット | TEAMSPIRIT-JP"
     return path, page(page_title, description, path, body, schema, site, extra_head=order_head, extra_scripts=order_scripts)
 
