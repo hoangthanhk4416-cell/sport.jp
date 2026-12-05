@@ -23,7 +23,7 @@ from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from seo_generator import STANDARD_PANTS_SIZES, STANDARD_SHIRT_SIZES, generate_seo_pages
+from seo_generator import STANDARD_PANTS_SIZES, STANDARD_SHIRT_SIZES, generate_seo_pages, uniform_sizes
 
 
 APP_NAME = "TEAMSPIRIT-JP Workspace"
@@ -371,20 +371,8 @@ def normalize_site(site):
             product["price"] = "ê°€ê²©ë¬¸ì˜"
             product["hidden"] = True
             product["homeFeatured"] = False
-        rows = product.get("sizeChart")
-        has_current_shirt_chart = isinstance(rows, list) and len(rows) == 7 and all(
-            isinstance(row, dict) and str(row.get("bodyWidth", "")).strip() and str(row.get("sleeve", "")).strip()
-            for row in rows
-        )
-        if not has_current_shirt_chart:
-            product["sizeChart"] = [dict(row) for row in STANDARD_SHIRT_SIZES]
-        pants_rows = product.get("pantsSizeChart")
-        has_current_pants_chart = isinstance(pants_rows, list) and len(pants_rows) == 6 and all(
-            isinstance(row, dict) and str(row.get("waist", "")).strip() and str(row.get("hip", "")).strip()
-            for row in pants_rows
-        )
-        if not has_current_pants_chart:
-            product["pantsSizeChart"] = [dict(row) for row in STANDARD_PANTS_SIZES]
+        product["sizeChart"] = uniform_sizes(product.get("sizeChart"), STANDARD_SHIRT_SIZES)
+        product["pantsSizeChart"] = uniform_sizes(product.get("pantsSizeChart"), STANDARD_PANTS_SIZES)
     return site
 
 

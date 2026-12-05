@@ -1,5 +1,6 @@
 import json
 import re
+import sys
 from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
@@ -322,56 +323,62 @@ def product_card(product):
     return f'<article class="product-card"><a href="/products/{slug}/">{photos}<h2>{escape(product_name(product))}</h2>{pricing}</a></article>'
 
 
-STANDARD_SHIRT_SIZES = [
-    {"size": "90 (S)", "length": "67", "bodyWidth": "48", "shoulder": "42", "sleeve": "19", "height": "160〜165", "weight": "50〜60"},
-    {"size": "95 (M)", "length": "69", "bodyWidth": "50", "shoulder": "44", "sleeve": "20", "height": "165〜170", "weight": "60〜70"},
-    {"size": "100 (L)", "length": "71", "bodyWidth": "52", "shoulder": "46", "sleeve": "21", "height": "170〜175", "weight": "70〜80"},
-    {"size": "105 (XL)", "length": "73", "bodyWidth": "54", "shoulder": "48", "sleeve": "22", "height": "175〜180", "weight": "80〜90"},
-    {"size": "110 (2XL)", "length": "75", "bodyWidth": "56", "shoulder": "50", "sleeve": "23", "height": "180〜185", "weight": "90〜100"},
-    {"size": "115 (3XL)", "length": "77", "bodyWidth": "58", "shoulder": "52", "sleeve": "24", "height": "185〜190", "weight": "100〜110"},
-    {"size": "120 (4XL)", "length": "79", "bodyWidth": "60", "shoulder": "54", "sleeve": "25", "height": "190〜195", "weight": "110〜120"},
-]
-STANDARD_PANTS_SIZES = [
-    {"size": "S", "length": "40", "waist": "52", "hip": "64"},
-    {"size": "M", "length": "42", "waist": "54", "hip": "67"},
-    {"size": "L", "length": "44", "waist": "56", "hip": "69"},
-    {"size": "XL", "length": "46", "waist": "58", "hip": "71"},
-    {"size": "2XL", "length": "48", "waist": "60", "hip": "74"},
-    {"size": "3XL", "length": "50", "waist": "62", "hip": "76"},
-]
+def load_uniform_sizes():
+    base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+    source = (base / "seed/site/assets/uniform-size-chart.js").read_text(encoding="utf-8")
+    return json.loads(source.partition(" = ")[2].strip().removesuffix(";"))
+
+
+UNIFORM_SIZES = load_uniform_sizes()
+
+
+def standard_sizes(section):
+    chart = UNIFORM_SIZES[section]
+    keys = ["size", *(field[0] for field in chart["fields"])]
+    return [dict(zip(keys, row, strict=True)) for row in chart["rows"]]
+
+
+STANDARD_SHIRT_SIZES = standard_sizes("shirt")
+STANDARD_PANTS_SIZES = standard_sizes("pants")
+
+
+def uniform_sizes(rows, defaults):
+    if isinstance(rows, list) and len(rows) == len(defaults) and all(
+        isinstance(row, dict) and row.get("size") == standard["size"]
+        and all(str(row.get(key) or "").strip() for key in standard)
+        for row, standard in zip(rows, defaults)
+    ):
+        return rows
+    return [dict(row) for row in defaults]
+
+
+def uniform_size_table(rows, fields):
+    headers = "".join(f'<th scope="col">{escape(str(row["size"]))}</th>' for row in rows)
+    measurements = []
+    for key, label, _ in fields:
+        values = "".join(f"<td>{escape(str(row[key]))}</td>" for row in rows)
+        measurements.append(f'<tr><th scope="row">{escape(label)} (cm)</th>{values}</tr>')
+    return ('<table class="size-table"><thead><tr><th scope="col">サイズ</th>' + headers
+            + '</tr></thead><tbody>' + "".join(measurements) + '</tbody></table>')
 
 
 def size_guide(product, *, inquiry=False, default_tab="tab-shirt"):
-    shirt_sizes = product.get("sizeChart") or (STANDARD_SHIRT_SIZES if inquiry else [])
-    pants_sizes = product.get("pantsSizeChart") or (STANDARD_PANTS_SIZES if inquiry else [])
-    cells_th = lambda rows, key: "".join(f"<th>{escape(str(row.get(key, '')))}</th>" for row in rows)
-    cells_td = lambda rows, key: "".join(f"<td>{escape(str(row.get(key, '')))}</td>" for row in rows)
-
-    shirt_headers = cells_th(shirt_sizes, "size")
-    shirt_table = (
-        '<table class="size-table"><thead><tr><th>サイズ</th>' + shirt_headers + '</tr></thead><tbody>'
-        + '<tr><th>着丈 (cm)</th>' + cells_td(shirt_sizes, "length") + '</tr>'
-        + '<tr><th>身幅 (cm)</th>' + cells_td(shirt_sizes, "bodyWidth") + '</tr>'
-        + '<tr><th>肩幅 (cm)</th>' + cells_td(shirt_sizes, "shoulder") + '</tr>'
-        + '<tr><th>袖丈 (cm)</th>' + cells_td(shirt_sizes, "sleeve") + '</tr>'
-        + '<tr><th>身長の目安 (cm)</th>' + cells_td(shirt_sizes, "height") + '</tr>'
-        + '<tr><th>体重の目安 (kg)</th>' + cells_td(shirt_sizes, "weight") + '</tr></tbody></table>'
-    )
-
-    pants_headers = cells_th(pants_sizes, "size")
-    pants_table = (
-        '<table class="size-table"><thead><tr><th>サイズ</th>' + pants_headers + '</tr></thead><tbody>'
-        + '<tr><th>総丈 (cm)</th>' + cells_td(pants_sizes, "length") + '</tr>'
-        + '<tr><th>ウエスト幅 (cm)</th>' + cells_td(pants_sizes, "waist") + '</tr>'
-        + '<tr><th>ヒップ幅 (cm)</th>' + cells_td(pants_sizes, "hip") + '</tr></tbody></table>'
-    )
-
-    kids_table = (
-        '<table class="size-table"><thead><tr><th>サイズ</th><th>120</th><th>130</th><th>140</th><th>150</th><th>160</th></tr></thead><tbody>'
-        + '<tr><th>身長の目安 (cm)</th><td>115〜125</td><td>125〜135</td><td>135〜145</td><td>145〜155</td><td>155〜165</td></tr>'
-        + '<tr><th>着丈 (cm)</th><td>50</td><td>53</td><td>56</td><td>60</td><td>64</td></tr>'
-        + '<tr><th>身幅 (cm)</th><td>36</td><td>39</td><td>42</td><td>45</td><td>48</td></tr></tbody></table>'
-    )
+    shirts = uniform_sizes(product.get("sizeChart"), STANDARD_SHIRT_SIZES)
+    pants = uniform_sizes(product.get("pantsSizeChart"), STANDARD_PANTS_SIZES)
+    shirt_fields = UNIFORM_SIZES["shirt"]["fields"]
+    pants_fields = UNIFORM_SIZES["pants"]["fields"]
+    measurements = [field for field in shirt_fields if field[0] != "height"]
+    heights = [field for field in shirt_fields if field[0] == "height"]
+    kids_shirts = [row for row in shirts if row["size"].isdigit()]
+    kids_pants = [row for row in pants if row["size"].isdigit()]
+    shirt_table = uniform_size_table(shirts, measurements)
+    pants_table = uniform_size_table(pants, pants_fields)
+    height_table = uniform_size_table(shirts, heights)
+    kids_shirt_table = uniform_size_table(kids_shirts, measurements)
+    kids_pants_table = uniform_size_table(kids_pants, pants_fields)
+    kids_height_table = uniform_size_table(kids_shirts, heights)
+    note = ("※ 身体寸法ではなく、製品の実寸です。測定誤差：±1〜2 cm。"
+            "サイズ表は目安です。体型やお好みの着用感に合わせて、ワンサイズ上・下をお選びください。")
 
     def tab_attributes(tab):
         selected = tab == default_tab
@@ -403,31 +410,35 @@ def size_guide(product, *, inquiry=False, default_tab="tab-shirt"):
   </div>
   <div class="size-guide-panels">
     <div {panel_attributes("tab-shirt")}>
-      <div class="size-panel-caption"><span>【上着（シャツ）大人用 実寸寸法表】</span><span class="size-scroll-hint">👉 左右スワイプで全サイズ表示</span></div>
+      <div class="size-panel-caption"><span>【シャツの実寸サイズ】</span><span class="size-scroll-hint">左右スワイプで全サイズ表示</span></div>
       <div class="size-guide-table-wrap">{shirt_table}</div>
-      <p class="size-note">※ 伸縮性マイクロメッシュ素材。測定方法により1〜2cm程度の誤差が生じる場合があります。</p>
+      <div class="size-guide-table-wrap">{height_table}</div>
+      <p class="size-note">{note}</p>
     </div>
     <div {panel_attributes("tab-pants")}>
-      <div class="size-panel-caption"><span>【パンツ（ハーフパンツ）大人用 実寸寸法表】</span><span class="size-scroll-hint">👉 左右スワイプで全サイズ表示</span></div>
+      <div class="size-panel-caption"><span>【パンツの実寸サイズ】</span><span class="size-scroll-hint">左右スワイプで全サイズ表示</span></div>
       <div class="size-guide-table-wrap">{pants_table}</div>
-      <p class="size-note">※ ウエストは平置き採寸です。ゴム＋内側調整紐付きで柔軟に伸縮します。</p>
+      <p class="size-note">{note}</p>
     </div>
     <div {panel_attributes("tab-kids")}>
-      <div class="size-panel-caption"><span>【ジュニア・キッズ（120〜160cm）実寸目安表】</span><span class="size-scroll-hint">👉 左右スワイプで全サイズ表示</span></div>
-      <div class="size-guide-table-wrap">{kids_table}</div>
-      <p class="size-note">※ お子様の成長期を考慮し、ややゆとりのある1サイズ大きめのご注文もおすすめです。</p>
+      <div class="size-panel-caption"><span>【ジュニア・キッズ（130〜160）シャツの実寸サイズ】</span></div>
+      <div class="size-guide-table-wrap">{kids_shirt_table}</div>
+      <div class="size-panel-caption" style="margin-top:10px;"><span>【ジュニア・キッズ（130〜160）パンツの実寸サイズ】</span></div>
+      <div class="size-guide-table-wrap">{kids_pants_table}</div>
+      <div class="size-guide-table-wrap">{kids_height_table}</div>
+      <p class="size-note">{note}</p>
     </div>
     <div {panel_attributes("tab-all")}>
-      <div class="size-panel-caption"><span>【1. 上着（シャツ）実寸寸法表】</span></div>
+      <div class="size-panel-caption"><span>【1. シャツの実寸サイズ】</span></div>
       <div class="size-guide-table-wrap">{shirt_table}</div>
-      <div class="size-panel-caption" style="margin-top:10px;"><span>【2. パンツ（ハーフパンツ）実寸寸法表】</span></div>
+      <div class="size-panel-caption" style="margin-top:10px;"><span>【2. パンツの実寸サイズ】</span></div>
       <div class="size-guide-table-wrap">{pants_table}</div>
-      <div class="size-panel-caption" style="margin-top:10px;"><span>【3. ジュニア・キッズ（120〜160cm）目安表】</span></div>
-      <div class="size-guide-table-wrap">{kids_table}</div>
-      <p class="size-note">※ 全サイズ共通：測定方法により1〜2cm程度の誤差が生じる場合があります。</p>
+      <div class="size-panel-caption" style="margin-top:10px;"><span>【3. 参考身長】</span></div>
+      <div class="size-guide-table-wrap">{height_table}</div>
+      <p class="size-note">{note}</p>
     </div>
   </div>
-  {reminder}
+{reminder}
   <div class="size-guide-footer">
     <span>💡 <strong>サイズ選びでお悩みですか？</strong> 公式LINEにて着用者の身長・体重をご相談いただければ、専任スタッフが最適な推奨サイズをご案内いたします。</span>
   </div>

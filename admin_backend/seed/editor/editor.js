@@ -75,7 +75,7 @@ async function createArticle(){const payload={title:$("#articleTitle").value,slu
 
 async function renderSeoReport(showStatus=true){const summaryBox=$("#seoSummary"),rowsBox=$("#seoRows");if(!summaryBox||!rowsBox)return;try{if(showStatus)setStatus("Đang kiểm tra SEO sản phẩm...");const report=await api("/api/seo-report");const summary=report.summary||{},rows=report.products||[];summaryBox.innerHTML=[["Tổng sản phẩm",summary.totalProducts||0],["Đang hiển thị",summary.publicProducts||0],["SEO OK",summary.okProducts||0],["Cần sửa",summary.issueProducts||0]].map(([label,value])=>`<div class="seo-metric"><span>${label}</span><b>${value}</b></div>`).join("");rowsBox.innerHTML=rows.map(row=>{const issues=row.issues||[],warnings=row.warnings||[];const cls=issues.length?"error":warnings.length?"warn":"ok";const label=issues.length?"Cần sửa":warnings.length?"Cảnh báo":"OK";const list=[...issues,...warnings].map(item=>`<li>${esc(item)}</li>`).join("");return `<tr><td><b>${esc(row.name||row.id)}</b><br><small>${esc(row.id||"")}</small></td><td><div class="seo-url">${esc(row.url||"")}</div></td><td><span class="seo-status ${cls}">${label}</span>${list?`<ul class="seo-issues">${list}</ul>`:""}</td></tr>`}).join("")||'<tr><td colspan="3">Chưa có sản phẩm.</td></tr>';if(showStatus)setStatus(`SEO: ${summary.okProducts||0}/${summary.publicProducts||0} sản phẩm đang hiển thị đạt kiểm tra cơ bản.`)}catch(error){if(summaryBox)summaryBox.innerHTML='<p class="muted">Không kiểm tra được SEO.</p>';if(rowsBox)rowsBox.innerHTML='';if(showStatus)setStatus('Lỗi kiểm tra SEO: '+error.message,'error')}}
 
-function wire(){$$('.nav-item').forEach(button=>button.onclick=()=>panel(button.dataset.panel));$$('[data-open-panel]').forEach(button=>button.onclick=()=>panel(button.dataset.openPanel));$("#saveButton").onclick=()=>saveSite();$("#publishButton").onclick=publish;$("#publishSettingsButton").onclick=publish;$("#previewButton").onclick=()=>window.open('/preview/','_blank');$("#syncButton").onclick=sync;$("#syncSettingsButton").onclick=sync;$("#saveSettingsButton").onclick=saveSettings;$("#openLiveButton").onclick=()=>window.open(settings.siteUrl||'https://teamspirit.co.kr/','_blank');if($("#refreshSeoButton"))$("#refreshSeoButton").onclick=()=>renderSeoReport(true);$("#exportButton").onclick=async()=>{try{const result=await api('/api/export');setStatus('Đã xuất ZIP: '+result.path)}catch(error){setStatus('Lỗi xuất ZIP: '+error.message)}};$("#bannerFiles").onchange=async event=>{try{site.heroImages.push(...await uploadMany(event.target.files));site.heroImage=site.heroImages[0]||"";event.target.value='';renderBanners();renderStats();markDirty()}catch(error){setStatus('Lỗi tải banner: '+error.message)}};$("#addProductButton").onclick=()=>{const category=productFilter==='all'?'custom':productFilter;site.products.push({id:'product-'+Date.now(),name:'Sản phẩm mới',category,price:'0원',oldPrice:'',sale:'',badge:'',image:'',hoverImage:'',gallery:[],sizeChart:defaultSizes(),collections:[],hidden:false,kakaoLink:'',instagramLink:''});openProduct=site.products.length-1;renderProducts();renderStats();markDirty()};$("#addKitButton").onclick=()=>{site.teamKitSlides.push({title:'Team Kit mới',image:'',productIds:[]});renderKits();renderStats();markDirty()};$("#newArticleButton").onclick=()=>{$("#articleTitle").value='';$("#articleSlug").value='';$("#articleDescription").value='';$("#articleBody").innerHTML='<p>Viết nội dung bài viết tại đây...</p>';$("#articleDialog").showModal()};$("#articleTitle").oninput=event=>{if(!$("#articleSlug").dataset.manual)$("#articleSlug").value=event.target.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')};$("#articleSlug").oninput=()=>$("#articleSlug").dataset.manual='1';$$('[data-command]').forEach(button=>button.onclick=()=>document.execCommand(button.dataset.command,false,button.dataset.value||null));$("#insertArticleImage").onclick=()=>$("#articleImageFile").click();$("#articleImageFile").onchange=async event=>{if(!event.target.files[0])return;const url=await upload(event.target.files[0]);$("#articleBody").focus();document.execCommand('insertHTML',false,`<img src="${url}" alt="">`)};$("#createArticleButton").onclick=createArticle;if($("#savePageButton"))$("#savePageButton").onclick=savePage;if($("#previewPageButton"))$("#previewPageButton").onclick=()=>selectedPage&&window.open('/preview/'+selectedPage,'_blank');window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}})}
+function wire(){$$('.nav-item').forEach(button=>button.onclick=()=>panel(button.dataset.panel));$$('[data-open-panel]').forEach(button=>button.onclick=()=>panel(button.dataset.openPanel));$("#saveButton").onclick=()=>saveSite();$("#publishButton").onclick=publish;$("#publishSettingsButton").onclick=publish;$("#previewButton").onclick=()=>window.open('/preview/','_blank');$("#syncButton").onclick=sync;$("#syncSettingsButton").onclick=sync;$("#saveSettingsButton").onclick=saveSettings;$("#openLiveButton").onclick=()=>window.open(settings.siteUrl||'https://teamspirit.co.kr/','_blank');if($("#refreshSeoButton"))$("#refreshSeoButton").onclick=()=>renderSeoReport(true);$("#exportButton").onclick=async()=>{try{const result=await api('/api/export');setStatus('Đã xuất ZIP: '+result.path)}catch(error){setStatus('Lỗi xuất ZIP: '+error.message)}};$("#bannerFiles").onchange=async event=>{try{site.heroImages.push(...await uploadMany(event.target.files));site.heroImage=site.heroImages[0]||"";event.target.value='';renderBanners();renderStats();markDirty()}catch(error){setStatus('Lỗi tải banner: '+error.message)}};$("#addProductButton").onclick=()=>{const category=productFilter==='all'?'custom':productFilter;site.products.push({id:'product-'+Date.now(),name:'Sản phẩm mới',category,price:'0원',oldPrice:'',sale:'',badge:'',image:'',hoverImage:'',gallery:[],sizeChart:defaultSizes(),pantsSizeChart:uniformDefaults(uniformCharts.pants),collections:[],hidden:false,kakaoLink:'',instagramLink:''});openProduct=site.products.length-1;renderProducts();renderStats();markDirty()};$("#addKitButton").onclick=()=>{site.teamKitSlides.push({title:'Team Kit mới',image:'',productIds:[]});renderKits();renderStats();markDirty()};$("#newArticleButton").onclick=()=>{$("#articleTitle").value='';$("#articleSlug").value='';$("#articleDescription").value='';$("#articleBody").innerHTML='<p>Viết nội dung bài viết tại đây...</p>';$("#articleDialog").showModal()};$("#articleTitle").oninput=event=>{if(!$("#articleSlug").dataset.manual)$("#articleSlug").value=event.target.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')};$("#articleSlug").oninput=()=>$("#articleSlug").dataset.manual='1';$$('[data-command]').forEach(button=>button.onclick=()=>document.execCommand(button.dataset.command,false,button.dataset.value||null));$("#insertArticleImage").onclick=()=>$("#articleImageFile").click();$("#articleImageFile").onchange=async event=>{if(!event.target.files[0])return;const url=await upload(event.target.files[0]);$("#articleBody").focus();document.execCommand('insertHTML',false,`<img src="${url}" alt="">`)};$("#createArticleButton").onclick=createArticle;if($("#savePageButton"))$("#savePageButton").onclick=savePage;if($("#previewPageButton"))$("#previewPageButton").onclick=()=>selectedPage&&window.open('/preview/'+selectedPage,'_blank');window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}})}
 wire();
 
 const workspaceEditor=document.getElementById('workspaceEditor');
@@ -85,7 +85,7 @@ if(workspaceEditor)workspaceEditor.onclick=()=>{window.focus();window.scrollTo({
 if(workspaceBrowser)workspaceBrowser.onclick=()=>{const input=window.prompt('Nhập địa chỉ trang cần mở','https://');if(!input)return;let url=input.trim();if(!/^https?:\/\//i.test(url))url='https://'+url;if(!/^https?:\/\//i.test(url)){setStatus('Chỉ mở địa chỉ http hoặc https');return}window.open(url,'teamspirit-custom-browser','noopener')};
 const liveButton=document.getElementById('openLiveButton');if(liveButton)liveButton.onclick=()=>window.open(settings.siteUrl||'https://teamspiritsport.jp/','_blank','noopener');
 // New products are safe drafts: Korean placeholders, shared size chart and no public exposure until completed.
-$("#addProductButton").onclick=()=>{const category=productFilter==='all'?'custom':productFilter;site.products.push({id:'product-'+Date.now(),name:'新商品',category,price:'価格はお問い合わせください',oldPrice:'',sale:'',badge:'',image:'',hoverImage:'',gallery:[],sizeChart:defaultSizes(),collections:[],hidden:true,homeFeatured:false,orderByInquiry:true,lineLink:'',instagramLink:'',reviews:[]});openProduct=site.products.length-1;renderProducts();renderStats();markDirty()};
+$("#addProductButton").onclick=()=>{const category=productFilter==='all'?'custom':productFilter;site.products.push({id:'product-'+Date.now(),name:'新商品',category,price:'価格はお問い合わせください',oldPrice:'',sale:'',badge:'',image:'',hoverImage:'',gallery:[],sizeChart:defaultSizes(),pantsSizeChart:uniformDefaults(uniformCharts.pants),collections:[],hidden:true,homeFeatured:false,orderByInquiry:true,lineLink:'',instagramLink:'',reviews:[]});openProduct=site.products.length-1;renderProducts();renderStats();markDirty()};
 
 // Desktop workspace bridge: all work pages open in WebView windows owned by the EXE.
 const fallbackWindowOpen=window.open.bind(window);
@@ -108,33 +108,38 @@ const workspaceSheet=document.getElementById('workspaceSheet');
 if(workspacePancake)workspacePancake.onclick=()=>{workspaceHint.textContent='Đang mở Pancake trong ứng dụng';desktopOpen('pancake')};
 if(workspaceSheet)workspaceSheet.onclick=()=>{workspaceHint.textContent='Đang mở Google Sheet trong ứng dụng';desktopOpen('sheet')};
 if(workspaceBrowser)workspaceBrowser.onclick=()=>{const input=window.prompt('Nhập địa chỉ trang cần mở','https://');if(!input)return;let url=input.trim();if(!/^https?:\/\//i.test(url))url='https://'+url;if(!/^https?:\/\//i.test(url)){setStatus('Chỉ mở địa chỉ http hoặc https');return}workspaceHint.textContent='Đang mở trang làm việc trong ứng dụng';desktopOpen('browser',url)};
-// Approved TEAMSPIRIT-JP uniform measurements used by the editor and generated pages.
-const APPROVED_SHIRT_SIZES=[
-  {size:'90 (S)',length:'67',bodyWidth:'48',shoulder:'42',sleeve:'19',height:'160〜165',weight:'50〜60'},
-  {size:'95 (M)',length:'69',bodyWidth:'50',shoulder:'44',sleeve:'20',height:'165〜170',weight:'60〜70'},
-  {size:'100 (L)',length:'71',bodyWidth:'52',shoulder:'46',sleeve:'21',height:'170〜175',weight:'70〜80'},
-  {size:'105 (XL)',length:'73',bodyWidth:'54',shoulder:'48',sleeve:'22',height:'175〜180',weight:'80〜90'},
-  {size:'110 (2XL)',length:'75',bodyWidth:'56',shoulder:'50',sleeve:'23',height:'180〜185',weight:'90〜100'},
-  {size:'115 (3XL)',length:'77',bodyWidth:'58',shoulder:'52',sleeve:'24',height:'185〜190',weight:'100〜110'},
-  {size:'120 (4XL)',length:'79',bodyWidth:'60',shoulder:'54',sleeve:'25',height:'190〜195',weight:'110〜120'}
-];
-const APPROVED_PANTS_SIZES=[
-  {size:'S',length:'40',waist:'52',hip:'64'}, {size:'M',length:'42',waist:'54',hip:'67'},
-  {size:'L',length:'44',waist:'56',hip:'69'}, {size:'XL',length:'46',waist:'58',hip:'71'},
-  {size:'2XL',length:'48',waist:'60',hip:'74'}, {size:'3XL',length:'50',waist:'62',hip:'76'}
-];
-const cloneRows=rows=>rows.map(row=>({...row}));
+const uniformCharts=window.TEAMSPIRIT_UNIFORM_SIZES;
+function uniformDefaults(chart){
+  const keys=['size',...chart.fields.map(([key])=>key)];
+  return chart.rows.map(row=>Object.fromEntries(keys.map((key,index)=>[key,row[index]])));
+}
+function completeUniformChart(rows,defaults){
+  return Array.isArray(rows)&&rows.length===defaults.length&&rows.every((row,index)=>
+    row&&row.size===defaults[index].size&&Object.keys(defaults[index]).every(key=>String(row[key]??'').trim()));
+}
 const normalizeBeforeUniformCharts=normalize;
-normalize=function(){normalizeBeforeUniformCharts();site.products.forEach(product=>{
-  if(product.sizeChart.length!==7||product.sizeChart.some(row=>!row.bodyWidth||!row.sleeve))product.sizeChart=cloneRows(APPROVED_SHIRT_SIZES);
-  if(!Array.isArray(product.pantsSizeChart)||product.pantsSizeChart.length!==6||product.pantsSizeChart.some(row=>!row.waist||!row.hip))product.pantsSizeChart=cloneRows(APPROVED_PANTS_SIZES);
-})};
-function chartInputs(productIndex,rows,keys,handler){return rows.map((row,rowIndex)=>`<tr>${keys.map(key=>`<td><input value="${esc(row[key])}" oninput="${handler}(${productIndex},${rowIndex},'${key}',this.value)"></td>`).join('')}</tr>`).join('')}
-function uniformChartEditor(product,index){return `<div class="section-heading" style="margin-top:20px"><h4>Bảng size áo (T-shirt)</h4></div><div class="table-scroll"><table class="size-table shirt-size-table"><thead><tr><th>Size áo</th><th>Dài áo</th><th>Rộng thân</th><th>Rộng vai</th><th>Dài tay</th><th>Chiều cao</th><th>Cân nặng</th></tr></thead><tbody>${chartInputs(index,product.sizeChart,['size','length','bodyWidth','shoulder','sleeve','height','weight'],'sizeField')}</tbody></table></div><div class="section-heading" style="margin-top:20px"><h4>Bảng size quần (quần đùi)</h4></div><div class="table-scroll"><table class="size-table pants-size-table"><thead><tr><th>Size quần</th><th>Tổng dài</th><th>Rộng eo</th><th>Rộng hông</th></tr></thead><tbody>${chartInputs(index,product.pantsSizeChart,['size','length','waist','hip'],'pantsSizeField')}</tbody></table></div>`}
+normalize=function(){
+  normalizeBeforeUniformCharts();
+  site.products.forEach(product=>{
+    const shirts=uniformDefaults(uniformCharts.shirt),pants=uniformDefaults(uniformCharts.pants);
+    if(!completeUniformChart(product.sizeChart,shirts))product.sizeChart=shirts;
+    if(!completeUniformChart(product.pantsSizeChart,pants))product.pantsSizeChart=pants;
+  });
+};
+function chartInputs(productIndex,rows,keys,handler){return rows.map((row,rowIndex)=>`<tr>${keys.map(key=>`<td><input value="${esc(row[key])}" ${key==='size'?'readonly':`oninput="${handler}(${productIndex},${rowIndex},'${key}',this.value)"`}></td>`).join('')}</tr>`).join('')}
+function uniformChartEditor(product,index){
+  return [
+    ['Bảng size áo', 'shirt', product.sizeChart, 'sizeField'],
+    ['Bảng size quần đùi', 'pants', product.pantsSizeChart, 'pantsSizeField']
+  ].map(([title,section,rows,handler])=>{
+    const fields=[['size','','Size'],...uniformCharts[section].fields];
+    return `<div class="section-heading" style="margin-top:20px"><h4>${title} (cm)</h4></div><div class="table-scroll"><table class="size-table ${section}-size-table"><thead><tr>${fields.map(([, ,label])=>`<th>${esc(label)}</th>`).join('')}</tr></thead><tbody>${chartInputs(index,rows,fields.map(([key])=>key),handler)}</tbody></table></div>`;
+  }).join('');
+}
 window.pantsSizeField=(index,row,key,value)=>{site.products[index].pantsSizeChart[row][key]=value;markDirty()};
 const renderProductsBeforeUniformCharts=renderProducts;
 renderProducts=function(){renderProductsBeforeUniformCharts();if(openProduct<0)return;const product=site.products[openProduct],oldTable=document.querySelector('.product-editor .size-table');if(!product||!oldTable)return;const scroll=oldTable.closest('.table-scroll'),heading=scroll.previousElementSibling;scroll.insertAdjacentHTML('afterend',uniformChartEditor(product,openProduct));scroll.remove();if(heading&&heading.classList.contains('section-heading'))heading.remove()};
-defaultSizes=()=>cloneRows(APPROVED_SHIRT_SIZES);
+defaultSizes=()=>uniformDefaults(uniformCharts.shirt);
 const appHeartbeat=()=>fetch('/api/heartbeat',{cache:'no-store'}).catch(()=>{});
 appHeartbeat();
 setInterval(appHeartbeat,3000);
