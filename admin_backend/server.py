@@ -38,7 +38,10 @@ DEFAULT_REPO = {
 }
 TEXT_EXTENSIONS = {".html", ".css", ".js", ".json", ".xml", ".txt", ".md", ".yml", ".yaml"}
 MAX_BODY = 60 * 1024 * 1024
-SIZE_CHART_IMAGE = "/uploads/teamspirit-jp-size-chart.png"
+LEGACY_SIZE_CHART_IMAGES = {
+    "/teamspirit-jp-size-chart.png",
+    "/uploads/teamspirit-jp-size-chart.png",
+}
 ONLINE_MODE = (
     os.environ.get("TEAMSPIRIT_ONLINE") == "1"
     or os.environ.get("RENDER", "").lower() == "true"
@@ -261,6 +264,16 @@ SITE_DATA_RE = re.compile(r"<script>window\.SITE_DATA\s*=\s*(\{.*?\});</script>"
 NOTICE_OVERRIDE_RE = re.compile(r"\s*<script>window\.SITE_DATA\.topNotice\s*=\s*(.*?);</script>\s*", re.S)
 
 
+def is_legacy_size_chart_image(value):
+    if not isinstance(value, str):
+        return False
+    try:
+        path = urllib.parse.urlsplit(value.strip()).path
+    except ValueError:
+        return False
+    return "/" + path.lstrip("/") in LEGACY_SIZE_CHART_IMAGES
+
+
 def normalize_site(site):
     defaults = {
         "brand": "TEAMSPIRIT-jp",
@@ -327,13 +340,13 @@ def normalize_site(site):
         product.setdefault("hidden", False)
         product.setdefault("lineLink", "")
         product.setdefault("instagramLink", "")
-        # Kids and badminton show the model first and the full kit second.
-        has_kit_preview = (
-            product.get("category") in {"kids", "badminton"}
-            and str(product.get("hoverImage") or "").startswith("/uploads/kit-posters/")
-        )
-        if not has_kit_preview:
-            product["hoverImage"] = SIZE_CHART_IMAGE
+        product.setdefault("hoverImage", "")
+        if is_legacy_size_chart_image(product["hoverImage"]):
+            product["hoverImage"] = ""
+        if isinstance(product["gallery"], list):
+            product["gallery"] = [
+                photo for photo in product["gallery"] if not is_legacy_size_chart_image(photo)
+            ]
         # Keep prices normalized on saves, syncs and publishes.
         product["price"] = yen_price(product.get("price"), 4500)
         product["oldPrice"] = yen_price(product.get("oldPrice"), 6500)
