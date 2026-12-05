@@ -285,7 +285,7 @@ def page(title, description, canonical_path, body, schema, site, robots="index, 
 <meta name="twitter:description" content="{escape(description, quote=True)}">
 <meta name="twitter:image" content="{escape(str(schema_image), quote=True)}">"""
 
-    support_scripts = '<script src="/assets/support-chat-config.js?v=20260815-9"></script><script src="/assets/support-chat.js?v=20260815-9" defer></script>'
+    support_scripts = '<script src="/assets/support-chat-config.js?v=20260815-9"></script><script src="/assets/support-chat.js?v=20261204-catalog" defer></script>'
 
     storefront_layout = ('<link rel="stylesheet" href="/assets/storefront.css?v=5">'
                          '<script src="/assets/storefront.js?v=3" defer></script>')

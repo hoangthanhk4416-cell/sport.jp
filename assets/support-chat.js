@@ -69,6 +69,31 @@
     if(lang==="en") return `${quantity} items × ¥${format(unit)} = ¥${format(total)}.\nThis is an estimate based on the displayed unit price. Staff will confirm customization, shipping and the final total before production. Please use the Order/Free Sample button or contact us on LINE for details.`;
     return `${quantity}枚 × ¥${format(unit)} = ¥${format(total)}です。\nこれは表示単価による商品代の概算です。カスタム内容・送料などを含む最終金額は、製作前に担当者が確認します。`;
   }
+  const catalogCollections = [
+    { slug: "basketball", match: /\bbong ro\b|\bbasketball\b|バスケ/i, vi: "bóng rổ", en: "basketball", ja: "バスケットボール" },
+    { slug: "badminton", match: /\bcau long\b|\bbadminton\b|バドミントン/i, vi: "cầu lông", en: "badminton", ja: "バドミントン" },
+    { slug: "pickleball", match: /\bpickle\s?ball\b|ピックルボール/i, vi: "pickleball", en: "pickleball", ja: "ピックルボール" },
+    { slug: "kids", match: /\btre em\b|\bthieu nhi\b|\bkids\b|\bjunior\b|キッズ|ジュニア/i, vi: "trẻ em", en: "kids’ sportswear", ja: "キッズ" },
+    { slug: "halfzip", match: /\bao khoa keo\b|\bhalf[\s-]?zip\b|ハーフジップ/i, vi: "áo khóa kéo", en: "half-zip teamwear", ja: "ハーフジップ" }
+  ];
+
+  function catalogAnswer(question) {
+    const folded = question.normalize("NFKD").replace(/\p{M}/gu, "").replace(/[đĐ]/g, "d").toLowerCase();
+    const matches = catalogCollections.filter(collection => collection.match.test(folded) || collection.match.test(question));
+    if (matches.length !== 1) return null;
+    if (/\b(?:giao hang|giao den|van chuyen|bao lau|may ngay|doi tra|hoan tien|chat lieu|giat|kich co|size|logo|shipping|delivery|return|fabric|wash)\b|配送|納期|返品|素材|洗濯|サイズ|ロゴ/i.test(question + " " + folded)) return null;
+    const collection = matches[0];
+    const lang = /\b(?:bong ro|cau long|tre em|thieu nhi|ao khoa keo|tim|cho xem|mau|gia|dong phuc)\b/.test(folded)
+      ? "vi" : (/[ぁ-ヿ一-龯]/.test(question) ? "ja" : questionLanguage(question) === "vi" ? "vi" : "en");
+    const replies = {
+      vi: ["Dạ, shop có mẫu đồng phục " + collection.vi + ". Bạn chọn mẫu rồi bấm LINE để gửi mã và số lượng, nhân viên sẽ báo giá nhé.", "Xem danh mục " + collection.vi],
+      en: ["Choose a " + collection.en + " design and send the product code and quantity via LINE for a quote.", "Browse " + collection.en],
+      ja: [collection.ja + "の商品をご覧いただけます。お見積もりは、LINEで品番と数量をお知らせください。", "商品一覧を見る"]
+    };
+    const [text, label] = replies[lang];
+    return { text, label, slug: collection.slug };
+  }
+
   function guidedSalesAnswer(question) {
     const text = String(question || "").normalize("NFKC");
     const lang=questionLanguage(text);
@@ -140,8 +165,17 @@
     let largestSupportViewportHeight=window.visualViewport?.height||window.innerHeight;
     function positionSupportUi(){if(!matchMedia("(max-width:600px)").matches){document.documentElement.classList.remove("ts-support-keyboard");[launcher,panel].forEach(element=>["left","right","top","bottom"].forEach(name=>element.style.removeProperty(name)));return}const viewport=window.visualViewport,width=viewport?.width||innerWidth,height=viewport?.height||innerHeight,left=viewport?.offsetLeft||0,top=viewport?.offsetTop||0;largestSupportViewportHeight=Math.max(largestSupportViewportHeight,height);const keyboardOpen=height<largestSupportViewportHeight*.78;document.documentElement.classList.toggle("ts-support-keyboard",keyboardOpen);const launcherWidth=launcher.offsetWidth||112,launcherHeight=launcher.offsetHeight||40,launcherLift=panel.hidden?54:8,launcherLeft=Math.max(left+6,left+width-launcherWidth-8),launcherTop=Math.max(top+6,top+height-launcherHeight-launcherLift);launcher.style.setProperty("left",`${launcherLeft}px`,"important");launcher.style.setProperty("right","auto","important");launcher.style.setProperty("top",`${launcherTop}px`,"important");launcher.style.setProperty("bottom","auto","important");if(panel.hidden)return;const panelWidth=Math.min(width-20,500),panelHeight=panel.getBoundingClientRect().height,panelLeft=left+Math.max(10,(width-panelWidth)/2),panelTop=Math.max(top+6,launcherTop-panelHeight-8);panel.style.setProperty("width",`${panelWidth}px`,"important");panel.style.setProperty("left",`${panelLeft}px`,"important");panel.style.setProperty("right","auto","important");panel.style.setProperty("top",`${panelTop}px`,"important");panel.style.setProperty("bottom","auto","important")}
     window.positionTeamspiritSupport=()=>requestAnimationFrame(positionSupportUi);window.addEventListener("resize",window.positionTeamspiritSupport,{passive:true});window.addEventListener("orientationchange",()=>setTimeout(window.positionTeamspiritSupport,120),{passive:true});window.visualViewport?.addEventListener("resize",window.positionTeamspiritSupport,{passive:true});window.visualViewport?.addEventListener("scroll",window.positionTeamspiritSupport,{passive:true});
-    function render() { messages.innerHTML=history.map(item=>`<div class="ts-support-message ${item.role}"><small>${item.role === "user" ? "お客様" : "サポート"}</small><p>${esc(item.text)}</p></div>`).join(""); messages.scrollTop=messages.scrollHeight;window.positionTeamspiritSupport(); }
-    function add(role,text) { history.push({role,text:String(text),at:Date.now()}); history=history.slice(-30); localStorage.setItem(HISTORY_KEY,JSON.stringify(history)); render(); }
+    function render() {
+      messages.innerHTML = history.map(item => {
+        const collection = item.role === "assistant" && catalogCollections.find(entry => entry.slug === item.catalog?.slug);
+        const link = collection ? '<a href="/collections/' + collection.slug + '/" target="_blank" rel="noopener" style="text-decoration:underline">' + esc(item.catalog.label) + '</a>' : "";
+        return '<div class="ts-support-message ' + (item.role === "user" ? "user" : "assistant") + '"><small>' +
+          (item.role === "user" ? "お客様" : "サポート") + '</small><p>' + esc(item.text) + '</p>' + link + '</div>';
+      }).join("");
+      messages.scrollTop = messages.scrollHeight;
+      window.positionTeamspiritSupport();
+    }
+    function add(role,text,catalog) { history.push({role,text:String(text),catalog,at:Date.now()}); history=history.slice(-30); localStorage.setItem(HISTORY_KEY,JSON.stringify(history)); render(); }
     function toggle(force){const open=typeof force==="boolean"?force:panel.hidden;panel.hidden=!open;launcher.setAttribute("aria-expanded",String(open));document.documentElement.classList.toggle("ts-support-open",open);if(open){render();input.focus()}window.positionTeamspiritSupport()}
     render(); launcher.addEventListener("click",()=>toggle()); panel.querySelector(".ts-support-close").addEventListener("click",()=>toggle(false));
     panel.querySelector(".ts-support-reset").addEventListener("click",()=>{history=[];localStorage.removeItem(HISTORY_KEY);render();add("assistant","会話履歴を削除しました。新しいご質問をどうぞ。");});
@@ -150,9 +184,11 @@
     form.addEventListener("submit",async event=>{
       event.preventDefault();const question=input.value.trim();if(!question)return;input.value="";add("user",question);send.disabled=true;
       try {
-        const calculated=priceAnswer(question); if(calculated){add("assistant",calculated);return;}
         const lookup=lookupParameters(question); if(lookup.orderId||lookup.phone){add("assistant","注文情報を確認しています…");const data=await trackingRequest(lookup);history.pop();add("assistant",trackingAnswer(data));return;}
         if (/(?:注文|配送).*(?:状況|確認|追跡)|追跡|伝票|運送状況|mã đơn|ma don|van don|vận đơn|số điện thoại|so dien thoai/i.test(question) && !lookup.orderId && !lookup.phone){add("assistant",answers.tracking);return;}
+        const catalog = catalogAnswer(question);
+        if (catalog) { add("assistant", catalog.text, catalog); return; }
+        const calculated=priceAnswer(question); if(calculated){add("assistant",calculated);return;}
         const guided=guidedSalesAnswer(question); if(guided){add("assistant",guided);return;}
         if(!cfg.aiEnabled||!cfg.aiEndpoint){add("assistant","AI相談は現在利用できません。LINEまたはInstagramからお問い合わせください。");return;}
         const day=new Date().toISOString().slice(0,10),key=`ts-support-ai-${day}`,used=Number(localStorage.getItem(key)||0);
