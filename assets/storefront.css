@@ -230,6 +230,93 @@ body.storefront-shopping {
   opacity: .4;
 }
 
+#team-photos {
+  scroll-margin-top: 84px;
+}
+
+#team-photos .real-photos-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+#team-photos .real-photo-card a {
+  display: block;
+  cursor: zoom-in;
+}
+
+#team-photos .real-photo-card img {
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #101722;
+  transform: none;
+}
+
+#team-photos .real-photo-card a:focus-visible,
+#team-photos .real-photos-grid:focus-visible,
+.real-photo-dialog button:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: -3px;
+}
+
+.real-photo-dialog {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(96vw, 1480px);
+  max-width: none;
+  max-height: 96svh;
+  margin: auto;
+  padding: 0 8px 8px;
+  overflow: auto;
+  border: 0;
+  border-radius: 10px;
+  background: #111827;
+  color: #fff;
+}
+
+.real-photo-dialog::backdrop {
+  background: #020617d9;
+}
+
+.real-photo-dialog form {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.real-photo-dialog button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 1.65rem;
+  cursor: pointer;
+}
+
+.real-photo-dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(96svh - 52px);
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  #team-photos .real-photos-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(80%, 300px);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 5px;
+  }
+
+  #team-photos .real-photo-card {
+    scroll-snap-align: start;
+  }
+}
+
 .storefront-shopping .product-options {
   margin-top: 12px;
   padding-top: 12px;

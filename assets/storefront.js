@@ -232,7 +232,30 @@
     }
   }
 
+  function enhanceRealPhotos() {
+    const gallery = document.getElementById('team-photos');
+    const dialog = gallery?.querySelector('.real-photo-dialog');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    const image = dialog.querySelector('img');
+    let trigger;
+    gallery.querySelectorAll('.real-photo-card a').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        trigger = link;
+        image.alt = link.querySelector('img').alt;
+        image.src = link.href;
+        dialog.showModal();
+      });
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => trigger?.focus({preventScroll: true}));
+  }
+
   enhanceHeader();
   simplifyCards();
   enhanceProduct();
+  enhanceRealPhotos();
 })();

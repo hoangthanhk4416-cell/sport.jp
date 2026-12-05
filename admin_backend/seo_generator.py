@@ -286,8 +286,8 @@ def page(title, description, canonical_path, body, schema, site, robots="index, 
 
     support_scripts = '<script src="/assets/support-chat-config.js?v=20260815-9"></script><script src="/assets/support-chat.js?v=20260815-9" defer></script>'
 
-    storefront_layout = ('<link rel="stylesheet" href="/assets/storefront.css?v=2">'
-                         '<script src="/assets/storefront.js?v=2" defer></script>')
+    storefront_layout = ('<link rel="stylesheet" href="/assets/storefront.css?v=3">'
+                         '<script src="/assets/storefront.js?v=3" defer></script>')
     storefront_class = "storefront-page"
     if canonical_path.startswith(("/collections/", "/products/")):
         storefront_class += " storefront-shopping"
@@ -506,6 +506,33 @@ def inquiry_product_page(product, site):
                       extra_head='<link rel="stylesheet" href="/assets/catalog.css?v=3">')
 
 
+def real_photo_gallery():
+    photos = (
+        ("youth-team-outdoors", "大会会場で撮影した青いユニフォームのジュニアチーム", "ジュニアチームの集合写真"),
+        ("football-team-on-pitch", "白と金のユニフォームと緑のキーパーウェアを着たサッカーチーム", "サッカーチームの試合用ウェア"),
+        ("futsal-kit-back", "体育館で撮影した水色のユニフォームの背面とスポンサーロゴ", "フットサルウェアの背面"),
+        ("futsal-team-indoors", "体育館で水色のユニフォームを着た選手の集合写真", "フットサルチームの集合写真"),
+    )
+    cards = []
+    for slug, alt, caption in photos:
+        base = f"/uploads/team-photos/{slug}"
+        cards.append(
+            f'<div class="real-photo-card">'
+            f'<a href="{base}.webp" aria-label="{escape(caption, quote=True)}を拡大">'
+            f'<img src="{base}-thumb.webp" alt="{escape(alt, quote=True)}" loading="lazy" decoding="async"></a>'
+            f'<p>{escape(caption)}</p></div>'
+        )
+    return (
+        '<div class="real-photos-grid" role="region" aria-label="チームの着用写真" tabindex="0">\n'
+        + "\n".join(cards)
+        + '\n</div>\n'
+        '<dialog class="real-photo-dialog" aria-label="チームの着用写真を拡大">\n'
+        '  <form method="dialog"><button type="submit" aria-label="閉じる">×</button></form>\n'
+        '  <img alt="">\n'
+        '</dialog>'
+    )
+
+
 def product_page(product, site):
     if product.get("orderByInquiry"):
         return inquiry_product_page(product, site)
@@ -561,16 +588,11 @@ def product_page(product, site):
     product_reviews = normalized_reviews(product)
     combined_reviews = (product_reviews if len(product_reviews) > 0 else default_reviews)
 
-    real_photos_html = '''
-    <div class="quality-showcase-section">
+    real_photos_html = f'''
+    <div class="quality-showcase-section" id="team-photos">
       <h3 style="margin-top:0;color:#f8fafc;font-size:18px;">📸 チーム製作実績 & 実物写真ギャラリー</h3>
       <p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">全国のクラブチーム、学校・部活動、社会人チームで実際に採用されているTEAMSPIRITユニフォームの実物写真です。</p>
-      <div class="real-photos-grid">
-        <div class="real-photo-card"><img src="/uploads/476804414_932919975671523_6340794057752496948_n-1.webp" alt="チーム着用実物写真 1" loading="lazy"><p>チーム試合着用写真</p></div>
-        <div class="real-photo-card"><img src="/uploads/588925941_1153387550291430_6151899421944722000_n-1.webp" alt="チーム着用実物写真 2" loading="lazy"><p>ジュニアユース大会着用</p></div>
-        <div class="real-photo-card"><img src="/uploads/1787051252356-22.jpg" alt="生地・プリント実物写真 3" loading="lazy"><p>吸汗速乾メッシュ生地・縫製</p></div>
-        <div class="real-photo-card"><img src="/uploads/1787051286214-23.jpg" alt="高精細昇華プリント実物写真 4" loading="lazy"><p>鮮やかな昇華グラデーション</p></div>
-      </div>
+      {real_photo_gallery()}
       <div class="quality-feature-list">
         <div class="quality-feature-item">
           <h4>✨ 高機能マイクロメッシュ生地</h4>
