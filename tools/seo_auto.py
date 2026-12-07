@@ -3,6 +3,8 @@ import re
 import json
 import subprocess
 from datetime import datetime
+from urllib.parse import urljoin
+from xml.etree import ElementTree as ET
 from bs4 import BeautifulSoup
 
 # --- Configuration (Cấu hình) ---
@@ -83,39 +85,60 @@ def get_url_and_priority(rel_path):
     return url, priority
 
 def generate_sitemap(html_files):
-    """Tạo sitemap.xml"""
+    """List canonical, indexable pages while preserving registered sitemap images."""
     sitemap_path = os.path.join(REPO_ROOT, 'sitemap.xml')
-    
-    urls = []
+    namespace = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+    image_namespace = 'http://www.google.com/schemas/sitemap-image/1.1'
+    ET.register_namespace('', namespace)
+    ET.register_namespace('image', image_namespace)
+
+    def tag(name):
+        return f'{{{namespace}}}{name}'
+
+    existing = {}
+    if os.path.exists(sitemap_path):
+        for entry in ET.parse(sitemap_path).getroot().findall(tag('url')):
+            location = entry.findtext(tag('loc'))
+            if location:
+                existing[location] = entry
+
+    pages = {}
     for filepath, rel_path in html_files:
         with open(filepath, encoding='utf-8') as source:
             head = BeautifulSoup(source.read(), 'lxml').head
-        robots = head.find('meta', attrs={'name': 'robots'}) if head else None
-        if robots and 'noindex' in robots.get('content', '').lower():
+        if not head:
             continue
+
+        robots = head.find_all('meta', attrs={'name': re.compile(r'^(robots|googlebot)$', re.I)})
+        if any(re.search(r'\b(?:noindex|none)\b', meta.get('content', ''), re.I) for meta in robots):
+            continue
+        if head.find('meta', attrs={'http-equiv': re.compile(r'^refresh$', re.I)}):
+            continue
+
         url, priority = get_url_and_priority(rel_path)
-        lastmod = get_file_mod_time(filepath)
-        urls.append({
-            'loc': url,
-            'lastmod': lastmod,
-            'changefreq': 'weekly',
-            'priority': priority
-        })
-        
-    with open(sitemap_path, 'w', encoding='utf-8') as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
-        f.write('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-        for item in urls:
-            f.write('  <url>\n')
-            f.write(f'    <loc>{item["loc"]}</loc>\n')
-            f.write(f'    <lastmod>{item["lastmod"]}</lastmod>\n')
-            f.write(f'    <changefreq>{item["changefreq"]}</changefreq>\n')
-            f.write(f'    <priority>{item["priority"]}</priority>\n')
-            f.write('  </url>\n')
-        f.write('</urlset>\n')
-        
-    print(f"Generated sitemap.xml with {len(urls)} URLs.")
-    return urls
+        canonical = head.find('link', rel='canonical')
+        if not canonical or not canonical.get('href') or urljoin(url, canonical['href']) != url:
+            continue
+
+        pages[url] = (get_file_mod_time(rel_path), priority)
+
+    sitemap = ET.Element(tag('urlset'))
+    locations = [url for url in existing if url in pages]
+    locations.extend(sorted(pages.keys() - existing.keys()))
+    for url in locations:
+        lastmod, priority = pages[url]
+        entry = ET.SubElement(sitemap, tag('url'))
+        ET.SubElement(entry, tag('loc')).text = url
+        ET.SubElement(entry, tag('lastmod')).text = lastmod
+        ET.SubElement(entry, tag('changefreq')).text = 'weekly'
+        ET.SubElement(entry, tag('priority')).text = priority
+        if url in existing:
+            entry.extend(existing[url].findall(f'{{{image_namespace}}}image'))
+
+    ET.indent(sitemap, space='  ')
+    ET.ElementTree(sitemap).write(sitemap_path, encoding='utf-8', xml_declaration=True)
+    print(f"Generated sitemap.xml with {len(locations)} URLs.")
+    return locations
 
 def run_seo_audit(html_files):
     """Chạy SEO Audit (Kiểm tra SEO)"""

@@ -3,7 +3,7 @@ window.TEAMSPIRIT_SUPPORT_CONFIG = Object.assign({
   aiEnabled: true,
   maxAiRequestsPerDay: 10,
   lineUrl: "https://lin.ee/qE1TJJ5",
-  instagramUrl: "https://www.instagram.com/teamspirit.jp/"
+  instagramUrl: "https://www.instagram.com/teamspirit_jp/"
 }, window.TEAMSPIRIT_SUPPORT_CONFIG || {});
 
 (function () {
@@ -36,7 +36,7 @@ window.TEAMSPIRIT_SUPPORT_CONFIG = Object.assign({
     initTeamSpirit2K();
   } else if (!document.querySelector('script[src*="teamspirit-background.js"]')) {
     var s = document.createElement("script");
-    s.src = "/assets/teamspirit-background.js?v=3.2.1";
+    s.src = "/assets/teamspirit-background.js?v=3.3.0";
     s.defer = true;
     s.onload = initTeamSpirit2K;
     document.head.appendChild(s);
