@@ -460,6 +460,7 @@ def seo_product_report():
     rows = []
     for product in site.get("products", []):
         hidden = bool(product.get("hidden"))
+        inquiry_only = bool(product.get("orderByInquiry"))
         name = str(product.get("name") or product.get("id") or "").strip()
         image = str(product.get("image") or "").strip()
         slug = product_slug(product.get("id") or name)
@@ -474,9 +475,9 @@ def seo_product_report():
             issues.append("Tên sản phẩm chưa hoàn chỉnh")
         if not image:
             issues.append("Thiếu ảnh chính")
-        if not str(product.get("price") or "").strip() or not re.search(r"\d", str(product.get("price") or "")):
+        if not inquiry_only and (not str(product.get("price") or "").strip() or not re.search(r"\d", str(product.get("price") or ""))):
             issues.append("Thiếu giá hiện tại")
-        if not str(product.get("oldPrice") or "").strip() or not re.search(r"\d", str(product.get("oldPrice") or "")):
+        if not inquiry_only and (not str(product.get("oldPrice") or "").strip() or not re.search(r"\d", str(product.get("oldPrice") or ""))):
             warnings.append("Thiếu giá gốc")
         if not product.get("sizeChart"):
             warnings.append("Thiếu bảng size")
@@ -485,12 +486,16 @@ def seo_product_report():
                 issues.append("Chưa tạo trang URL sản phẩm")
             else:
                 html = page_path.read_text(encoding="utf-8", errors="replace")
-                if '<script type="application/ld+json">' not in html or '"@type":"Product"' not in html:
-                    issues.append("Thiếu Product schema")
-                if '"shippingDetails"' not in html:
-                    issues.append("Thiếu shippingDetails")
-                if '"hasMerchantReturnPolicy"' not in html:
-                    issues.append("Thiếu return policy")
+                if inquiry_only:
+                    if '<script type="application/ld+json">' not in html or '"@type":"WebPage"' not in html:
+                        issues.append("Thiếu WebPage schema cho sản phẩm báo giá")
+                else:
+                    if '<script type="application/ld+json">' not in html or '"@type":"Product"' not in html:
+                        issues.append("Thiếu Product schema")
+                    if '"shippingDetails"' not in html:
+                        issues.append("Thiếu shippingDetails")
+                    if '"hasMerchantReturnPolicy"' not in html:
+                        issues.append("Thiếu return policy")
                 if f'<link rel="canonical" href="{url}">' not in html:
                     issues.append("Canonical chưa đúng")
                 if 'meta name="description"' not in html:
