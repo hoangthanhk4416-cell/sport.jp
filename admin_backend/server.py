@@ -23,7 +23,7 @@ from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from seo_generator import STANDARD_PANTS_SIZES, STANDARD_SHIRT_SIZES, generate_seo_pages, uniform_sizes
+from seo_generator import INSTAGRAM_URL, STANDARD_PANTS_SIZES, STANDARD_SHIRT_SIZES, generate_seo_pages, uniform_sizes
 
 
 APP_NAME = "TEAMSPIRIT-JP Workspace"
@@ -281,7 +281,7 @@ def normalize_site(site):
         "noticeMotion": "scroll",
         "noticeSpeed": 18,
         "defaultLINELink": "https://teamspiritsport.jp/pages/line/",
-        "defaultInstagramLink": "",
+        "defaultInstagramLink": INSTAGRAM_URL,
         "heroImages": [],
         "shortcuts": [],
         "products": [],
@@ -290,6 +290,9 @@ def normalize_site(site):
     }
     for key, value in defaults.items():
         site.setdefault(key, value)
+
+    if not str(site.get("defaultInstagramLink") or "").strip():
+        site["defaultInstagramLink"] = INSTAGRAM_URL
 
     # Canonical public product IDs use one SEO-safe TEAMSPIRIT-JP sequence.
     # Older imports used teamspirit-krXX and the first JP imports used

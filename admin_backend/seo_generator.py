@@ -9,6 +9,7 @@ from urllib.parse import urljoin
 
 SITE_URL = "https://teamspiritsport.jp"
 BRAND = "TEAMSPIRIT-JP"
+INSTAGRAM_URL = "https://www.instagram.com/teamspirit_jp/"
 SHIPPING_FEE_JPY = 600
 FREE_SHIPPING_THRESHOLD_JPY = 10000
 MIN_FULFILLMENT_DAYS = 3
@@ -238,7 +239,7 @@ def header():
 
 def footer(site):
     line = escape(site.get("defaultLINELink") or f"{SITE_URL}/pages/line/", quote=True)
-    instagram = escape(site.get("defaultInstagramLink") or "https://www.instagram.com/", quote=True)
+    instagram = escape(site.get("defaultInstagramLink") or INSTAGRAM_URL, quote=True)
     youtube = escape(site.get("youtubeUrl") or "https://www.youtube.com/embed/ltG6MfyRye8?rel=0&modestbranding=1", quote=True)
     phone = escape(site.get("footerPhone") or "09082790109")
     footer_text = escape(site.get("footerText") or "オーダーメイドサッカーユニフォーム・チームウェア専門店（適格請求書・領収書発行対応）")
@@ -658,7 +659,7 @@ def product_page(product, site):
     <div class="customer-reviews-container">{review_cards_html}</div>'''
     reviews = combined_reviews
     line_link = escape(product.get('lineLink') or site.get('defaultLINELink') or f'{SITE_URL}/pages/line/', quote=True)
-    instagram_link = escape(product.get('instagramLink') or site.get('defaultInstagramLink') or 'https://www.instagram.com/', quote=True)
+    instagram_link = escape(product.get('instagramLink') or site.get('defaultInstagramLink') or INSTAGRAM_URL, quote=True)
     contact_icons = f'<div class="contact-order-actions" aria-label="注文相談"><a class="contact-order line-order" href="{line_link}" target="_blank" rel="noopener"><span class="talk-icon" aria-hidden="true"></span><span>LINEで相談</span></a><a class="contact-order instagram-order" href="{instagram_link}" target="_blank" rel="noopener"><span class="ig-icon" aria-hidden="true"></span><span>Instagramで相談</span></a></div>'
     adult_btns = "".join(f'<button class="product-size" type="button" data-size="{escape(s, quote=True)}">{escape(s)}</button>' for s in ADULT_SIZE_OPTIONS)
     kids_btns = "".join(f'<button class="product-size" type="button" data-size="{escape(s, quote=True)}">{escape(s)}</button>' for s in KIDS_SIZE_OPTIONS)
@@ -1198,7 +1199,7 @@ def content_page(slug, item, site, blog=False):
             <tr><th>所在地</th><td>〒862-0970 熊本市東区渡鹿9-2-47</td></tr>
             <tr><th>電話番号</th><td>09082790109<br><small class="muted">※お電話でのご注文受付・デザイン確認は聞き間違い防止のため承っておりません。公式LINEまたはメールでのお問い合わせを推奨しております。</small></td></tr>
             <tr><th>メールアドレス</th><td>shop@teamspiritsport.jp</td></tr>
-            <tr><th>公式相談窓口</th><td>LINE公式アカウント: <a href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener">@teamspirit-jp</a>（受付: 24時間受付 / 返信: 平日10:00〜18:00）<br>Instagram公式: <a href="https://www.instagram.com/" target="_blank" rel="noopener">@teamspirit-jp</a></td></tr>
+            <tr><th>公式相談窓口</th><td>LINE公式アカウント: <a href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener">@teamspirit-jp</a>（受付: 24時間受付 / 返信: 平日10:00〜18:00）<br>Instagram公式: <a href="{INSTAGRAM_URL}" target="_blank" rel="noopener">@teamspirit_jp</a></td></tr>
             <tr><th>販売価格</th><td>各商品詳細ページに表示（表示価格は消費税込み）。昇華プリント・デザイン作成費・背番号/チーム名マーキング費用は商品代金に含まれます。</td></tr>
             <tr><th>商品代金以外の必要料金</th><td>・配送料：全国一律600円（税込）。商品合計金額10,000円（税込）以上のご注文で送料無料。<br>・銀行振込手数料（銀行振込をご利用の場合、振込手数料はお客様負担となります）。</td></tr>
             <tr><th>お支払い方法</th><td>・クレジットカード決済（VISA, Mastercard, JCB, American Express）<br>・銀行振込（前払い）<br>・学校・公的団体・法人様向け請求書払い（後払い要事前相談）</td></tr>
@@ -1216,7 +1217,7 @@ def content_page(slug, item, site, blog=False):
         elif slug == "about":
             body = f'''<nav class="breadcrumbs" aria-label="現在位置"><a href="/">ホーム</a> / 私たちについて</nav><article class="article"><p class="eyebrow">ABOUT TEAMSPIRIT-JP</p><h1>私たちについて</h1><p class="lead">TEAMSPIRIT-JPは、サッカー・フットサルチームのためのカスタムユニフォーム・チームウェア専門店です。</p><section><h2>情熱を纏う。チームだけの1着を。</h2><p>全国の社会人サッカーチーム、ジュニア・ユースクラブ、学校部活動、大学サークル、フットサルチームに向けて、ハイクオリティなフル昇華プリントユニフォームをお届けしています。デザイン作成費無料、背番号・チーム名・エンブレムプリント込みの明確なワンプライスで、初めてのチームオーダーでも安心してお任せいただけます。</p></section><section><h2>3つのこだわり</h2><div class="quality-feature-list"><div class="quality-feature-item"><h4>✨ 高機能マイクロメッシュ素材</h4><p>激しいプレーでもベタつかず、軽量で通気性・吸汗速乾性に優れたプロ仕様の生地を採用しています。</p></div><div class="quality-feature-item"><h4>🎨 剥がれないフル昇華転写プリント</h4><p>生地自体にインクを浸透させる昇華転写技術を採用。何度洗濯してもプリントがひび割れたり剥がれる心配がありません。</p></div><div class="quality-feature-item"><h4>💬 LINEで簡単マンツーマン対応</h4><p>手書きのラフ画やイメージ画像を送るだけで、専任デザイナーが最短即日で完成イメージを作成します。</p></div></div></section><section><h2>運営会社概要・事業者情報</h2><div class="legal-table-wrap"><table class="legal-table"><tbody><tr><th>屋号 / サービス名</th><td>TEAMSPIRIT-JP（チームスピリット ジェイピー）</td></tr><tr><th>運営統括責任者</th><td>田中 健一（代表責任者）</td></tr><tr><th>所在地</th><td>〒862-0970 熊本市東区渡鹿9-2-47</td></tr><tr><th>電話番号</th><td>09082790109</td></tr><tr><th>メールアドレス</th><td>shop@teamspiritsport.jp</td></tr><tr><th>公式LINE</th><td><a href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener">@teamspirit-jp</a></td></tr><tr><th>事業内容</th><td>オーダーメイドサッカー・フットサルユニフォーム、チームウェアの企画・昇華プリント製造・販売</td></tr><tr><th>法令遵守表記</th><td><a href="/tokushoho/" style="color:#38bdf8;text-decoration:underline;font-weight:600;">特定商取引法に基づく表記はこちら &gt;</a></td></tr></tbody></table></div></section></article>'''
         else:
-            extra = f'<div class="contact-actions" aria-label="相談窓口"><a class="contact-icon kakao-icon" href="{escape(site.get("defaultLINELink") or SITE_URL + "/pages/line/", quote=True)}" target="_blank" rel="noopener" aria-label="LINE相談" title="LINE相談"><span class="talk-icon" aria-hidden="true">LINE</span></a><a class="contact-icon instagram-icon" href="{escape(site.get("defaultInstagramLink") or "https://www.instagram.com/", quote=True)}" target="_blank" rel="noopener" aria-label="Instagram相談" title="Instagram相談"><span class="ig-icon" aria-hidden="true"></span></a></div>' if slug == "contact" else ""
+            extra = f'<div class="contact-actions" aria-label="相談窓口"><a class="contact-icon kakao-icon" href="{escape(site.get("defaultLINELink") or SITE_URL + "/pages/line/", quote=True)}" target="_blank" rel="noopener" aria-label="LINE相談" title="LINE相談"><span class="talk-icon" aria-hidden="true">LINE</span></a><a class="contact-icon instagram-icon" href="{escape(site.get("defaultInstagramLink") or INSTAGRAM_URL, quote=True)}" target="_blank" rel="noopener" aria-label="Instagram相談" title="Instagram相談"><span class="ig-icon" aria-hidden="true"></span></a></div>' if slug == "contact" else ""
             body = f'<nav class="breadcrumbs" aria-label="現在位置"><a href="/">ホーム</a> / ご利用案内</nav><article class="article"><p class="eyebrow">TEAMSPIRIT-JP INFO</p><h1>{escape(title)}</h1><p class="lead">{escape(description)}</p><section><p>{escape(content)}</p></section>{extra}</article>'
         main_schema = {
             "@type": "WebPage",

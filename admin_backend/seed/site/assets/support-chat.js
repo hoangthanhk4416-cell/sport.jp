@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const cfg = Object.assign({ aiEndpoint: "", aiEnabled: false, maxAiRequestsPerDay: 10, lineUrl: "https://lin.ee/qE1TJJ5", instagramUrl: "https://www.instagram.com/teamspirit.jp/" }, window.TEAMSPIRIT_SUPPORT_CONFIG || {});
+  const cfg = Object.assign({ aiEndpoint: "", aiEnabled: false, maxAiRequestsPerDay: 10, lineUrl: "https://lin.ee/qE1TJJ5", instagramUrl: "https://www.instagram.com/teamspirit_jp/" }, window.TEAMSPIRIT_SUPPORT_CONFIG || {});
   const HISTORY_KEY = "ts-support-history-v2";
   const questions = [
     ["price", "商品の価格を教えてください"], ["size", "サイズの選び方を教えてください"],
