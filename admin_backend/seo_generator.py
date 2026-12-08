@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 from urllib.parse import urljoin
+from xml.etree import ElementTree as ET
 
 
 SITE_URL = "https://teamspiritsport.jp"
@@ -921,14 +922,10 @@ if(sizeCard){
         .replace("사이ズ를 먼저 선택해 주세요.", "先にサイズを選択してください。")
         .replace("장바구니에 상품을 담았습니다.", "商品をカートに追加しました。"))
     offer = {
-        "@type": "AggregateOffer",
+        "@type": "Offer",
         "url": SITE_URL + path,
         "priceCurrency": "JPY",
-        "lowPrice": 2000,
-        "highPrice": 4800,
-        "price": 4800,
-        "priceValidUntil": "2027-12-31",
-        "offerCount": 3,
+        "price": price_number(product.get("price")),
         "availability": "https://schema.org/InStock",
         "itemCondition": "https://schema.org/NewCondition",
         "seller": {
@@ -1060,7 +1057,7 @@ if(sizeCard){
     }
 
     order_head = '<link rel="stylesheet" href="/assets/order-flow.css?v=20261208-1">'
-    order_scripts = '<script src="/assets/order-config.js?v=20261208-1"></script><script src="/assets/order-flow.js?v=20261208-2" defer></script><script src="/assets/product-fabric-notice.js?v=20261204-1" defer></script>'
+    order_scripts = '<script src="/assets/order-config.js?v=20261208-1"></script><script src="/assets/order-flow.js?v=20261208-checkout" defer></script><script src="/assets/product-fabric-notice.js?v=20261204-1" defer></script>'
     page_title = f"{name} | サッカーユニフォーム オーダー・上下セット | TEAMSPIRIT-JP"
     return path, page(page_title, description, path, body, schema, site, extra_head=order_head, extra_scripts=order_scripts)
 
@@ -1256,8 +1253,104 @@ def content_page(slug, item, site, blog=False):
     return path, page(page_title, description, path, body, schema, site)
 
 
+# Colors of the current main catalog images.
+MERCHANT_COLORS = {
+    "teamspirit-jp01": "ターコイズ/ネイビー",
+    "teamspirit-jp02": "ブルー/イエロー",
+    "teamspirit-jp03": "ホワイト/ネイビー",
+    "teamspirit-jp04": "パープル/ネイビー",
+    "teamspirit-jp05": "ターコイズ/グリーン",
+    "teamspirit-jp06": "ネイビー/オレンジ",
+    "teamspirit-jp07": "ボルドー/ブラック",
+    "teamspirit-jp08": "ネイビー/ホワイト",
+    "teamspirit-jp09": "ホワイト/グリーン",
+    "teamspirit-jp10": "ライトブルー/ネイビー",
+    "teamspirit-jp11": "レッド",
+    "teamspirit-jp12": "ピンク/マゼンタ",
+    "teamspirit-jp13": "ラベンダー/パープル",
+    "teamspirit-jp14": "レッド/ネイビー",
+    "teamspirit-jp15": "ピンク/グリーン",
+    "teamspirit-jp16": "ホワイト/パープル",
+    "teamspirit-jp17": "ブルー/ネイビー",
+    "teamspirit-jp18": "マゼンタ/ピンク",
+    "teamspirit-jp19": "オレンジ/ブラック",
+    "teamspirit-jp20": "ピンク/ボルドー",
+    "teamspirit-jp21": "ピンク/マゼンタ",
+    "teamspirit-jp22": "ホワイト/ブラック",
+    "teamspirit-jp23": "ホワイト/パープル",
+    "teamspirit-jp24": "ターコイズ/ブルー",
+    "teamspirit-jp25": "イエロー/ブラック",
+    "teamspirit-jp26": "ブラック",
+    "teamspirit-jp32": "ピンク/ブラック",
+    "teamspirit-jp33": "パープル",
+    "teamspirit-jp34": "ホワイト/ネイビー",
+    "teamspirit-jp35": "ホワイト/ブラック",
+    "teamspirit-jp36": "ライムグリーン/ブラック",
+    "teamspirit-jp37": "ブルー/ネイビー",
+    "teamspirit-jp38": "ホワイト/ブラック",
+    "teamspirit-jp39": "ブラック",
+    "teamspirit-jp40": "ライトブルー/ネイビー",
+    "teamspirit-jp41": "ブルー/ネイビー",
+    "teamspirit-jp42": "ライトブルー/ネイビー",
+    "teamspirit-jp43": "ブルー/ネイビー",
+    "teamspirit-jp44": "レッド/ブラック",
+    "teamspirit-jp45": "ネイビー/イエロー/ブラック",
+    "teamspirit-jp46": "レッド/ブラック",
+    "teamspirit-jp47": "グリーン/ブラック",
+    "teamspirit-jp48": "パープル",
+    "teamspirit-jp49": "ライトブルー/ブラック",
+    "teamspirit-jp50": "ブラック",
+    "teamspirit-jp51": "ホワイト/ブラック",
+    "teamspirit-jp52": "グリーン/イエロー",
+}
+
+
+def write_merchant_feed(site_root: Path, products):
+    namespace = "http://base.google.com/ns/1.0"
+    ET.register_namespace("g", namespace)
+    rss = ET.Element("rss", {"version": "2.0"})
+    channel = ET.SubElement(rss, "channel")
+    ET.SubElement(channel, "title").text = BRAND
+    ET.SubElement(channel, "link").text = SITE_URL + "/"
+    ET.SubElement(channel, "description").text = "TEAMSPIRIT-JP オンライン注文対応商品"
+    for product in products:
+        price = price_number(product.get("price"))
+        color = product.get("merchantColor") or MERCHANT_COLORS.get(Path(product["image"]).stem)
+        if product.get("orderByInquiry") or not price or not color:
+            continue
+        identifier = str(product["id"])
+        fields = {
+            "id": identifier,
+            "title": product_name(product)[:150],
+            "description": product_description(product),
+            "link": SITE_URL + f"/products/{slugify(identifier)}/?size=M",
+            "image_link": absolute_url(product["image"]),
+            "availability": "in_stock",
+            "condition": "new",
+            "price": f"{price} JPY",
+            "brand": BRAND,
+            "identifier_exists": "no",
+            "color": color,
+            "size": "M",
+            "size_system": "JP",
+            "gender": "unisex",
+            "age_group": "adult",
+        }
+        item = ET.SubElement(channel, "item")
+        for key, value in fields.items():
+            ET.SubElement(item, f"{{{namespace}}}{key}").text = value
+        for key, value in (("shipping", f"{SHIPPING_FEE_JPY} JPY"),
+                           ("free_shipping_threshold", f"{FREE_SHIPPING_THRESHOLD_JPY} JPY")):
+            rule = ET.SubElement(item, f"{{{namespace}}}{key}")
+            ET.SubElement(rule, f"{{{namespace}}}country").text = "JP"
+            ET.SubElement(rule, f"{{{namespace}}}price").text = value
+    ET.indent(rss, space="  ")
+    ET.ElementTree(rss).write(site_root / "merchant-feed.xml", encoding="utf-8", xml_declaration=True)
+
+
 def generate_seo_pages(site_root: Path, site: dict):
     products = public_products(site)
+    write_merchant_feed(site_root, products)
     outputs = []
     
     # 1. Product Detail Pages

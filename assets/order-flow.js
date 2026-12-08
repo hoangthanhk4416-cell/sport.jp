@@ -113,7 +113,7 @@
  <div class="ts-order-field"><label for="tsPrintName">マーキング名</label><input id="tsPrintName" maxlength="30" placeholder="名前または文字を入力" value="${escapeHtml(selectedProduct?.printName || "")}"></div>
  <div class="ts-order-field full"><label for="tsDesignRequest">制作に関するご要望</label><textarea id="tsDesignRequest" maxlength="1000" placeholder="希望する 変更 入力 Instagram LINE 相談 こと あります.">${escapeHtml(selectedProduct?.designRequest || "")}</textarea></div>
  </div>
- <p class="ts-order-note">制作前にTEAMSPIRIT-jpの担当者がデザイン、最終金額、制作日程を確認します。</p>
+ <p class="ts-order-note">制作前にTEAMSPIRIT-jpの担当者がデザインと制作日程を確認します。</p>
  <p class="ts-order-status" id="tsOrderStatus" role="status" aria-live="polite"></p>`;
  document.getElementById("tsOrderActions").innerHTML = `<button class="ts-order-secondary" type="button" data-action="cancel">キャンセル</button><button class="ts-order-primary" type="button" data-action="continue">${selectedProduct?.quoteSku ? "見積もり内容を確認" : "注文手続きへ"}</button>`;
  bindActions();
@@ -172,7 +172,7 @@
  <div class="ts-order-field"><label for="tsPrintName">マーキング名</label><input id="tsPrintName" maxlength="30" placeholder="名前または文字を入力"></div>
  <div class="ts-order-field full"><label for="tsDesignRequest">制作に関するご要望</label><textarea id="tsDesignRequest" maxlength="1000" placeholder="希望する 変更 入力 Instagram LINE 相談 こと あります."></textarea></div>
  </div>
- <p class="ts-order-note">各商品のカラーを選択してください。 制作前にTEAMSPIRIT-jpの担当者がデザイン、最終金額、制作日程を確認します。</p>
+ <p class="ts-order-note">各商品のカラーを選択してください。 制作前にTEAMSPIRIT-jpの担当者がデザインと制作日程を確認します。</p>
  <p class="ts-order-status" id="tsOrderStatus" role="status" aria-live="polite"></p>`;
  document.getElementById("tsOrderActions").innerHTML = `<button class="ts-order-secondary" type="button" data-action="cancel">キャンセル</button><button class="ts-order-primary" type="button" data-action="continue">注文手続きへ</button>`;
  bindActions();
@@ -205,12 +205,26 @@
  return true;
  }
 
+ const formatYen = amount => new Intl.NumberFormat("ja-JP", {style:"currency", currency:"JPY"}).format(amount);
+
+ function checkoutTotals(items) {
+ const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+ const shipping = subtotal >= 10000 ? 0 : 600;
+ return {subtotal, shipping, total: subtotal + shipping};
+ }
+
  function renderStepTwo() {
  if (!collectStepOne()) return;
  if (selectedProduct?.quoteSku) {
   renderQuote();
   return;
  }
+ const items = orderMode === "cart" ? cartOrderItems : [selectedProduct];
+ if (items.some(item => !Number.isSafeInteger(item.unitPrice) || item.unitPrice < 1)) {
+ document.getElementById("tsOrderStatus").textContent = "商品の価格を確認できません。商品ページに戻ってご確認ください。";
+ return;
+ }
+ const {subtotal, shipping, total} = checkoutTotals(items);
  currentStep = 2;
  const productSummary = orderMode === "cart"
  ? `<div class="ts-cart-order-review">${cartOrderItems.map(item => `
@@ -224,6 +238,13 @@
  </div>`;
  document.getElementById("tsOrderBody").innerHTML = `${progress(2)}
  ${productSummary}
+ <section class="ts-order-product" style="display:block" aria-label="お支払い内容">
+ <div>商品小計（税込） ${formatYen(subtotal)}</div>
+ <div>配送料（税込） ${formatYen(shipping)}</div>
+ <strong>お支払い合計（税込） ${formatYen(total)}</strong>
+ <p>お支払い方法：銀行振込（前払い）。デザイン確定後に振込先をご案内します。振込手数料はお客様負担です。</p>
+ <a href="/tokushoho/" target="_blank" rel="noopener">お支払い・返品の条件</a>
+ </section>
  <div class="ts-order-grid">
  <div class="ts-order-field"><label for="tsCustomerName">お名前 *</label><input id="tsCustomerName" autocomplete="name" maxlength="80" required></div>
  <div class="ts-order-field"><label for="tsPhone">電話番号 *</label><input id="tsPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="090-XXXX-XXXX" required></div>
@@ -311,6 +332,7 @@
  button.textContent = "送信中…";
  const orderId = `TS-${new Date().toISOString().slice(0,10).replaceAll("-","")}-${crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().slice(0,6)}`;
  const orderItems = orderMode === "cart" ? cartOrderItems : [selectedProduct];
+ const {total} = checkoutTotals(orderItems);
  const payload = {
  orderId,
  submittedAt: new Date().toISOString(),
@@ -338,7 +360,7 @@
  localStorage.removeItem("teamspirit_cart_v1");
  window.dispatchEvent(new CustomEvent("teamspirit:cart-order-success"));
  }
- document.getElementById("tsOrderBody").innerHTML = `<div class="ts-order-success"><div class="ts-order-success-mark">✓</div><h3>ご注文を受け付けました</h3><p>ご注文番号を控えてください。担当者から内容確認のご連絡を差し上げます。</p><div class="ts-order-code"><strong>${escapeHtml(orderId)}</strong><button type="button" data-action="copy-order" data-order-id="${escapeHtml(orderId)}">注文番号をコピー</button></div><p>お支払い・デザイン・納期について、担当者よりご案内いたします。</p></div>`;
+ document.getElementById("tsOrderBody").innerHTML = `<div class="ts-order-success"><div class="ts-order-success-mark">✓</div><h3>ご注文を受け付けました</h3><p>ご注文番号を控えてください。担当者から内容確認のご連絡を差し上げます。</p><div class="ts-order-code"><strong>${escapeHtml(orderId)}</strong><button type="button" data-action="copy-order" data-order-id="${escapeHtml(orderId)}">注文番号をコピー</button></div><p>お支払い合計（税込）は ${formatYen(total)} です。デザイン確定後に銀行振込先をご案内します。</p></div>`;
  document.getElementById("tsOrderActions").innerHTML = `<button class="ts-order-secondary" type="button" data-action="done">閉じる</button><button class="ts-order-primary" type="button" data-action="track-order" data-order-id="${escapeHtml(orderId)}">注文状況を確認</button>`;
  bindActions();
  } catch (error) {
@@ -524,6 +546,11 @@
 
  function init() {
  ensureModal();
+ const requestedSize = new URLSearchParams(location.search).get("size");
+ if (requestedSize) {
+ Array.from(document.querySelectorAll(".product-info .product-size[data-size]"))
+ .find(button => button.dataset.size === requestedSize)?.click();
+ }
  enhanceProducts();
  const observer = new MutationObserver(enhanceProducts);
  observer.observe(document.body, { childList: true, subtree: true });
