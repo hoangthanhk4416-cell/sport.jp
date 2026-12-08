@@ -3,13 +3,12 @@
   window.__TEAMSPIRIT_GOOGLE_TAG__ = true;
   const s = document.createElement("script");
   s.async = true;
-  s.src = "https://www.googletagmanager.com/gtag/js?id=AW-18483055275";
+  s.src = "https://www.googletagmanager.com/gtag/js?id=AW-18368273834";
   document.head.appendChild(s);
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   window.gtag = window.gtag || gtag;
   gtag("js", new Date());
-  gtag("config", "AW-18483055275");
   gtag("config", "AW-18368273834");
 })();
 
