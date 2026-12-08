@@ -217,6 +217,7 @@
  <div class="ts-order-field"><label for="tsCustomerName">お名前 *</label><input id="tsCustomerName" autocomplete="name" maxlength="80" required></div>
  <div class="ts-order-field"><label for="tsPhone">電話番号 *</label><input id="tsPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="090-XXXX-XXXX" required></div>
  <div class="ts-order-field full"><label for="tsAddress">配送先住所 *</label><textarea id="tsAddress" autocomplete="street-address" maxlength="300" required></textarea></div>
+ <div class="ts-order-field full"><label for="tsEmail">メールアドレス *</label><input id="tsEmail" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required><small>ご注文の連絡と、Google カスタマーレビューのアンケート案内に使用します。</small></div>
  <div class="ts-order-field full"><label for="tsContactChannel">希望する連絡方法（任意）</label><select id="tsContactChannel"><option value="">連絡を希望しない</option>${contacts.map(channel => `<option>${escapeHtml(channel)}</option>`).join("")}</select></div>
  </div>
  <p class="ts-order-status" id="tsOrderStatus" role="status" aria-live="polite"></p>`;
@@ -228,15 +229,17 @@
  const name = document.getElementById("tsCustomerName").value.trim();
  const phone = document.getElementById("tsPhone").value.trim();
  const address = document.getElementById("tsAddress").value.trim();
+ const email = document.getElementById("tsEmail").value.trim();
  const normalizedPhone = phone.replace(/\D/g, "");
- if (name.length < 2 || !/^0\d{8,10}$/.test(normalizedPhone) || address.length < 8) {
- document.getElementById("tsOrderStatus").textContent = "お名前、正しい電話番号、配送先住所を入力してください。";
+ if (name.length < 2 || !/^0\d{8,10}$/.test(normalizedPhone) || address.length < 8 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+ document.getElementById("tsOrderStatus").textContent = "お名前、正しい電話番号、配送先住所、メールアドレスを入力してください。";
  return null;
  }
  return {
  name,
  phone: normalizedPhone,
  address,
+ email,
  contactChannel: document.getElementById("tsContactChannel").value || "指定なし",
  };
  }
@@ -273,6 +276,9 @@
  });
  const result = await response.json();
  if (!response.ok || result.ok !== true) throw new Error(result.error || "注文を保存できませんでした。");
+ try {
+  window.teamspiritGoogleReviewOptIn?.({orderId, email: customer.email, deliveryCountry: config.deliveryCountry || "JP", estimatedDeliveryDays: config.estimatedDeliveryDays || 24});
+ } catch (_reviewError) {}
  if (orderMode === "cart") {
  localStorage.removeItem("teamspirit_cart_v1");
  window.dispatchEvent(new CustomEvent("teamspirit:cart-order-success"));
