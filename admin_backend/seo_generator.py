@@ -1060,7 +1060,7 @@ if(sizeCard){
     }
 
     order_head = '<link rel="stylesheet" href="/assets/order-flow.css?v=20261208-1">'
-    order_scripts = '<script src="/assets/order-config.js?v=20261208-1"></script><script src="/assets/order-flow.js?v=20261208-1" defer></script><script src="/assets/product-fabric-notice.js?v=20261204-1" defer></script>'
+    order_scripts = '<script src="/assets/order-config.js?v=20261208-1"></script><script src="/assets/order-flow.js?v=20261208-2" defer></script><script src="/assets/product-fabric-notice.js?v=20261204-1" defer></script>'
     page_title = f"{name} | サッカーユニフォーム オーダー・上下セット | TEAMSPIRIT-JP"
     return path, page(page_title, description, path, body, schema, site, extra_head=order_head, extra_scripts=order_scripts)
 
