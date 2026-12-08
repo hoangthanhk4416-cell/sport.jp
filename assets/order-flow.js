@@ -33,16 +33,20 @@
  const title = document.querySelector(".product-info h1");
  if (!title) return null;
  const canonical = document.querySelector('link[rel="canonical"]')?.href || location.href;
- const selectedSet = document.querySelector(".set-option-btn.active");
+ const productInfo = title.closest(".product-info");
+ const quoteSku = productInfo.dataset.orderQuote;
+ const selectedSet = productInfo.querySelector(".set-option-btn.active");
  const selectedSize = document.querySelector(".product-size.active")?.dataset.size || "";
  return {
  id: productIdFromUrl(canonical) || location.pathname.split("/").filter(Boolean).pop(),
  name: title.textContent.trim(),
- price: document.querySelector(".product-info .current-price")?.textContent.trim() || "",
+ quoteSku,
+ quoteUrl: quoteSku ? productInfo.querySelector(".catalog-line-quote")?.href : "",
+ price: productInfo.querySelector(".current-price, .catalog-quote-price")?.textContent.trim() || "",
  unitPrice: Number(selectedSet?.dataset.priceNum) || numericPrice(document.querySelector(".product-info .current-price")?.textContent || ""),
  size: selectedSize,
  quantity: Math.max(1, Number(document.getElementById("productQuantity")?.value) || 1),
- image: document.querySelector("#productMainImage,.product-gallery-main img")?.src || "",
+ image: document.querySelector("#productMainImage,.product-gallery-main img,.catalog-photos img")?.src || "",
  url: canonical,
  };
  };
@@ -83,7 +87,7 @@
  }
 
  function progress(step) {
- return `<div class="ts-order-progress"><span class="${step === 1 ? "active" : ""}">1. 商品 </span><span class="${step === 2 ? "active" : ""}">2. 配送情報</span></div>`;
+ return `<div class="ts-order-progress"><span class="${step === 1 ? "active" : ""}">1. 商品 </span><span class="${step === 2 ? "active" : ""}">2. ${selectedProduct?.quoteSku ? "LINEでお見積もり" : "配送情報"}</span></div>`;
  }
 
  function renderStepOne() {
@@ -103,15 +107,15 @@
  </div>
  <div class="ts-order-grid">
  <div class="ts-order-field"><label for="tsSize">サイズ *</label><select id="tsSize" translate="no" required><option value="">サイズを選択</option>${availableSizes.map(size => `<option value="${escapeHtml(size)}" translate="no" ${normalizeSize(size) === existingSize ? "selected" : ""}>${escapeHtml(size)}</option>`).join("")}</select></div>
- <div class="ts-order-field"><label for="tsColor">カラー *</label><select id="tsColor" required><option value="">カラーを選択</option>${colors.map(color => `<option value="${escapeHtml(color.value)}">${escapeHtml(color.label)}</option>`).join("")}</select></div>
- <div class="ts-order-field"><label for="tsQuantity">数量 *</label><input id="tsQuantity" type="number" min="1" max="999" value="${escapeHtml(document.getElementById("productQuantity")?.value || 1)}" inputmode="numeric" required></div>
- <div class="ts-order-field"><label for="tsJerseyNumber">背番号</label><input id="tsJerseyNumber" maxlength="3" placeholder="例：10"></div>
- <div class="ts-order-field"><label for="tsPrintName">マーキング名</label><input id="tsPrintName" maxlength="30" placeholder="名前または文字を入力"></div>
- <div class="ts-order-field full"><label for="tsDesignRequest">制作に関するご要望</label><textarea id="tsDesignRequest" maxlength="1000" placeholder="希望する 変更 入力 Instagram LINE 相談 こと あります."></textarea></div>
+ <div class="ts-order-field"><label for="tsColor">カラー *</label><select id="tsColor" required><option value="">カラーを選択</option>${colors.map(color => `<option value="${escapeHtml(color.value)}" ${selectedProduct?.color === color.value ? "selected" : ""}>${escapeHtml(color.label)}</option>`).join("")}</select></div>
+ <div class="ts-order-field"><label for="tsQuantity">数量 *</label><input id="tsQuantity" type="number" min="1" max="999" value="${escapeHtml(selectedProduct?.quantity || 1)}" inputmode="numeric" required></div>
+ <div class="ts-order-field"><label for="tsJerseyNumber">背番号</label><input id="tsJerseyNumber" maxlength="3" placeholder="例：10" value="${escapeHtml(selectedProduct?.jerseyNumber || "")}"></div>
+ <div class="ts-order-field"><label for="tsPrintName">マーキング名</label><input id="tsPrintName" maxlength="30" placeholder="名前または文字を入力" value="${escapeHtml(selectedProduct?.printName || "")}"></div>
+ <div class="ts-order-field full"><label for="tsDesignRequest">制作に関するご要望</label><textarea id="tsDesignRequest" maxlength="1000" placeholder="希望する 変更 入力 Instagram LINE 相談 こと あります.">${escapeHtml(selectedProduct?.designRequest || "")}</textarea></div>
  </div>
  <p class="ts-order-note">制作前にTEAMSPIRIT-jpの担当者がデザイン、最終金額、制作日程を確認します。</p>
  <p class="ts-order-status" id="tsOrderStatus" role="status" aria-live="polite"></p>`;
- document.getElementById("tsOrderActions").innerHTML = `<button class="ts-order-secondary" type="button" data-action="cancel">キャンセル</button><button class="ts-order-primary" type="button" data-action="continue">注文手続きへ</button>`;
+ document.getElementById("tsOrderActions").innerHTML = `<button class="ts-order-secondary" type="button" data-action="cancel">キャンセル</button><button class="ts-order-primary" type="button" data-action="continue">${selectedProduct?.quoteSku ? "見積もり内容を確認" : "注文手続きへ"}</button>`;
  bindActions();
  }
 
@@ -121,7 +125,10 @@
  const colorSelect = document.getElementById("tsColor");
  const color = colorSelect.value;
  const colorLabel = colorSelect.selectedOptions[0]?.textContent || color;
- const quantity = Math.max(1, Math.min(999, Number(document.getElementById("tsQuantity").value) || 0));
+ const quantityInput = document.getElementById("tsQuantity");
+ const quantity = selectedProduct?.quoteSku
+ ? (quantityInput.validity.valid ? quantityInput.valueAsNumber : 0)
+ : Math.max(1, Math.min(999, Number(quantityInput.value) || 0));
  if (!size || !color || !quantity) {
  document.getElementById("tsOrderStatus").textContent = "サイズ、カラー、数量を選択してください。";
  return false;
@@ -200,6 +207,10 @@
 
  function renderStepTwo() {
  if (!collectStepOne()) return;
+ if (selectedProduct?.quoteSku) {
+  renderQuote();
+  return;
+ }
  currentStep = 2;
  const productSummary = orderMode === "cart"
  ? `<div class="ts-cart-order-review">${cartOrderItems.map(item => `
@@ -225,6 +236,49 @@
  bindActions();
  }
 
+ function renderQuote() {
+  currentStep = 2;
+  const product = selectedProduct;
+  const details = [
+   'ジップ付きチームウェアのお見積もりをお願いします。',
+   `商品: ${product.name}`,
+   `品番: ${product.quoteSku}`,
+   `サイズ: ${product.size}`,
+   `数量: ${product.quantity}点`,
+   `カラー: ${product.colorLabel}`,
+  ];
+  if (product.jerseyNumber) details.push(`背番号: ${product.jerseyNumber}`);
+  if (product.printName) details.push(`マーキング名: ${product.printName}`);
+  if (product.designRequest) details.push(`ご要望: ${product.designRequest}`);
+  details.push(product.url);
+  document.getElementById("tsOrderBody").innerHTML = `${progress(2)}
+   <div class="ts-order-field">
+    <label for="tsQuoteMessage">見積もり依頼内容</label>
+    <textarea id="tsQuoteMessage" rows="8" readonly>${escapeHtml(details.join("\n"))}</textarea>
+   </div>
+   <p class="ts-order-note">依頼内容をコピーし、LINEのトークに貼り付けて送信してください。</p>
+   <p class="ts-order-status" id="tsOrderStatus" role="status" aria-live="polite"></p>`;
+  const footer = document.getElementById("tsOrderActions");
+  footer.innerHTML = `<button class="ts-order-secondary" type="button" data-action="back">戻る</button>
+   <button class="ts-order-secondary" type="button" data-action="copy-quote">内容をコピー</button>
+   <a class="ts-order-primary ts-order-line-link" href="${escapeHtml(product.quoteUrl)}" target="_blank" rel="noopener noreferrer">LINEを開く</a>`;
+  bindActions();
+  footer.querySelector('[data-action="copy-quote"]').addEventListener("click", async () => {
+   const message = document.getElementById("tsQuoteMessage");
+   const status = document.getElementById("tsOrderStatus");
+   try {
+    await navigator.clipboard.writeText(message.value);
+    status.classList.add("is-success");
+    status.textContent = "コピーしました。LINEに貼り付けてください。";
+   } catch {
+    status.classList.remove("is-success");
+    message.focus();
+    message.select();
+    status.textContent = "選択された内容をコピーして、LINEに貼り付けてください。";
+   }
+  });
+ }
+
  function validateCustomer() {
  const name = document.getElementById("tsCustomerName").value.trim();
  const phone = document.getElementById("tsPhone").value.trim();
@@ -245,6 +299,7 @@
  }
 
  async function submitOrder(button) {
+ if (selectedProduct?.quoteSku) return;
  const customer = validateCustomer();
  if (!customer) return;
  const endpoint = String(config.endpoint || "").trim();
@@ -328,7 +383,10 @@
  orderMode = "single";
  cartOrderItems = [];
  selectedProduct = product;
- document.getElementById("tsOrderModal").hidden = false;
+ const modal = document.getElementById("tsOrderModal");
+ modal.classList.toggle("ts-order-quote-modal", Boolean(product.quoteSku));
+ modal.querySelector("#tsOrderTitle").textContent = product.quoteSku ? "TEAMSPIRIT-jpでお見積もり" : "TEAMSPIRIT-jpで注文";
+ modal.hidden = false;
  document.body.style.overflow = "hidden";
  renderStepOne();
  }
@@ -368,6 +426,8 @@
  orderMode = "cart";
  selectedProduct = null;
  cartOrderItems = preparedItems.map(item => ({ ...item }));
+ document.getElementById("tsOrderModal").classList.remove("ts-order-quote-modal");
+ document.getElementById("tsOrderTitle").textContent = "TEAMSPIRIT-jpで注文";
  ["cartModal", "seoCartModal"].forEach(id => {
  const modal = document.getElementById(id);
  if (modal) modal.hidden = true;
@@ -386,10 +446,41 @@
  document.body.style.overflow = "";
  }
 
+ function enhanceQuoteOptions(productInfo) {
+  const options = productInfo.querySelector(".product-options");
+  if (!options || options.dataset.quoteBound) return;
+  options.dataset.quoteBound = "true";
+  const quantity = options.querySelector("#productQuantity");
+  const summary = options.querySelector("#selectedOption");
+  const sizes = [...options.querySelectorAll(".product-size")];
+  const boundedQuantity = value => Math.max(1, Math.min(Number(quantity.max), Math.trunc(Number(value) || 1)));
+  function update() {
+   const size = options.querySelector(".product-size.active")?.dataset.size;
+   const caption = size ? `選択サイズ: ${size}` : "サイズを選択してください。";
+   summary.textContent = `${caption}（数量: ${boundedQuantity(quantity.value)}点）`;
+  }
+  options.addEventListener("click", event => {
+   const size = event.target.closest(".product-size");
+   const step = event.target.closest("[data-quantity-change]");
+   if (size) sizes.forEach(button => {
+    button.classList.toggle("active", button === size);
+    button.setAttribute("aria-pressed", String(button === size));
+   });
+   if (step) quantity.value = boundedQuantity(boundedQuantity(quantity.value) + Number(step.dataset.quantityChange));
+   update();
+  });
+  quantity.addEventListener("input", update);
+  quantity.addEventListener("change", () => {
+   quantity.value = boundedQuantity(quantity.value);
+   update();
+  });
+ }
+
  function enhanceProducts() {
  const detailProduct = currentProduct();
  const productInfo = document.querySelector(".product-info");
  if (detailProduct && productInfo) {
+  if (detailProduct.quoteSku) enhanceQuoteOptions(productInfo);
   let button = productInfo.querySelector(".ts-order-button");
   if (!button) {
    button = document.createElement("button");
@@ -402,6 +493,7 @@
   if (button.dataset.orderBound !== "true") {
    button.addEventListener("click", () => openModal(currentProduct()));
    button.dataset.orderBound = "true";
+   if (detailProduct.quoteUrl) button.hidden = false;
   }
  }
  document.querySelectorAll(".card,.product-card").forEach(card => {

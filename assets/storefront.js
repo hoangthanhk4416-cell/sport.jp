@@ -171,6 +171,7 @@
     const priced = Boolean(price);
     const quote = info.querySelector('.catalog-line-quote');
     const options = info.querySelector('.product-options h2');
+    const configuredQuote = Boolean(info.dataset.orderQuote && options && quote);
     if (!priced && !quote) return;
 
     const summary = create('div', 'storefront-product-summary');
@@ -183,7 +184,7 @@
     const actions = create('div', 'storefront-early-actions');
     const bar = create('div', 'storefront-order-bar');
     const barPrice = create('span', 'storefront-bar-price');
-    const order = create('a', 'storefront-action', priced ? '注文・無料サンプル' : quote.textContent.trim());
+    const order = create('a', 'storefront-action', priced ? '注文・無料サンプル' : configuredQuote ? '見積もりに進む' : quote.textContent.trim());
     if (priced) {
       const pricing = price.closest('.product-pricing');
       heading.after(pricing, actions);
@@ -202,9 +203,21 @@
       const gallery = detail.querySelector('.catalog-photos');
       if (gallery) enhanceInquiryGallery(gallery);
       enhanceInquirySizeGuide(detail.querySelector('#sizeGuideCard'));
+      if (configuredQuote) {
+        heading.after(actions);
+        order.href = '#' + options.id;
+        order.removeAttribute('target');
+        order.removeAttribute('rel');
+        order.addEventListener('click', event => {
+          const original = info.querySelector('.ts-order-button:not([hidden])');
+          if (!original) return;
+          event.preventDefault();
+          original.click();
+        });
+      }
     }
     const mobileOrder = order.cloneNode(true);
-    if (priced) {
+    if (priced || configuredQuote) {
       actions.append(order);
       if (options?.id) {
         const select = create('a', 'storefront-option-link', 'オプションを選ぶ');
