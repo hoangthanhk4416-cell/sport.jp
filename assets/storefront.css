@@ -878,3 +878,6 @@ body:has(.storefront-search-toggle) > .floating-tools {
 .head .storefront-util-button:hover {
   text-decoration: underline;
 }
+
+/* Keep compact launcher above the mobile product order bar. */
+@media(max-width:900px){.storefront-with-order-bar .ts-support-launcher{width:42px;height:42px;right:max(6px,env(safe-area-inset-right));bottom:calc(77px + env(safe-area-inset-bottom))}}
