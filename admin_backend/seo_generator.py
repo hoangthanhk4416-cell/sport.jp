@@ -521,8 +521,10 @@ def inquiry_product_page(product, site):
 {delivery_specs(inquiry=True)}
 </article>
 {real_photo_section()}'''
-    schema = {"@context": "https://schema.org", "@type": "Product", "brand": {"@type": "Brand", "name": BRAND},
-              "name": name, "description": description, "sku": product["id"], "image": [absolute_url(src) for src in images]}
+    schema = {"@context": "https://schema.org", "@type": "WebPage", "name": name,
+              "description": description, "url": SITE_URL + path, "inLanguage": "ja-JP",
+              "publisher": {"@type": "Organization", "name": BRAND, "url": SITE_URL + "/"},
+              "primaryImageOfPage": {"@type": "ImageObject", "url": absolute_url(images[0])}}
     return path, page(f"{name} | TEAMSPIRIT-JP", description, path, body, schema, site,
                       extra_head='<link rel="stylesheet" href="/assets/catalog.css?v=3">')
 
