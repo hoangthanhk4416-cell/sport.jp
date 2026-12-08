@@ -41,12 +41,13 @@
     const days = Math.max(1, Number(order.estimatedDeliveryDays) || 24);
     const deliveryDate = new Date();
     deliveryDate.setDate(deliveryDate.getDate() + days);
+    const date = `${deliveryDate.getFullYear()}-${String(deliveryDate.getMonth() + 1).padStart(2, "0")}-${String(deliveryDate.getDate()).padStart(2, "0")}`;
     window.__TEAMSPIRIT_GCR_PENDING_ORDER = {
       merchant_id: Number(config.merchantId) || 5858640562,
       order_id: String(order.orderId),
       email: String(order.email).trim(),
       delivery_country: String(order.deliveryCountry || config.deliveryCountry || "JP").toUpperCase(),
-      estimated_delivery_date: deliveryDate.toISOString().slice(0, 10)
+      estimated_delivery_date: date
     };
 
     window.renderOptIn = renderPendingOptIn;

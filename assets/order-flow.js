@@ -217,7 +217,7 @@
  <div class="ts-order-field"><label for="tsCustomerName">お名前 *</label><input id="tsCustomerName" autocomplete="name" maxlength="80" required></div>
  <div class="ts-order-field"><label for="tsPhone">電話番号 *</label><input id="tsPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="090-XXXX-XXXX" required></div>
  <div class="ts-order-field full"><label for="tsAddress">配送先住所 *</label><textarea id="tsAddress" autocomplete="street-address" maxlength="300" required></textarea></div>
- <div class="ts-order-field full"><label for="tsEmail">メールアドレス *</label><input id="tsEmail" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required><small>ご注文の連絡と、Google カスタマーレビューのアンケート案内に使用します。</small></div>
+ <div class="ts-order-field full"><label for="tsEmail">メールアドレス *</label><input id="tsEmail" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required><small>Google カスタマーレビューのアンケート案内に使用します。</small></div>
  <div class="ts-order-field full"><label for="tsContactChannel">希望する連絡方法（任意）</label><select id="tsContactChannel"><option value="">連絡を希望しない</option>${contacts.map(channel => `<option>${escapeHtml(channel)}</option>`).join("")}</select></div>
  </div>
  <p class="ts-order-status" id="tsOrderStatus" role="status" aria-live="polite"></p>`;
@@ -259,7 +259,7 @@
  const payload = {
  orderId,
  submittedAt: new Date().toISOString(),
- customer,
+ customer: {name: customer.name, phone: customer.phone, address: customer.address, contactChannel: customer.contactChannel},
  items: orderItems.map(item => ({
  ...item,
  lineTotal: item.unitPrice * item.quantity,
