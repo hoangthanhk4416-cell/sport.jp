@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#0d2824">
+  <link rel="canonical" href="https://teamspiritsport.jp/contact/redirect/">
+  <title>お問い合わせ先へ移動しています | TEAMSPIRIT-JP</title>
+  <meta name="description" content="TEAMSPIRIT-JPのLINEまたはInstagram公式窓口へ移動します。">
+  <style>
+    :root{color-scheme:light;font-family:Arial,"Noto Sans JP",sans-serif;color:#15201e;background:#f3f7f5}
+    *{box-sizing:border-box}
+    body{min-height:100vh;min-height:100dvh;margin:0;display:grid;place-items:center;padding:24px}
+    main{width:min(480px,100%);padding:32px 24px;border:1px solid #dce5e2;border-radius:20px;background:#fff;text-align:center;box-shadow:0 18px 48px rgba(16,42,36,.12)}
+    .brand{margin:0 0 20px;color:#0d2824;font-size:13px;font-weight:800;letter-spacing:.12em}
+    .marks{display:flex;justify-content:center;align-items:center;gap:10px;margin:0 auto 18px}
+    .marks img{width:54px;height:54px;border-radius:14px}
+    .plus{font-size:20px;font-weight:800;color:#52635e}
+    h1{margin:0 0 10px;font-size:clamp(20px,5vw,26px);line-height:1.35}
+    p{margin:0 auto 20px;color:#52615d;line-height:1.7}
+    .actions{display:grid;gap:10px}
+    .actions[hidden]{display:none}
+    .actions .action[hidden]{display:none}
+    .action{min-height:50px;display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 16px;border-radius:11px;color:#fff;text-decoration:none;font-weight:700}
+    .action img{width:26px;height:26px;border-radius:7px}
+    .line{background:#06a94c}.instagram{background:linear-gradient(110deg,#833ab4,#e1306c 58%,#f77737)}
+    .status{min-height:24px;margin-top:16px;font-size:13px;color:#66736f}
+    .status[hidden]{display:none}
+    :focus-visible{outline:3px solid #145a4d;outline-offset:3px}
+  </style>
+  <!-- GA4 contact-click measurement; this endpoint routes only to the approved social destinations. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-G78TR6SZLW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments)}
+    gtag('js', new Date());
+    gtag('config', 'G-G78TR6SZLW', {send_page_view: false});
+  </script>
+</head>
+<body>
+  <main>
+    <p class="brand">TEAMSPIRIT-JP</p>
+    <div class="marks" aria-hidden="true"><img src="/assets/line-logo.svg" alt=""><span class="plus">+</span><img src="/assets/instagram-logo.svg" alt=""></div>
+    <h1 id="redirectTitle">お問い合わせ先へ移動しています</h1>
+    <p id="redirectMessage">LINEまたはInstagramを選択してください。</p>
+    <nav class="actions" id="fallbackChoices" aria-label="お問い合わせ先">
+      <a class="action line" href="https://lin.ee/qE1TJJ5"><img src="/assets/line-logo.svg" alt="" aria-hidden="true">LINEを開く</a>
+      <a class="action instagram" href="https://www.instagram.com/teamspirit_jp/"><img src="/assets/instagram-logo.svg" alt="" aria-hidden="true">Instagramを開く</a>
+    </nav>
+    <p class="status" id="redirectStatus" role="status" hidden>アプリが開かない場合は、上のボタンを押してください。</p>
+  </main>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const channel = params.get('to');
+      const destinations = {line: 'https://lin.ee/qE1TJJ5', instagram: 'https://www.instagram.com/teamspirit_jp/'};
+      const destination = destinations[channel];
+      const choices = document.getElementById('fallbackChoices');
+      const message = document.getElementById('redirectMessage');
+      const status = document.getElementById('redirectStatus');
+      if (!destination) return;
+
+      for (const link of choices.querySelectorAll('a')) link.hidden = !link.classList.contains(channel);
+      choices.hidden = false;
+      message.textContent = channel === 'line' ? 'LINE公式アカウントを開いています。' : 'Instagram公式アカウントを開いています。';
+      status.hidden = false;
+
+      const requestedSource = params.get('from') || '';
+      let sourcePage = 'direct';
+      if (requestedSource.startsWith('/') && !requestedSource.startsWith('//')) {
+        sourcePage = requestedSource.split(/[?#]/, 1)[0].slice(0, 200);
+      } else if (document.referrer) {
+        try {
+          const referrer = new URL(document.referrer);
+          if (referrer.origin === location.origin) sourcePage = referrer.pathname.slice(0, 200);
+        } catch (_) {}
+      }
+      let redirected = false;
+      const redirect = () => {
+        if (redirected) return;
+        redirected = true;
+        location.replace(destination);
+      };
+      gtag('event', 'contact_click', {
+        contact_method: channel,
+        source_page: sourcePage,
+        event_callback: redirect,
+        event_timeout: 1200
+      });
+      window.setTimeout(redirect, 1600);
+    })();
+  </script>
+</body>
+</html>
+

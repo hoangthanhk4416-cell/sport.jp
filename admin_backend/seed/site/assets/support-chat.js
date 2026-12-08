@@ -152,4 +152,6 @@
     });
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
+  if(!document.querySelector('script[data-teamspirit-contact-hub]')){const contactHubScript=document.createElement("script");contactHubScript.src="/assets/contact-hub.js?v=20261208-contact-hub";contactHubScript.async=true;contactHubScript.dataset.teamspiritContactHub="";document.head.appendChild(contactHubScript)}
 })();
+
