@@ -660,7 +660,7 @@ def product_page(product, site):
     reviews = combined_reviews
     line_link = escape(product.get('lineLink') or site.get('defaultLINELink') or f'{SITE_URL}/pages/line/', quote=True)
     instagram_link = escape(product.get('instagramLink') or site.get('defaultInstagramLink') or INSTAGRAM_URL, quote=True)
-    contact_icons = f'<div class="contact-order-actions" aria-label="注文相談"><a class="contact-order line-order" href="{line_link}" target="_blank" rel="noopener"><span class="talk-icon" aria-hidden="true"></span><span>LINEで相談</span></a><a class="contact-order instagram-order" href="{instagram_link}" target="_blank" rel="noopener"><span class="ig-icon" aria-hidden="true"></span><span>Instagramで相談</span></a></div>'
+    contact_icons = f'<button class="ts-order-button" type="button">注文・無料サンプル</button><div class="contact-order-actions" aria-label="注文相談"><a class="contact-order line-order" href="{line_link}" target="_blank" rel="noopener"><span class="talk-icon" aria-hidden="true"></span><span>LINEで相談</span></a><a class="contact-order instagram-order" href="{instagram_link}" target="_blank" rel="noopener"><span class="ig-icon" aria-hidden="true"></span><span>Instagramで相談</span></a></div>'
     adult_btns = "".join(f'<button class="product-size" type="button" data-size="{escape(s, quote=True)}">{escape(s)}</button>' for s in ADULT_SIZE_OPTIONS)
     kids_btns = "".join(f'<button class="product-size" type="button" data-size="{escape(s, quote=True)}">{escape(s)}</button>' for s in KIDS_SIZE_OPTIONS)
     size_buttons = f'<div class="size-group-title">【大人サイズ (Adult)】</div><div class="product-size-list adult-sizes">{adult_btns}</div><div class="size-group-title">【ジュニア・キッズサイズ (Kids 120-160cm)】</div><div class="product-size-list kids-sizes">{kids_btns}</div>'
@@ -1057,8 +1057,8 @@ if(sizeCard){
         "@graph": [product_schema, breadcrumb_schema, faq_schema],
     }
 
-    order_head = '<link rel="stylesheet" href="/assets/order-flow.css?v=20260814-1">'
-    order_scripts = '<script src="/assets/order-config.js"></script><script src="/assets/order-flow.js?v=20260814-1" defer></script><script src="/assets/product-fabric-notice.js?v=20261204-1" defer></script>'
+    order_head = '<link rel="stylesheet" href="/assets/order-flow.css?v=20261208-1">'
+    order_scripts = '<script src="/assets/order-config.js?v=20261208-1"></script><script src="/assets/order-flow.js?v=20261208-1" defer></script><script src="/assets/product-fabric-notice.js?v=20261204-1" defer></script>'
     page_title = f"{name} | サッカーユニフォーム オーダー・上下セット | TEAMSPIRIT-JP"
     return path, page(page_title, description, path, body, schema, site, extra_head=order_head, extra_scripts=order_scripts)
 
