@@ -41,6 +41,7 @@
  id: productIdFromUrl(canonical) || location.pathname.split("/").filter(Boolean).pop(),
  name: title.textContent.trim(),
  quoteSku,
+ quoteLabel: productInfo.dataset.orderQuoteLabel,
  quoteUrl: quoteSku ? productInfo.querySelector(".catalog-line-quote")?.href : "",
  price: productInfo.querySelector(".current-price, .catalog-quote-price")?.textContent.trim() || "",
  unitPrice: Number(selectedSet?.dataset.priceNum) || numericPrice(document.querySelector(".product-info .current-price")?.textContent || ""),
@@ -261,7 +262,7 @@
   currentStep = 2;
   const product = selectedProduct;
   const details = [
-   'ジップ付きチームウェアのお見積もりをお願いします。',
+   `${product.quoteLabel || "ジップ付きチームウェア"}のお見積もりをお願いします。`,
    `商品: ${product.name}`,
    `品番: ${product.quoteSku}`,
    `サイズ: ${product.size}`,

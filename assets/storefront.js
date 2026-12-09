@@ -56,7 +56,7 @@
       const slug = link.pathname.split('/').filter(Boolean).at(-1);
       if (variant) name.textContent = variant[1].trim();
       else name.textContent = name.textContent.trim().replace(/^TEAMSPIRIT(?:-JP)?\s+/i, '');
-      name.after(create('p', 'storefront-card-code', slug.toUpperCase()));
+      if (!card.querySelector('.storefront-card-code')) name.after(create('p', 'storefront-card-code', slug.toUpperCase()));
     });
   }
 
