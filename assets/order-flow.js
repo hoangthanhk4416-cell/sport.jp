@@ -553,7 +553,18 @@
  .find(button => button.dataset.size === requestedSize)?.click();
  }
  enhanceProducts();
- const observer = new MutationObserver(enhanceProducts);
+ let enhancementScheduled = false;
+ const selector = ".product-info,.card,.product-card,.seo-cart-panel .contact-order-actions";
+ const observer = new MutationObserver(records => {
+ if (enhancementScheduled || !records.some(record => Array.from(record.addedNodes).some(node =>
+ node.nodeType === 1 && (node.matches(selector) || node.querySelector(selector))
+ ))) return;
+ enhancementScheduled = true;
+ requestAnimationFrame(() => {
+ enhancementScheduled = false;
+ enhanceProducts();
+ });
+ });
  observer.observe(document.body, { childList: true, subtree: true });
  }
 
