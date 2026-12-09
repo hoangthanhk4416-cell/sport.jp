@@ -608,6 +608,7 @@
     .pattern-grid { grid-template-columns: 1fr; }
     .preset-grid { grid-template-columns: 1fr; }
   }
+.pro-note{font-size:12px;color:#b8c6d9;line-height:1.55;margin:8px 0}.pro-zones{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:12px}.pro-zone{border:1px dashed #64748b;border-radius:8px;background:#101b2d;color:white;padding:10px;display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer}.pro-zone i{display:block;width:24px;height:24px;border-radius:5px;border:1px solid #d1d5db}.pro-zone:focus-visible,.color-swatch:focus-visible,.pattern-card:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}.pro-range{display:grid;gap:8px;font-size:12px;margin:12px 0}.pro-range input{width:100%;accent-color:#38bdf8}.pattern-card{color:#e2e8f0;text-align:left}.pattern-card canvas{width:100%;height:66px;object-fit:cover;border-radius:6px;border:1px solid #475569}.fabric-chip{min-height:64px}.color-swatch{padding:0;touch-action:manipulation}.pro-zone.dragging{border-color:#38bdf8;background:#1d4560}.pro-selected{outline:2px solid white;outline-offset:2px}.tabs-nav .tab-btn{min-width:76px}.control-group select{margin-top:6px}.brand-badge p{color:#d1d5db}@media(max-width:480px){.pattern-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pattern-card{padding:7px}.pattern-name{font-size:10.5px}.pattern-card canvas{height:52px}}
 </style>
 </head>
 <body>
@@ -645,6 +646,7 @@
       <button class="cam-btn" onclick="setCameraView('back', this)">🔄 背面</button>
       <button class="cam-btn" onclick="setCameraView('top_hollow', this)" title="襟口を上部から見下ろし、内部中空構造を確認">🔍 襟・内部</button>
       <button class="cam-btn" onclick="setCameraView('persp', this)">📐 斜め45°</button>
+      <button class="cam-btn" onclick="setCameraView('macro', this)">🧵 生地拡大</button>
       <button class="cam-btn" id="btn-auto-rotate" onclick="toggleAutoRotate(this)">🔁 自動回転</button>
     </div>
   </div>
@@ -659,14 +661,16 @@
 
     <div class="tabs-nav">
       <button class="tab-btn active" onclick="switchTab('colors', this)">🎨 カラー設定</button>
-      <button class="tab-btn" onclick="switchTab('patterns', this)">✨ 10種パターン</button>
+      <button class="tab-btn" onclick="switchTab('patterns', this)">✨ 20種パターン</button>
       <button class="tab-btn" onclick="switchTab('printing', this)">🔢 ネーム＆番号</button>
+      <button class="tab-btn" onclick="switchTab('fabric', this)">🧵 生地</button>
       <button class="tab-btn" onclick="switchTab('presets', this)">⭐ 人気配色</button>
     </div>
 
     <div class="tab-content">
       <!-- TAB 1: COLORS -->
       <div id="tab-colors" class="tab-pane active">
+        <div class="control-group"><div class="control-group-title">PRO カラーボード</div><p class="pro-note">色をドラッグして部位へドロップ。スマホは色を選んで部位をタップ。</p><div id="pro-palette" class="color-grid"></div><div id="pro-zones" class="pro-zones"></div></div>
         <!-- Body Color -->
         <div class="control-group">
           <div class="control-group-title">
@@ -723,13 +727,14 @@
       <!-- TAB 2: 10 PATTERNS -->
       <div id="tab-patterns" class="tab-pane">
         <div style="font-size:11.5px; color:#94a3b8; margin-bottom:12px; line-height:1.5;">
-          <strong>TEAMSPIRIT 2025</strong> 公式高解像度昇華グラフィックパターン（全10種＋無地）:
+          <strong>TEAMSPIRIT PRO</strong> 公式高解像度昇華グラフィックパターン（全20種＋無地）:
         </div>
-        <div class="pattern-grid" id="pattern-container"></div>
+        <div class="control-group"><label>柄のアクセント色 <input type="color" id="pattern-accent" value="#82c7d6"></label><label class="pro-range">柄の濃さ <input type="range" id="pattern-strength" min="0" max="100" value="70"></label></div><div class="pattern-grid" id="pattern-container"></div>
       </div>
 
       <!-- TAB 3: PRINTING & TEXT -->
       <div id="tab-printing" class="tab-pane">
+        <div class="control-group"><div class="control-group-title">プロマーキング書体</div><label>チーム名 / 選手名<select class="text-input" id="pro-name-font"></select></label><label>背番号<select class="text-input" id="pro-number-font"></select></label><label class="toggle-row">番号アウトライン<input id="pro-outline" type="checkbox"></label><label class="pro-range">文字サイズ<input id="pro-text-size" type="range" min="70" max="125" value="100"></label></div>
         <div class="control-group">
           <div class="control-group-title">チーム名 / スポンサー (胸中央)</div>
           <input type="text" id="input-team-name" class="text-input" value="TEAMSPIRIT" maxlength="18" placeholder="例: TEAMSPIRIT" autocomplete="off">
@@ -768,10 +773,11 @@
         </div>
       </div>
 
+      <div id="tab-fabric" class="tab-pane"><div class="control-group"><div class="control-group-title">FABRIC LAB / 生地シミュレーション</div><p class="pro-note">実物写真を参考にした織り・光沢の視覚シミュレーションです。実際の素材仕様は注文時にご確認ください。</p><div id="fabric-grid" class="pattern-grid"></div><label class="pro-range">織りの強さ<input type="range" id="fabric-strength" min="0" max="100" value="65"></label><label class="pro-range">光沢<input type="range" id="fabric-gloss" min="0" max="100" value="40"></label></div></div>
       <!-- TAB 4: PRESETS -->
       <div id="tab-presets" class="tab-pane">
         <div style="font-size:11.5px; color:#94a3b8; margin-bottom:12px; line-height:1.5;">
-          Teamspirit 2025 シリーズ人気カラーコレクションから一括適用:
+          Teamspirit PRO シリーズ人気カラーコレクションから一括適用:
         </div>
         <div class="preset-grid" id="preset-container"></div>
       </div>
@@ -813,13 +819,13 @@
       showLogoTs: true,
       showCrest: true,
       showTag: true,
-      autoRotate: false
+      autoRotate: false, accent:'#82c7d6', strength:0.7, fabric:'rib', fabricStrength:0.65, gloss:0.4, nameFont:'athletic', numberFont:'athletic', outline:false, textSize:1
     };
 
     const palette = [
       '#1d4ed8', '#2563eb', '#38bdf8', '#0284c7', '#0f766e', '#10b981', '#16a34a',
       '#dc2626', '#b91c1c', '#ea580c', '#f59e0b', '#eab308', '#7c3aed', '#9333ea',
-      '#db2777', '#f43f5e', '#ffffff', '#e2e8f0', '#94a3b8', '#334155', '#0f172a'
+      '#db2777', '#f43f5e', '#ffffff', '#e2e8f0', '#94a3b8', '#334155', '#0f172a','#000000','#faf4e8','#a7b8d8','#65758b','#063b40','#164e63','#b45309','#7f1d1d','#ff7849','#c4b5fd','#f9a8d4','#b5d334','#e0bc7c','#274690'
     ];
 
     const patternsList = [
@@ -833,6 +839,16 @@
       { id: 'glitch_freq', tag: 'SET 08', name: 'Glitch Frequency\n(グリッチ音波周波数)' },
       { id: 'pindot_matrix', tag: 'SET 09', name: 'Pindot Matrix\n(ドットグラデーション)' },
       { id: 'thunder_slashes', tag: 'SET 10', name: 'Thunder Slashes\n(サンダースラッシュ)' },
+      { id:'rib_circuit', tag:'PRO 11', name:'Rib Circuit / 縦ライン回路' },
+      { id:'ink_marble', tag:'PRO 12', name:'Ink Marble / 墨流し' },
+      { id:'heritage_check', tag:'PRO 13', name:'Heritage Check / チェック' },
+      { id:'topo_contour', tag:'PRO 14', name:'Topo Contour / 等高線' },
+      { id:'sakura_flow', tag:'PRO 15', name:'Sakura Flow / 桜流れ' },
+      { id:'carbon_weave', tag:'PRO 16', name:'Carbon Weave / カーボン' },
+      { id:'ocean_current', tag:'PRO 17', name:'Ocean Current / 海流' },
+      { id:'brush_rush', tag:'PRO 18', name:'Brush Rush / 筆ストローク' },
+      { id:'pixel_fade', tag:'PRO 19', name:'Pixel Fade / ピクセル' },
+      { id:'retro_racing', tag:'PRO 20', name:'Retro Racing / レトロ' },
       { id: 'solid_clean', tag: 'BASIC', name: 'Solid Clean\n(ソリッド無地・シンプル)' },
     ];
 
@@ -914,7 +930,8 @@
       const container = document.getElementById(containerId);
       container.innerHTML = '';
       palette.forEach(c => {
-        const d = document.createElement('div');
+        const d = document.createElement('button');
+        d.type='button'; d.title=c; d.setAttribute('aria-label',c);
         d.className = 'color-swatch' + (c.toLowerCase() === activeColor.toLowerCase() ? ' active' : '');
         d.style.backgroundColor = c;
         d.onclick = () => {
@@ -989,12 +1006,13 @@
       const patContainer = document.getElementById('pattern-container');
       patContainer.innerHTML = '';
       patternsList.forEach(p => {
-        const card = document.createElement('div');
+        const card = document.createElement('button'); card.type='button';
         card.className = 'pattern-card' + (p.id === state.pattern ? ' active' : '');
         card.innerHTML = `
           <div class="pattern-tag">${p.tag}</div>
           <div class="pattern-name">${p.name.replace('\n', '<br>')}</div>
         `;
+        const preview=document.createElement('canvas');preview.width=180;preview.height=100;const pc=preview.getContext('2d');pc.fillStyle='#233b63';pc.fillRect(0,0,180,100);pc.scale(180/2048,100/1500);drawPatternOverlay(pc,2048,2048,p.id);card.prepend(preview);
         card.onclick = () => {
           patContainer.querySelectorAll('.pattern-card').forEach(c => c.classList.remove('active'));
           card.classList.add('active');
@@ -1033,6 +1051,7 @@
         presetContainer.appendChild(card);
       });
 
+      initProControls();
       // Input events
       document.getElementById('input-team-name').oninput = updateCustomizer;
       document.getElementById('input-slogan').oninput = updateCustomizer;
@@ -1058,13 +1077,70 @@
       setTimeout(onResize, 320);
     }
 
+
+    const fontStyles={athletic:'900 "Arial Black", Arial, sans-serif',condensed:'900 Impact, "Arial Narrow", sans-serif',varsity:'900 Georgia, serif',modern:'700 "Trebuchet MS", sans-serif',classic:'bold Arial, sans-serif',racing:'italic 900 Arial, sans-serif',script:'italic bold Georgia, serif',mono:'bold "Courier New", monospace'};
+    const fontLabels={athletic:'Athletic Block',condensed:'Condensed Pro',varsity:'Varsity Serif',modern:'Modern Sport',classic:'Classic Club',racing:'Racing Italic',script:'Heritage Italic',mono:'Technical Mono'};
+    function fontSpec(key,size){return (fontStyles[key]||fontStyles.athletic).replace(/(900|700|bold) /, '$1 '+Math.round(size*state.textSize)+'px ');}
+    const fabricOptions=[['rib','Rib Jacquard','縦ストライプ織り'],['mesh','Air Mesh','メッシュ調'],['interlock','Interlock','滑らかな編み目'],['micro','Micro Piqué','微細な凹凸'],['diamond','Diamond Knit','ダイヤ織り'],['satin','Smooth Performance','低凹凸・光沢']];
+    const fabricTiles=new Map(); let fabricMap=null; let designFrame=0; let pickedColor=state.bodyColor;
+    function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
+    function rgba(hex,a){return 'rgba('+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(',')+','+a+')';}
+    function drawProPattern(c,id){
+      const ids=['rib_circuit','ink_marble','heritage_check','topo_contour','sakura_flow','carbon_weave','ocean_current','brush_rush','pixel_fade','retro_racing'];if(!ids.includes(id))return false;
+      const r=rng(731+ids.indexOf(id)*13), a=state.strength, color=state.accent;
+      c.fillStyle=rgba(color,.72*a);c.strokeStyle=rgba(color,.72*a);
+      function poly(pts){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill();}
+      if(id==='rib_circuit'){for(let x=0;x<2048;x+=9){c.fillStyle=rgba(color,(.08+r()*.42)*a);c.fillRect(x,r()*260,1+r()*4,450+r()*1200);}for(let i=0;i<95;i++){const x=r()*2048,y=r()*1500;c.fillRect(x,y,3,20+r()*200);}}
+      if(id==='ink_marble'){for(let i=0;i<44;i++){const x=r()*2048,y=r()*1500;c.fillStyle=rgba(i%3?color:'#080f19',(.12+r()*.48)*a);c.beginPath();c.moveTo(x,y);for(let j=0;j<9;j++){const t=j*Math.PI*2/8;const rad=60+r()*170;c.lineTo(x+Math.cos(t)*rad,y+Math.sin(t)*rad);}c.closePath();c.fill();}for(let i=0;i<26;i++){c.lineWidth=2+r()*8;c.beginPath();c.moveTo(r()*2048,0);c.bezierCurveTo(r()*2048,450,r()*2048,950,r()*2048,1500);c.stroke();}}
+      if(id==='heritage_check'){for(let y=0;y<1500;y+=85)for(let x=0;x<2048;x+=85){if((x/85+y/85)%2===0){c.fillStyle=rgba(color,.34*a);c.fillRect(x,y,85,85);}if(x%170===0){c.fillStyle=rgba(color,.10*a);c.fillRect(x,y,4,85);}}}
+      if(id==='topo_contour'){c.lineWidth=3;for(let k=0;k<3;k++){for(let i=1;i<23;i++){const radius=i*28;c.beginPath();for(let t=0;t<=Math.PI*2+.04;t+=.04){const q=radius*(1+.13*Math.sin(t*5+k)+.08*Math.cos(t*9));const x=330+k*690+Math.cos(t)*q,y=820+Math.sin(t)*q*1.35;t===0?c.moveTo(x,y):c.lineTo(x,y);}c.stroke();}}}
+      if(id==='sakura_flow'){for(let i=0;i<120;i++){let x=r()*2048,y=r()*1500,sz=8+r()*34;c.save();c.translate(x,y);c.rotate(r()*6.28);c.fillStyle=rgba(color,(.16+r()*.55)*a);for(let j=0;j<5;j++){c.rotate(Math.PI*2/5);c.beginPath();c.ellipse(0,sz*.8,sz*.35,sz*.76,0,0,Math.PI*2);c.fill();}c.restore();}}
+      if(id==='carbon_weave'){for(let y=0;y<1500;y+=27)for(let x=0;x<2048;x+=27){c.fillStyle=rgba(color,((x/27+y/27)%2?.20:.42)*a);c.fillRect(x,y,25,10);c.fillStyle='rgba(0,0,0,.12)';c.fillRect(x,y+11,25,9);}}
+      if(id==='ocean_current'){for(let i=0;i<32;i++){const y=i*55;c.lineWidth=3+(i%5)*3;c.strokeStyle=rgba(color,(.18+(i%6)*.085)*a);c.beginPath();c.moveTo(-100,y);c.bezierCurveTo(350,y-260,700,y+230,1100,y-60);c.bezierCurveTo(1500,y-350,1700,y+160,2150,y-70);c.stroke();}}
+      if(id==='brush_rush'){for(let i=0;i<180;i++){let x=r()*2048,y=r()*1500,w=25+r()*350,h=2+r()*18;c.fillStyle=rgba(color,(.08+r()*.62)*a);poly([[x,y],[x+w,y-110],[x+w-10,y-110+h],[x-15,y+h]]);}}
+      if(id==='pixel_fade'){for(let x=0;x<2048;x+=28)for(let y=0;y<1500;y+=28){if(r()<(y/1500)*.88){c.fillStyle=rgba(color,(.12+r()*.5)*a);c.fillRect(x,y,23,23);}}}
+      if(id==='retro_racing'){for(let base of [0,1024]){for(let i=0;i<4;i++){c.fillStyle=rgba(color,(.7-i*.12)*a);poly([[base+120+i*40,0],[base+190+i*40,0],[base+880+i*40,1450],[base+810+i*40,1450]]);}c.fillStyle=rgba(color,.35*a);poly([[base,1120],[base+1024,870],[base+1024,960],[base,1210]]);}}
+      return true;
+    }
+    function getFabricTile(id){
+      if(fabricTiles.has(id))return fabricTiles.get(id);const t=document.createElement('canvas');t.width=t.height=256;const c=t.getContext('2d');const r=rng(17);c.fillStyle='#808080';c.fillRect(0,0,256,256);
+      if(id==='rib'){for(let x=0;x<256;x+=8){c.fillStyle='#bcbcbc';c.fillRect(x,0,2,256);c.fillStyle='#414141';c.fillRect(x+3,0,1,256);for(let y=0;y<256;y+=13){c.fillStyle='#555';c.fillRect(x+5,y+(x%5),1,5);}}}
+      else if(id==='mesh'||id==='micro'){const step=id==='mesh'?12:7;for(let y=0;y<256;y+=step)for(let x=0;x<256;x+=step){let xx=x+(y/step%2)*step/2;c.fillStyle='#c2c2c2';c.fillRect(xx,y,step-1,step-1);c.fillStyle='#3b3b3b';c.beginPath();c.ellipse(xx+step/2,y+step/2,step*.22,step*.30,0,0,Math.PI*2);c.fill();}}
+      else if(id==='diamond'){for(let y=-8;y<264;y+=8){c.strokeStyle='#c0c0c0';c.beginPath();c.moveTo(0,y);c.lineTo(256,y+256);c.stroke();c.strokeStyle='#454545';c.beginPath();c.moveTo(0,y+256);c.lineTo(256,y);c.stroke();}}
+      else {const step=id==='satin'?3:6;for(let y=0;y<256;y+=step){c.fillStyle='#b5b5b5';c.fillRect(0,y,256,1);c.fillStyle='#575757';c.fillRect(0,y+2,256,1);}}
+      for(let i=0;i<2200;i++){c.fillStyle=r()>.5?'rgba(255,255,255,.10)':'rgba(0,0,0,.12)';c.fillRect(r()*256,r()*256,1,1);}fabricTiles.set(id,t);return t;
+    }
+    function applyFabricPrint(c){c.save();c.globalAlpha=state.fabricStrength*.18;c.globalCompositeOperation='overlay';c.fillStyle=c.createPattern(getFabricTile(state.fabric),'repeat');c.fillRect(0,0,2048,2048);c.restore();}
+    function updateFabricMaterial(){
+      if(fabricMap){fabricMap.dispose();}
+      fabricMap=new THREE.CanvasTexture(getFabricTile(state.fabric));fabricMap.flipY=false;fabricMap.wrapS=fabricMap.wrapT=THREE.RepeatWrapping;fabricMap.repeat.set(8,8);
+      jerseyMaterial.bumpMap=fabricMap;jerseyMaterial.bumpScale=.0018*state.fabricStrength;jerseyMaterial.roughness=.92-.49*state.gloss;jerseyMaterial.metalness=0;jerseyMaterial.needsUpdate=true;
+    }
+    let lastFabricSignature='';
+    function scheduleDesign(){if(designFrame)return;designFrame=requestAnimationFrame(()=>{designFrame=0;generateJerseyTextures();let sig=[state.fabric,state.fabricStrength,state.gloss].join(':');if(sig!==lastFabricSignature){lastFabricSignature=sig;updateFabricMaterial();}});}
+    function initProControls(){
+      const pal=document.getElementById('pro-palette'),zones=document.getElementById('pro-zones');pal.replaceChildren();zones.replaceChildren();
+      const parts=[['bodyColor','身頃'],['sleeveColor','袖'],['sidesColor','脇'],['collarColor','襟・袖口'],['textColor','文字'],['accent','柄']];
+      function assign(key,color){if(!/^#[0-9a-f]{6}$/i.test(color))return;state[key]=color;initUI();scheduleDesign();}
+      palette.forEach(color=>{const b=document.createElement('button');b.type='button';b.className='color-swatch'+(color===pickedColor?' pro-selected':'');b.style.background=color;b.title=color;b.setAttribute('aria-label',color);b.draggable=true;b.ondragstart=e=>{e.dataTransfer.setData('text/plain',color);pickedColor=color;};b.onclick=()=>{pickedColor=color;pal.querySelectorAll('button').forEach(x=>x.classList.remove('pro-selected'));b.classList.add('pro-selected');};pal.append(b);});
+      parts.forEach(([key,label])=>{const b=document.createElement('button');b.type='button';b.className='pro-zone';const chip=document.createElement('i');chip.style.background=state[key];b.append(chip,document.createTextNode(label));b.setAttribute('aria-label',label+' '+state[key]);b.onclick=()=>assign(key,pickedColor);b.ondragover=e=>{e.preventDefault();b.classList.add('dragging');};b.ondragleave=()=>b.classList.remove('dragging');b.ondrop=e=>{e.preventDefault();assign(key,e.dataTransfer.getData('text/plain'));};zones.append(b);});
+      const bind=(id,key,read)=>{const e=document.getElementById(id);e.value=read==='range'?Math.round(state[key]*100):state[key];e.oninput=()=>{state[key]=read==='range'?Number(e.value)/100:e.value;scheduleDesign();};};
+      bind('pattern-accent','accent');bind('pattern-strength','strength','range');bind('fabric-strength','fabricStrength','range');bind('fabric-gloss','gloss','range');bind('pro-text-size','textSize','range');
+      for(const [id,key] of [['pro-name-font','nameFont'],['pro-number-font','numberFont']]){const e=document.getElementById(id);e.replaceChildren();Object.entries(fontLabels).forEach(([val,label])=>{const o=new Option(label,val);e.add(o);});bind(id,key);}
+      const outline=document.getElementById('pro-outline');outline.checked=state.outline;outline.onchange=()=>{state.outline=outline.checked;scheduleDesign();};
+      const grid=document.getElementById('fabric-grid');grid.replaceChildren();fabricOptions.forEach(([id,name,desc])=>{const b=document.createElement('button');b.type='button';b.className='pattern-card fabric-chip'+(state.fabric===id?' active':'');const cv=document.createElement('canvas');cv.width=160;cv.height=80;const ctx=cv.getContext('2d');ctx.fillStyle='#566b83';ctx.fillRect(0,0,160,80);ctx.globalCompositeOperation='overlay';ctx.drawImage(getFabricTile(id),0,0,160,160);b.append(cv,document.createTextNode(name+' / '+desc));b.onclick=()=>{state.fabric=id;grid.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');scheduleDesign();};grid.append(b);});
+    }
+
     // --- 3. Dynamic Texture Generator (2048x2048) ---
     const texCanvas = document.getElementById('texture-canvas');
     const ctx = texCanvas.getContext('2d');
+    if(!matchMedia('(pointer:coarse)').matches){texCanvas.width=4096;texCanvas.height=4096;}
     let jerseyTexture = null;
 
     function drawPatternOverlay(targetCtx, w, h, patId) {
       targetCtx.save();
+      if (drawProPattern(targetCtx,patId)) {targetCtx.restore();return;}
+      targetCtx.globalAlpha *= state.strength;
       if (patId === 'speed_shards') {
         targetCtx.fillStyle = 'rgba(255, 255, 255, 0.15)';
         for (let i = 0; i < 42; i++) {
@@ -1218,8 +1294,8 @@
     }
 
     function generateJerseyTextures() {
-      const W = texCanvas.width;
-      const H = texCanvas.height;
+      const W = 2048, H = 2048;
+      ctx.setTransform(texCanvas.width/W,0,0,texCanvas.height/H,0,0);
 
       // 1. Base Body Color
       ctx.fillStyle = state.bodyColor;
@@ -1246,7 +1322,7 @@
       ctx.fillRect(2022 - flankW, 480, flankW, 970);
 
       // 6. Draw Selected Pattern
-      drawPatternOverlay(ctx, W, H, state.pattern);
+      ctx.save();ctx.beginPath();ctx.rect(0,0,2048,1450);ctx.clip();drawPatternOverlay(ctx, W, H, state.pattern);ctx.restore();
 
       // -------------------------------------------------------------
       // FRONT BODY PRINTING (Center X = 526)
@@ -1282,7 +1358,7 @@
       // Small Front Number (Centered between Logo & Crest: X = 526, Y = 430)
       if (state.number) {
         ctx.fillStyle = state.textColor;
-        ctx.font = 'bold 64px "Arial Black", -apple-system, Roboto, sans-serif';
+        ctx.font = fontSpec(state.numberFont,64);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(state.number, frontCx, 430);
@@ -1291,10 +1367,10 @@
       // Center Sponsor / Team Name (Y = 590)
       if (state.teamName) {
         ctx.fillStyle = state.textColor;
-        ctx.font = 'bold 88px "Arial Black", -apple-system, Roboto, sans-serif';
+        ctx.font = fontSpec(state.nameFont,88);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(state.teamName.toUpperCase(), frontCx, 590);
+        ctx.fillText(state.teamName.toUpperCase(), frontCx, 590,800);
 
         // Sparkling Star beside sponsor
         const sx = frontCx + (state.teamName.length * 28) + 22;
@@ -1339,15 +1415,15 @@
       // Player Name across shoulders (Y = 350)
       if (state.playerName) {
         ctx.fillStyle = state.textColor;
-        ctx.font = 'bold 80px "Arial Black", -apple-system, Roboto, sans-serif';
+        ctx.font = fontSpec(state.nameFont,80);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(state.playerName.toUpperCase(), backCx, 350);
+        ctx.fillText(state.playerName.toUpperCase(), backCx, 350,780);
       }
 
       // Big Player Number (Y = 690)
       if (state.number) {
-        ctx.font = 'bold 320px "Arial Black", Impact, -apple-system, sans-serif';
+        ctx.font = fontSpec(state.numberFont,320);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         // Athletic 3D shadow
@@ -1355,9 +1431,10 @@
         ctx.fillText(state.number, backCx + 6, 696);
         // Main number
         ctx.fillStyle = state.textColor;
-        ctx.fillText(state.number, backCx, 690);
+        if(state.outline){ctx.strokeStyle=state.sidesColor;ctx.lineWidth=10;ctx.strokeText(state.number,backCx,690,820);} ctx.fillText(state.number, backCx, 690,820);
       }
 
+      applyFabricPrint(ctx);
       if (jerseyTexture) {
         jerseyTexture.needsUpdate = true;
       }
@@ -1388,7 +1465,7 @@
     const controls = new THREE.OrbitControls(camera, canvas);
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
-    controls.minDistance = 0.70;
+    controls.minDistance = 0.26;
     controls.maxDistance = 3.5;
     controls.target.set(0, MODEL_CENTER_Y, 0);
 
@@ -1432,7 +1509,7 @@
       } else if (currentView === 'persp') {
         camTargetPos.set(dist * 0.75, MODEL_CENTER_Y + 0.32, dist * 0.75);
       }
-      camLookTarget.set(0, MODEL_CENTER_Y, 0);
+      if(currentView!=='macro')camLookTarget.set(0, MODEL_CENTER_Y, 0);
 
       // If not animating a camera preset view, update immediately
       if (!isTransitioning) {
@@ -1481,17 +1558,20 @@
     // Build initial texture
     generateJerseyTextures();
     jerseyTexture = new THREE.CanvasTexture(texCanvas);
+    jerseyTexture.encoding = THREE.sRGBEncoding; jerseyTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
     jerseyTexture.flipY = false; // glTF 2.0 top-down UV orientation
     jerseyTexture.wrapS = THREE.RepeatWrapping;
     jerseyTexture.wrapT = THREE.RepeatWrapping;
 
     const jerseyMaterial = new THREE.MeshStandardMaterial({
       map: jerseyTexture,
-      roughness: 0.42,
+      roughness: 0.64,
       metalness: 0.04,
       side: THREE.DoubleSide // Hollow garment interior view
     });
 
+    updateFabricMaterial();
+    lastFabricSignature=[state.fabric,state.fabricStrength,state.gloss].join(':');
     const rootModel = new THREE.Group();
     scene.add(rootModel);
 
@@ -1545,7 +1625,7 @@
       state.showCrest = document.getElementById('check-crest').checked;
       state.showTag = document.getElementById('check-tag').checked;
 
-      generateJerseyTextures();
+      scheduleDesign();
     }
 
     // Camera Views
@@ -1571,6 +1651,8 @@
       } else if (view === 'top_hollow') {
         camTargetPos.set(0, 0.75, 0.35);
         camLookTarget.set(0, 0.08, 0);
+      } else if (view === 'macro') {
+        camTargetPos.set(0.12,0.17,0.47);camLookTarget.set(0.10,0.12,0);
       } else if (view === 'persp') {
         camTargetPos.set(dist * 0.75, MODEL_CENTER_Y + 0.32, dist * 0.75);
         camLookTarget.set(0, MODEL_CENTER_Y, 0);
@@ -1593,19 +1675,24 @@
       state.sidesColor = '#0f172a';
       state.collarColor = '#fbbf24';
       state.textColor = '#ffffff';
+      Object.assign(state,{accent:'#82c7d6',strength:0.7,fabric:'rib',fabricStrength:0.65,gloss:0.4,nameFont:'athletic',numberFont:'athletic',outline:false,textSize:1});
       state.pattern = 'speed_shards';
       state.teamName = 'TEAMSPIRIT';
       state.slogan = 'SHOOT FOR THE STARS';
       state.playerName = 'TEAMSPIRIT';
       state.number = '10';
+      for(const [id,key] of Object.entries({'input-team-name':'teamName','input-slogan':'slogan','input-player-name':'playerName','input-number':'number'}))document.getElementById(id).value=state[key];
       initUI();
       updateCustomizer();
       setCameraView('front', document.querySelector('.cam-btn'));
     }
 
     function snapshotDesign() {
-      renderer.render(scene, camera);
+      generateJerseyTextures();
+      const size=renderer.getSize(new THREE.Vector2()),ratio=renderer.getPixelRatio();
+      const factor=2048/Math.max(size.x,size.y);renderer.setPixelRatio(1);renderer.setSize(Math.round(size.x*factor),Math.round(size.y*factor),false);renderer.render(scene,camera);
       const dataUrl = renderer.domElement.toDataURL('image/png');
+      renderer.setPixelRatio(ratio);renderer.setSize(size.x,size.y,false);renderer.render(scene,camera);
       const link = document.createElement('a');
       link.download = `TEAMSPIRIT-${state.teamName || 'KIT'}-${state.number || '00'}.png`;
       link.href = dataUrl;
