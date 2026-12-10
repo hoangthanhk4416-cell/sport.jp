@@ -27,9 +27,9 @@
 }
 
 .sport-catalog-strip {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
+  display: flex;
+  align-items: stretch;
+  flex-wrap: nowrap;
   gap: 1px;
   margin: 16px 0;
   overflow: hidden;
@@ -40,19 +40,20 @@
 
 .sport-catalog-chip {
   display: flex;
+  flex: 1 1 0;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
-  min-height: 54px;
-  padding: 8px;
+  min-height: 50px;
+  padding: 7px clamp(4px, .55vw, 9px);
   background: #fff;
   color: #20342f;
   text-align: center;
   text-decoration: none;
-  font-size: .86rem;
+  font-size: clamp(.68rem, .82vw, .84rem);
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.25;
 }
 
 .sport-catalog-chip span:first-child {
@@ -236,15 +237,15 @@
 
 @media (max-width: 1024px) {
   .sport-catalog-strip {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
   }
 
   .sport-catalog-chip {
-    grid-column: span 3;
-  }
-
-  .sport-catalog-chip:nth-child(n+5) {
-    grid-column: span 4;
+    flex: 0 0 clamp(108px, 12vw, 128px);
   }
 }
 
@@ -260,14 +261,26 @@
 
   .sport-catalog-strip {
     margin: 12px 0;
+    scroll-snap-type: x proximity;
   }
 
   .sport-catalog-chip {
+    flex: 0 0 clamp(82px, 23vw, 94px);
     flex-direction: column;
-    gap: 5px;
-    min-height: 58px;
-    padding-inline: 3px;
-    font-size: .77rem;
+    gap: 6px;
+    min-height: 72px;
+    padding: 8px 5px;
+    font-size: .73rem;
+    scroll-snap-align: start;
+  }
+
+  .sport-catalog-chip span:first-child {
+    font-size: 1.2rem;
+  }
+
+  .sport-catalog-chip span:last-child {
+    max-width: 100%;
+    line-height: 1.2;
   }
 
   .sport-catalog-products {
@@ -289,3 +302,4 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
