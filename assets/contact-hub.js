@@ -38,8 +38,8 @@
     const style = document.createElement("style");
     style.id = "tsContactHubStyles";
     style.textContent = `
-      .ts-contact-dock{position:fixed;right:max(6px,env(safe-area-inset-right));bottom:calc(123px + env(safe-area-inset-bottom));z-index:2147483002;font:14px/1.35 Arial,"Noto Sans JP",sans-serif}
-      .ts-contact-launcher{display:flex;flex-direction:column;align-items:center;justify-content:center;width:44px;min-height:88px;gap:4px;padding:5px 3px;border:1px solid rgba(255,255,255,.6);border-radius:16px;background:rgba(19,38,35,.87);box-shadow:0 3px 10px rgba(0,0,0,.18);cursor:pointer;opacity:.3;transition:opacity .18s ease,box-shadow .18s ease}
+      .ts-contact-dock{position:fixed;right:max(6px,env(safe-area-inset-right));top:50%;bottom:auto;transform:translateY(-50%);z-index:2147483002;font:14px/1.35 Arial,"Noto Sans JP",sans-serif}
+      .ts-contact-launcher{display:flex;flex-direction:column;align-items:center;justify-content:center;width:44px;min-height:88px;gap:4px;padding:5px 3px;border:1px solid rgba(255,255,255,.6);border-radius:16px;background:rgba(19,38,35,.87);box-shadow:0 3px 10px rgba(0,0,0,.18);cursor:pointer;opacity:1;transition:opacity .18s ease,box-shadow .18s ease}
       .ts-contact-launcher:hover,.ts-contact-launcher:focus-visible,.ts-contact-launcher[aria-expanded="true"]{opacity:1;box-shadow:0 5px 14px rgba(0,0,0,.24)}
       .ts-contact-logos{display:flex;flex-direction:column;align-items:center;gap:4px}
       .ts-contact-logos img{display:block;width:32px;height:32px;border:1px solid #fff;border-radius:50%;background:#fff;object-fit:cover;box-sizing:border-box}
@@ -53,7 +53,7 @@
       html.ts-contact-hub-ready .floating-tools .floating-tool.line,html.ts-contact-hub-ready .floating-tools .floating-tool.instagram{display:none!important}
       html.ts-contact-options-open #tsSupportLauncher{opacity:0;pointer-events:none}
       html.ts-support-open #tsContactDock{display:none}
-      @media(max-width:600px){.ts-contact-dock{right:max(6px,env(safe-area-inset-right));bottom:calc(125px + env(safe-area-inset-bottom))}.ts-contact-launcher{width:42px;min-height:86px}.ts-contact-logos img{width:31px;height:31px}}
+      @media(max-width:600px){.ts-contact-dock{right:max(6px,env(safe-area-inset-right));top:50%;bottom:auto}.ts-contact-launcher{width:42px;min-height:86px}.ts-contact-logos img{width:31px;height:31px}}
       @media(prefers-reduced-motion:reduce){.ts-contact-launcher{transition:none}}
     `;
     document.head.appendChild(style);
