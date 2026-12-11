@@ -90,7 +90,8 @@
       };
       function gtag_report_conversion(url) {
         const callback = () => {
-          if (typeof url !== 'undefined') {
+          if (typeof url !== 'undefined' && !redirected) {
+            redirected = true;
             window.location.replace(url);
           }
         };
