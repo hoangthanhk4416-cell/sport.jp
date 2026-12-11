@@ -833,26 +833,25 @@ html[data-theme="night"] .shortcut{color:#fff}html[data-theme="night"] .shortcut
 }
 
 
-/* Actual product gallery: balanced frame and full product photos */
+/* Actual product gallery: four photos in one horizontal row */
 .teamkits>.wrap{width:min(1380px,calc(100% - 48px));max-width:1380px;margin:0 auto;padding:0}
-.teamkits .kit-box{height:520px;min-height:0;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:stretch}
-.teamkits .kit-photo{height:520px;min-height:0;padding:24px;background-color:#101522;background-position:center}\n.teamkits .kit-photo>img{object-fit:contain!important;background:#101522}
-.teamkits .kit-products{height:520px;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));overflow:hidden}
-.teamkits .kit-detail-image{display:block;height:100%;min-height:0;width:100%;object-fit:contain!important;background:#101522;border-bottom:1px solid rgba(255,255,255,.14)}
-.teamkits .kit-detail-image:last-child{border-bottom:0}
+.teamkits .kit-box{height:360px;min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.teamkits .kit-products{display:contents}
+.teamkits .kit-photo{height:360px;min-height:0;padding:18px}
+.teamkits .kit-photo>img{object-fit:contain!important;background:#101522}
+.teamkits .kit-detail-image{display:block;height:360px;min-height:0;width:100%;object-fit:contain!important;background:#101522;border-left:1px solid rgba(255,255,255,.14)}
 @media(max-width:1000px){
  .teamkits>.wrap{width:calc(100% - 36px);max-width:1380px}
- .teamkits .kit-box{height:480px;grid-template-columns:minmax(0,1fr) minmax(0,.92fr)}
- .teamkits .kit-photo{height:480px;min-height:0}
- .teamkits .kit-products{height:480px;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr))}
+ .teamkits .kit-box{height:320px;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .teamkits .kit-photo,.teamkits .kit-detail-image{height:320px}
 }
 @media(max-width:700px){
  .teamkits>.wrap{width:calc(100% - 24px)}
- .teamkits .kit-box{height:auto;grid-template-columns:minmax(0,1fr)}
- .teamkits .kit-photo{height:min(78vw,390px);min-height:250px}
- .teamkits .kit-products{height:auto;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto}
- .teamkits .kit-detail-image{height:auto;min-height:0;width:100%;aspect-ratio:3/4;object-fit:contain!important;border-right:1px solid rgba(255,255,255,.16);border-bottom:0}
- .teamkits .kit-detail-image:last-child{border-right:0}
+ .teamkits .kit-carousel{overflow-x:auto;overscroll-behavior-x:contain}
+ .teamkits .kit-slide{min-width:100%}
+ .teamkits .kit-box{height:260px;min-width:680px;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .teamkits .kit-photo,.teamkits .kit-detail-image{height:260px}
+ .teamkits .kit-photo{padding:12px;font-size:16px}
 }</style>
 <link rel="stylesheet" href="/assets/order-flow.css?v=20260724-3"><style id="line-standard-style">.contact.line{background:#fff!important;color:transparent!important;border:1px solid #e5e5e5!important;font-size:0!important}.contact.line:before{content:"";width:38px;height:38px;flex:0 0 38px;background:url("/assets/line-logo.svg") center/contain no-repeat}.contact.line{gap:0}.hero-action.line{background:transparent!important;color:transparent!important;font-size:0!important}.hero-action.line:before{content:"";display:block;width:32px;height:32px;background:url("/assets/line-logo.svg") center/contain no-repeat}.cart-order-actions .line,.contact-option.line{background:#fff!important;color:transparent!important;border:1px solid #e5e5e5!important;font-size:0!important}.cart-order-actions .line:before,.contact-option.line:before{content:"";display:block;width:38px;height:38px;background:url("/assets/line-logo.svg") center/contain no-repeat}.floating-tool.line{background:transparent!important;color:transparent!important;box-shadow:none!important}.floating-tool.line .line-mark{display:none}.floating-tool.line:before{content:"";display:block;width:46px;height:46px;background:url("/assets/line-logo.svg") center/contain no-repeat}.sns-icon.line{background:url("/assets/line-logo.svg") center/contain no-repeat!important;color:transparent!important;font-size:0!important;border-radius:0!important}</style><link rel="stylesheet" href="/assets/support-chat.css?v=20260821-r21"><style id="teamspirit-2k-stadium-theme">
   html, body, html[data-theme="day"] body, html[data-theme="night"] body {
