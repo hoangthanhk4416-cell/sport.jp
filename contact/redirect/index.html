@@ -88,12 +88,26 @@
         redirected = true;
         location.replace(destination);
       };
+      function gtag_report_conversion(url) {
+        const callback = () => {
+          if (typeof url !== 'undefined') {
+            window.location.replace(url);
+          }
+        };
+        gtag('event', 'conversion', {
+          send_to: 'AW-18626687359/Ks5aCMCi-8kdEP_i8rFF',
+          value: 1.0,
+          currency: 'VND',
+          event_callback: callback,
+          event_timeout: 1200
+        });
+        return false;
+      }
       gtag('event', 'contact_click', {
         contact_method: channel,
-        source_page: sourcePage,
-        event_callback: redirect,
-        event_timeout: 1200
+        source_page: sourcePage
       });
+      gtag_report_conversion(destination);
       window.setTimeout(redirect, 1600);
     })();
   </script>
