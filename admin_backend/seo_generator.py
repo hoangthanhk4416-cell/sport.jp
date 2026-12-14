@@ -618,7 +618,7 @@ def volleyball_product_page(product, site):
         {"@type": "ListItem", "position": 3, "name": name, "item": SITE_URL + path},
     ]}
     schema_graph = {"@context": "https://schema.org", "@graph": [schema, breadcrumb]}
-    extra_head = '<link rel="stylesheet" href="/assets/volleyball-product-details.css?v=20261214-1">'
+    extra_head = ""
     extra_scripts = '<script>document.querySelectorAll("[data-gallery-src]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".product-thumbnail").forEach(x=>x.classList.toggle("active",x===b));document.querySelector(".product-gallery-main img").src=b.dataset.gallerySrc}));</script>'
     return path, page(f"{name} | バレーボールユニフォーム | TEAMSPIRIT-JP", description, path, body, schema_graph, site, extra_head=extra_head, extra_scripts=extra_scripts)
 
