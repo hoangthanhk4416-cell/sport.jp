@@ -569,9 +569,65 @@ def real_photo_section(extra_html=""):
     </section>'''
 
 
+def volleyball_product_page(product, site):
+    slug = slugify(product.get("id"))
+    path = f"/products/{slug}/"
+    name = product_name(product)
+    gallery = list(dict.fromkeys(
+        value for value in [product.get("image"), product.get("hoverImage"), *(product.get("gallery") or [])]
+        if isinstance(value, str) and value.strip()
+    ))
+    gallery_html = "".join(
+        f'<a class="product-thumbnail" href="{escape(value, quote=True)}"><img src="{escape(value, quote=True)}" width="120" height="120" loading="lazy" decoding="async" alt="{escape(name, quote=True)} バレーボールユニフォーム 写真 {index + 1}"></a>'
+        for index, value in enumerate(gallery)
+    )
+    main_image = gallery[0] if gallery else ""
+    price = str(product.get("price") or "¥4,800")
+    old_price = str(product.get("oldPrice") or "¥9,600")
+    discount = discount_percent(product) or 50
+    size_rows = product.get("sizeChart") if isinstance(product.get("sizeChart"), list) else []
+    sizes = "".join(f'<th scope="col">{escape(str(row.get("size") or ""))}</th>' for row in size_rows)
+    def cells(key):
+        return "".join(f'<td>{escape(str(row.get(key) or "—"))}</td>' for row in size_rows)
+    description = str(product.get("description") or f"{name}。チームやクラブ向けのカスタムバレーボールユニフォームです。シャツとショーツの上下セットで、サイズやチーム名・背番号の追加はご注文前にご相談ください。")
+    body = f'''<nav class="breadcrumbs" aria-label="現在位置"><a href="/">ホーム</a> / <a href="/collections/volleyball/">バレーボール</a> / {escape(name)}</nav>
+<article class="product-detail"><section class="product-gallery"><div class="product-gallery-main"><img src="{escape(main_image, quote=True)}" width="900" height="900" decoding="async" fetchpriority="high" alt="{escape(name, quote=True)} バレーボールユニフォーム"></div><div class="product-thumbnails" aria-label="商品画像">{gallery_html}</div></section>
+<section class="product-info"><p class="eyebrow">TEAMSPIRIT VOLLEYBALL COLLECTION</p><h1>{escape(name)}</h1><p class="lead">{escape(description)}</p><div class="product-price"><del>{escape(old_price)}</del> <strong>{escape(price)}</strong> <span>{discount}% OFF</span></div><p>セット内容：バレーボールシャツ・ショーツ。サイズやチーム名・背番号などのカスタム内容はご注文前にご相談ください。</p><a class="button" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener">サイズ・団体注文をLINEで相談</a></section></article>
+<section class="volleyball-details" aria-labelledby="vb-details-title"><h2 id="vb-details-title">価格・セット内容・サイズ</h2><div class="vb-price-row"><div class="vb-price-label">上下セット（バレーボールシャツ＋ショーツ）<small>表示価格は上下セットの価格です。チーム名・背番号などのご希望はご注文前にご相談ください。</small></div><div class="vb-price"><del>{escape(old_price)}</del><strong>{escape(price)}</strong><em>{discount}% OFF</em></div></div>
+<h3 style="margin-top:22px">シャツのサイズ表（製品実寸）</h3><div class="vb-size-table-wrap"><table class="vb-size-table"><thead><tr><th scope="col">サイズ</th>{sizes}</tr></thead><tbody><tr><th scope="row">着丈（cm）</th>{cells("length")}</tr><tr><th scope="row">身幅（cm）</th>{cells("chest")}</tr><tr><th scope="row">身長目安（cm）</th>{cells("height")}</tr></tbody></table></div>
+<p class="vb-size-note">サイズ表はシャツの実寸です。測定方法により1〜2cm程度の誤差が生じる場合があります。ショーツのサイズ、単品価格、サイズ選びについてはご注文前にお問い合わせください。</p><p class="vb-price-note">セット内容：シャツ・ショーツ。デザイン、チーム名・背番号の追加方法、納期はご注文内容に合わせてご案内します。</p><div class="vb-order-cta"><a class="vb-line" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener">LINEでサイズ・注文を相談</a><a class="vb-contact" href="/contact/">お問い合わせフォーム</a></div></section>
+<section class="product-description"><h2>{escape(name)}について</h2><p>{escape(description)}</p><h2>カスタムバレーボールウェア</h2><p>サイズ、チーム名、背番号、カラーのご希望を伺い、注文内容と納期をご案内します。サイズ表はシャツの実寸です。ショーツの寸法や単品価格は事前にお問い合わせください。</p></section>'''
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": name,
+        "sku": str(product.get("id") or slug),
+        "category": "Sporting Goods > Team Sports > Volleyball > Volleyball Uniforms",
+        "description": description,
+        "image": [absolute_url(value) for value in gallery],
+        "brand": {"@type": "Brand", "name": BRAND},
+        "offers": {
+            "@type": "Offer", "url": SITE_URL + path, "priceCurrency": "JPY",
+            "price": price_number(price), "availability": "https://schema.org/InStock",
+            "itemCondition": "https://schema.org/NewCondition",
+        },
+    }
+    breadcrumb = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "ホーム", "item": SITE_URL + "/"},
+        {"@type": "ListItem", "position": 2, "name": "バレーボール", "item": SITE_URL + "/collections/volleyball/"},
+        {"@type": "ListItem", "position": 3, "name": name, "item": SITE_URL + path},
+    ]}
+    schema_graph = {"@context": "https://schema.org", "@graph": [schema, breadcrumb]}
+    extra_head = '<link rel="stylesheet" href="/assets/volleyball-product-details.css?v=20261214-1">'
+    extra_scripts = '<script>document.querySelectorAll("[data-gallery-src]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".product-thumbnail").forEach(x=>x.classList.toggle("active",x===b));document.querySelector(".product-gallery-main img").src=b.dataset.gallerySrc}));</script>'
+    return path, page(f"{name} | バレーボールユニフォーム | TEAMSPIRIT-JP", description, path, body, schema_graph, site, extra_head=extra_head, extra_scripts=extra_scripts)
+
+
 def product_page(product, site):
     if product.get("orderByInquiry"):
         return inquiry_product_page(product, site)
+    if product.get("category") == "volleyball" or "volleyball" in (product.get("collections") or []):
+        return volleyball_product_page(product, site)
     slug = slugify(product.get("id"))
     path = f"/products/{slug}/"
     name = product_name(product)
@@ -1438,3 +1494,4 @@ def generate_seo_pages(site_root: Path, site: dict):
     xml.append("</urlset>")
     (site_root / "sitemap.xml").write_text("\n".join(xml) + "\n", encoding="utf-8", newline="\n")
     return [path for path, _ in outputs]
+
