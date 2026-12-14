@@ -1194,3 +1194,14 @@ footer, .footer { margin-top: 16px !important; padding-top: 28px !important; }
     padding: 14px !important;
   }
 }
+
+
+/* Volleyball product details */
+.volleyball-details{margin:28px 0;padding:24px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(15,20,29,.92);color:#f8fafc;box-shadow:0 16px 36px rgba(0,0,0,.2)}
+.volleyball-details h2{margin:0 0 16px;font-size:22px;line-height:1.35}.volleyball-details h3{margin:0 0 12px;font-size:16px}
+.vb-price-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-radius:12px;background:linear-gradient(110deg,#102b35,#123f43);border:1px solid rgba(45,212,191,.35)}
+.vb-price-label{font-weight:800}.vb-price-label small{display:block;margin-top:5px;color:#cbd5e1;font-size:12px;font-weight:500}.vb-price{display:flex;align-items:center;gap:8px;white-space:nowrap}.vb-price del{color:#94a3b8;font-size:13px}.vb-price strong{color:#5eead4;font-size:25px}.vb-price em{font-style:normal;font-size:11px;font-weight:800;color:#042f2e;background:#5eead4;border-radius:99px;padding:4px 7px}
+.vb-size-table-wrap{overflow-x:auto;margin-top:12px;border:1px solid rgba(148,163,184,.24);border-radius:10px}.vb-size-table{border-collapse:collapse;width:100%;min-width:520px;font-size:13px;text-align:center}.vb-size-table th,.vb-size-table td{padding:11px 13px;border-bottom:1px solid rgba(148,163,184,.2)}.vb-size-table thead th{background:#173144;color:#f8fafc}.vb-size-table tbody th{background:rgba(255,255,255,.05);text-align:left;white-space:nowrap}.vb-size-table tbody tr:last-child th,.vb-size-table tbody tr:last-child td{border-bottom:0}
+.vb-size-note,.vb-price-note{margin:10px 0 0;color:#cbd5e1;font-size:12px;line-height:1.7}.vb-order-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.vb-order-cta a{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:0 18px;border-radius:9px;text-decoration:none;font-size:14px;font-weight:800}.vb-order-cta .vb-line{background:#06c755;color:#fff}.vb-order-cta .vb-contact{border:1px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.06)}
+@media(max-width:600px){.volleyball-details{padding:17px;margin:22px 0}.volleyball-details h2{font-size:19px}.vb-price-row{align-items:flex-start;flex-direction:column;gap:8px}.vb-price strong{font-size:23px}.vb-order-cta{display:grid;grid-template-columns:1fr}.vb-order-cta a{width:100%;box-sizing:border-box}}
+
