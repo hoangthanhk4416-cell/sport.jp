@@ -1395,11 +1395,13 @@ def write_merchant_feed(site_root: Path, products):
         item = ET.SubElement(channel, "item")
         for key, value in fields.items():
             ET.SubElement(item, f"{{{namespace}}}{key}").text = value
-        for key, value in (("shipping", f"{SHIPPING_FEE_JPY} JPY"),
-                           ("free_shipping_threshold", f"{FREE_SHIPPING_THRESHOLD_JPY} JPY")):
+        for key, amount_field, value in (
+            ("shipping", "price", f"{SHIPPING_FEE_JPY} JPY"),
+            ("free_shipping_threshold", "price_threshold", f"{FREE_SHIPPING_THRESHOLD_JPY} JPY"),
+        ):
             rule = ET.SubElement(item, f"{{{namespace}}}{key}")
             ET.SubElement(rule, f"{{{namespace}}}country").text = "JP"
-            ET.SubElement(rule, f"{{{namespace}}}price").text = value
+            ET.SubElement(rule, f"{{{namespace}}}{amount_field}").text = value
     ET.indent(rss, space="  ")
     ET.ElementTree(rss).write(site_root / "merchant-feed.xml", encoding="utf-8", xml_declaration=True)
 

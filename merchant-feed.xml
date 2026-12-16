@@ -26,7 +26,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -51,7 +51,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -76,7 +76,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -101,7 +101,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -126,7 +126,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -151,7 +151,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -176,7 +176,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -201,7 +201,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -226,7 +226,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -251,7 +251,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -276,7 +276,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -301,7 +301,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -326,7 +326,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -351,7 +351,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -376,7 +376,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -401,7 +401,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -426,7 +426,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -451,7 +451,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -476,7 +476,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -501,7 +501,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -526,7 +526,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -551,7 +551,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -576,7 +576,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -601,7 +601,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -626,7 +626,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -651,7 +651,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -676,7 +676,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -701,7 +701,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -726,7 +726,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -751,7 +751,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -776,7 +776,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -801,7 +801,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -826,7 +826,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -851,7 +851,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -876,7 +876,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -901,7 +901,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -926,7 +926,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -951,7 +951,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -976,7 +976,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -1001,7 +1001,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -1026,7 +1026,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -1051,7 +1051,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -1076,7 +1076,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -1101,7 +1101,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -1126,7 +1126,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -1151,7 +1151,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
     <item>
@@ -1176,7 +1176,7 @@
       </g:shipping>
       <g:free_shipping_threshold>
         <g:country>JP</g:country>
-        <g:price>10000 JPY</g:price>
+        <g:price_threshold>10000 JPY</g:price_threshold>
       </g:free_shipping_threshold>
     </item>
   </channel>
