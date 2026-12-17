@@ -1,0 +1,380 @@
+/* Collection and guide indexes. Leave the storefront app and product detail grids alone. */
+body > main:has(> :is(.catalog-tabs, .collection-heading, .article-grid, .article)):not(.article-page) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--ts-width);
+  margin-inline: auto;
+  padding: clamp(16px, 2vw, 30px) clamp(14px, 2.5vw, 34px) clamp(44px, 6vw, 84px) !important;
+}
+
+main:has(> .product-grid, > .article-grid) > :is(.page-heading, .collection-heading) {
+  /* Volleyball uses a header element and inherits the legacy navigation styles. */
+  position: relative;
+  isolation: isolate;
+  display: block;
+  overflow: hidden;
+  min-height: 0;
+  max-width: none;
+  margin: 14px 0 clamp(18px, 2vw, 28px) !important;
+  padding: clamp(24px, 3.4vw, 46px);
+  border: 0 !important;
+  border-radius: 16px;
+  background: linear-gradient(112deg, var(--ts-ink), #073c33 66%, var(--ts-green));
+  text-align: left;
+  backdrop-filter: none;
+}
+
+/* Pitch markings, clipped to the end of the title banner. */
+body > main > :is(.page-heading, .collection-heading)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: clamp(250px, 34vw, 520px);
+  aspect-ratio: 1.5;
+  top: 50%;
+  right: -5%;
+  transform: translateY(-50%) rotate(-24deg);
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0),
+    radial-gradient(circle, transparent 19%, currentColor 19% calc(19% + 2px), transparent 0);
+  border: 2px solid;
+  color: rgb(213 250 85 / .17);
+}
+
+main:has(> .product-grid, > .article-grid) > :is(.page-heading, .collection-heading) h1 {
+  color: #fff !important;
+  margin: 0;
+  font-size: clamp(24px, 3.1vw, 42px);
+  line-height: 1.34;
+  font-weight: 900;
+  text-shadow: none;
+  text-wrap: balance;
+}
+
+body > main > .page-heading h1:first-child::before {
+  content: "";
+  display: inline-block;
+  width: .17em;
+  height: .88em;
+  margin-right: .46em;
+  background: var(--ts-lime);
+  transform: skewX(-14deg);
+  vertical-align: -.04em;
+}
+
+main:has(> .product-grid, > .article-grid) > :is(.page-heading, .collection-heading) p {
+  max-width: 48em;
+  margin: 10px 0 0;
+  color: #e2f0eb !important;
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.8;
+}
+
+main:has(> .product-grid, > .article-grid) > :is(.page-heading, .collection-heading) .eyebrow,
+main .article > :is(.eyebrow, .article-kicker) {
+  color: var(--ts-lime) !important;
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: .12em;
+  font-weight: 800;
+}
+
+body > main > .chips.catalog-tabs {
+  justify-content: flex-start;
+  margin: 0 0 clamp(18px, 2.1vw, 30px) !important;
+  gap: 8px;
+}
+
+body > main > .chips.catalog-tabs .chip {
+  min-height: 42px;
+  padding: 8px 15px;
+  border: 1px solid var(--ts-line) !important;
+  color: var(--ts-ink) !important;
+  background: white !important;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+body > main > .chips.catalog-tabs .chip:hover {
+  background: #e4f2eb !important;
+  color: var(--ts-green) !important;
+  border-color: #97bfae !important;
+}
+
+body > main > .chips.catalog-tabs .chip:is(.active, [aria-current="page"]) {
+  color: white !important;
+  background: var(--ts-green) !important;
+  border-color: var(--ts-green) !important;
+}
+
+main:has(> :is(.catalog-tabs, .collection-heading)) > .product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 22px);
+}
+
+body > main > .product-grid > .empty,
+body > main > .collection-link {
+  border: 1px solid var(--ts-line);
+  border-radius: 14px;
+  background: white;
+  color: var(--ts-muted);
+  padding: clamp(22px, 3vw, 40px);
+}
+
+body > main > .collection-link { margin-top: 32px; }
+body > main > .collection-link h2 { margin: 0; color: var(--ts-ink); font-size: clamp(20px, 2vw, 26px); }
+body > main > .collection-link p { margin: 8px 0 18px; }
+body > main > .collection-link a,
+main .article .cta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--ts-green);
+  color: white;
+  font-weight: 800;
+  text-decoration: none;
+}
+body > main > .collection-link a:hover,
+main .article .cta a:hover { background: var(--ts-ink); }
+
+/* The guide index uses text-only article links, separate from merchandise. */
+body > main > .article-grid { gap: clamp(14px, 2vw, 24px); }
+main > .article-grid > article.product-card {
+  background: white !important;
+  color: var(--ts-ink) !important;
+  padding: 0;
+  border: 1px solid var(--ts-line) !important;
+  border-radius: 14px;
+  box-shadow: none;
+}
+main > .article-grid > article.product-card:is(:hover, :focus-within) { border-color: var(--ts-green) !important; }
+main > .article-grid > article.product-card a {
+  display: block;
+  height: 100%;
+  padding: clamp(20px, 2.7vw, 36px);
+  color: var(--ts-ink);
+}
+main > .article-grid > article.product-card h2 {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: 0;
+  margin: 0 0 12px;
+  font-size: clamp(18px, 1.7vw, 23px);
+  line-height: 1.5;
+}
+main > .article-grid h2::after { content: "→"; color: var(--ts-green); }
+main > .article-grid > article.product-card p { margin: 0; font-size: 15px; color: var(--ts-muted); line-height: 1.85; }
+
+/* Long-form pages, customer guides and policies. The older templates have
+   inline and !important panel defaults, so override only the outer surfaces. */
+body > main :is(.article, .tracking-panel),
+body > main.article-page > .article,
+body > main.login-page > .login-panel,
+body > main.placeholder > .card,
+body > main:is(.guide-page, .order-guide, .faq-page) {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--ts-line) !important;
+  background: #fff !important;
+  color: var(--ts-ink) !important;
+  border-radius: 16px !important;
+  padding: clamp(20px, 4.2vw, 58px) !important;
+  box-shadow: 0 6px 24px rgb(16 37 33 / .035) !important;
+  backdrop-filter: none;
+  overflow-wrap: anywhere;
+}
+
+body > main .article {
+  max-width: 950px !important;
+  margin: 16px auto 0 !important;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.9;
+}
+body > main.article-page .article { margin-top: 0 !important; }
+body > main .article > :is(.eyebrow, .article-kicker) { color: var(--ts-green) !important; }
+body > main .article h1,
+body > main:is(.guide-page, .order-guide, .faq-page) h1 {
+  color: var(--ts-ink) !important;
+  margin: 0 0 16px;
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 900;
+  line-height: 1.45;
+  text-shadow: none;
+  text-wrap: balance;
+}
+main .article :is(.lead, .article-lead),
+body > main:is(.guide-page, .order-guide, .faq-page) :is(.guide-head p, .guide-meta, .order-title p, .order-meta small) {
+  color: var(--ts-muted);
+  line-height: 1.85;
+}
+main .article :is(.lead, .article-lead) { font-size: clamp(16px, 1.4vw, 18px); }
+main .article h2,
+main:is(.guide-page, .order-guide, .faq-page) h2 {
+  color: var(--ts-ink) !important;
+  font-size: clamp(18px, 1.8vw, 24px) !important;
+  line-height: 1.55;
+  margin: 0 0 14px !important;
+  text-shadow: none;
+}
+main .article h3 { margin: 20px 0 6px; font-size: 1.08em; color: var(--ts-green); }
+main .article > section:not(.article-step, .article-outro, .article-contact) {
+  margin: 26px 0 0;
+  padding: 26px 0 0;
+  border-top: 1px solid var(--ts-line);
+}
+main .article section p { margin: .5em 0; }
+main .article :is(ul, ol) { padding-inline-start: 1.4em; }
+main .article li::marker { color: var(--ts-green); }
+main .article a:not(.contact-icon, .article-contact-button):not(.cta a),
+main :is(.quick-guide, .guide-links, .order-closing) a {
+  color: var(--ts-green);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .23em;
+  max-width: 100%;
+}
+main .article :is(.muted, .policy-updated) { color: var(--ts-muted); font-size: 14px; }
+main .article .contact-actions { gap: 16px; }
+main .article .contact-icon { box-shadow: none; border-radius: 12px; }
+main .article .legal-table-wrap {
+  margin: 26px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--ts-line);
+}
+main .article .legal-table {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  background: white;
+  border-radius: 0;
+}
+main .article .legal-table :is(th, td) {
+  padding: clamp(10px, 1.5vw, 18px);
+  font-size: clamp(13px, 1.2vw, 15px);
+  vertical-align: top;
+  line-height: 1.8;
+  color: var(--ts-ink);
+  border: 0;
+  overflow-wrap: anywhere;
+}
+main .article .legal-table tr + tr { border-top: 1px solid var(--ts-line); }
+main .article .legal-table th { color: var(--ts-green); background: #f0f6f3; }
+
+/* Order help and accordions */
+body > main:is(.guide-page, .order-guide, .faq-page) {
+  width: min(1000px, calc(100% - 28px)) !important;
+  margin: clamp(18px, 3vw, 36px) auto clamp(40px, 5vw, 72px) !important;
+  line-height: 1.8;
+}
+main.faq-page .faq-hero { padding: 0 0 26px; }
+main :is(.guide-image, .order-form-image) { border: 1px solid var(--ts-line); border-radius: 12px; }
+main .article :is(.policy-note, .article-contact),
+main.faq-page .notice {
+  color: var(--ts-ink);
+  background: #eff6f2;
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: 12px;
+}
+main.faq-page .faq-item { border-color: var(--ts-line); border-radius: 12px; }
+main.faq-page .faq-item:is(:hover, [open]) { border-color: #99bdad; }
+main.faq-page .faq-item[open] summary { background: #eff6f2; color: var(--ts-green); }
+main.faq-page .faq-item summary::after { color: var(--ts-green); }
+main.faq-page .faq-answer { color: var(--ts-muted); border-color: var(--ts-line); }
+main.faq-page .faq-contact { background: var(--ts-ink); border-radius: 14px; padding: clamp(18px, 2.5vw, 30px); }
+main.faq-page .faq-contact h2 { color: white !important; }
+main.faq-page .faq-contact a,
+main.order-guide .order-contact,
+main.placeholder .soon:not(.line-image-button) {
+  color: var(--ts-ink);
+  background: var(--ts-lime);
+  border-radius: 9px;
+}
+
+/* Account and tracking panels retain the existing forms and provider branding. */
+body > main:is(.tracking-main, .login-page, .placeholder) {
+  color: var(--ts-ink);
+  padding: clamp(26px, 5vw, 66px) 14px 66px;
+  --accent: var(--ts-green);
+  --muted: var(--ts-muted);
+}
+body > main.login-page > .login-panel,
+body > main.tracking-main .tracking-panel { padding: clamp(18px, 3vw, 36px) !important; }
+main.login-page .login-panel { width: min(520px, 100%); }
+main.login-page .login-form { grid-template-columns: minmax(0, 1fr) 106px; }
+main.login-page .login-links,
+main.login-page .login-links nav { flex-wrap: wrap; }
+main.login-page :is(input, button),
+main.tracking-main :is(input, button) { border-radius: 10px; font-family: inherit; }
+main.login-page .login-fields input { font-size: 16px; color: var(--ts-ink); background: white; border-color: var(--ts-line); }
+main.login-page .primary-login { background: var(--ts-green); }
+main.login-page .primary-login:hover,
+main.tracking-main .tracking-submit:hover { background: var(--ts-ink); }
+main.placeholder .card p { color: var(--ts-muted); }
+
+/* Keep the about page's photography, type scale and layout. */
+main.ts-about-page .ts-about {
+  --ink: var(--ts-ink);
+  --muted: var(--ts-muted);
+  --paper: var(--ts-paper);
+  --soft: #e8eeeb;
+  --purple: var(--ts-lime);
+  --dark-purple: var(--ts-ink);
+  --white: #fff;
+  --line: var(--ts-line);
+  font-family: var(--ts-font);
+}
+main.ts-about-page .ts-about .button { border-radius: 9px; }
+main .ts-about :is(.hero, .hero-photo, .stories-section, .cta .button, .product-colors figcaption) {
+  background: var(--ts-ink);
+}
+main .ts-about .hero-photo::after {
+  background: linear-gradient(90deg, var(--ts-ink), transparent 20%), linear-gradient(0deg, rgb(16 37 33 / .66), transparent 23%);
+}
+main .ts-about :is(.story-quote, .production-section, .detail-cards img) { background: var(--soft); }
+main .ts-about :is(.story, .craft, .details-section, .production-section, .promise-section) .tag,
+main .ts-about :is(.story-quote cite, .quote-open, .promises .label, .promises a, .factory-principles .step-no),
+main .ts-about .specs li::before { color: var(--ts-green); }
+main .ts-about :is(.process-steps, .process-steps li, .team-order-facts, .team-order-facts div + div) { border-color: #4c645c; }
+main .ts-about :is(.process-steps p, .process .body-copy, .stories-section .body-copy, .team-order-facts dt, .stories-section .image-note) {
+  color: #cedcd6;
+}
+main .ts-about :is(.promises article, .factory-principles li) { border-color: #b3c3be; }
+main .ts-about .detail-cards article { border-top-color: var(--ts-green); }
+main .ts-about .cta { color: var(--ts-ink); }
+main .ts-about .cta .button:hover { background: var(--ts-green); }
+
+@media (max-width: 1020px) {
+  main:has(> :is(.catalog-tabs, .collection-heading)) > .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body > main > :is(.page-heading, .collection-heading)::after { opacity: .5; }
+}
+
+@media (max-width: 740px) {
+  main:has(> :is(.catalog-tabs, .collection-heading)) > .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+  main:has(> .product-grid, > .article-grid) > :is(.page-heading, .collection-heading) { padding: 22px 18px; border-radius: 12px; }
+  body > main > .chips.catalog-tabs { gap: 6px; }
+  body > main > .chips.catalog-tabs .chip { min-height: 40px; padding: 7px 10px; font-size: 13px; }
+  body > main > .article-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 540px) {
+  main.login-page .login-form { grid-template-columns: minmax(0, 1fr); }
+  main.login-page .primary-login { grid-column: 1; grid-row: auto; height: 48px; }
+  main .ts-about .hero-photo::after {
+    background: linear-gradient(0deg, var(--ts-ink), rgb(16 37 33 / .55) 14%, transparent 40%);
+  }
+  main .article .legal-table :is(th, td) { display: block; width: 100%; text-align: left; }
+  main .article .legal-table th { padding-block: 7px; }
+  main.faq-page .faq-contact { grid-template-columns: minmax(0, 1fr); }
+}
