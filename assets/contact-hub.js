@@ -3,35 +3,6 @@
 
   const LINE_URL = "https://lin.ee/qE1TJJ5";
   const INSTAGRAM_URL = "https://www.instagram.com/teamspirit_jp/";
-  const REDIRECT_PATH = "/contact/redirect/";
-  function redirectUrl(channel) {
-    const url = new URL(REDIRECT_PATH, location.origin);
-    url.searchParams.set("to", channel);
-    url.searchParams.set("from", location.pathname);
-    return url.href;
-  }
-
-  function channelForLink(anchor) {
-    const raw = anchor.getAttribute("href") || "";
-    if (!raw || raw.startsWith("#") || raw.startsWith("mailto:") || raw.startsWith("tel:")) return "";
-    let url;
-    try { url = new URL(raw, location.href); } catch (_) { return ""; }
-    if (url.origin === location.origin && /^\/pages\/line(?:\/|$)/i.test(url.pathname)) return "line";
-    const host = url.hostname.toLowerCase().replace(/^www\./, "");
-    if (host === "lin.ee" || host === "line.me" || host.endsWith(".line.me")) return "line";
-    if (host === "instagram.com" || host.endsWith(".instagram.com")) return "instagram";
-    return "";
-  }
-
-  function routeSocialLinks(root = document) {
-    const anchors = [];
-    if (root.nodeType === Node.ELEMENT_NODE && root.matches("a[href]")) anchors.push(root);
-    if (root.querySelectorAll) anchors.push(...root.querySelectorAll("a[href]"));
-    for (const anchor of anchors) {
-      const channel = channelForLink(anchor);
-      if (channel) anchor.href = redirectUrl(channel);
-    }
-  }
 
   function ensureStyles() {
     if (document.getElementById("tsContactHubStyles")) return;
@@ -63,8 +34,6 @@
     if (document.getElementById("tsContactDock")) return;
     ensureStyles();
     document.documentElement.classList.add("ts-contact-hub-ready");
-    const line = redirectUrl("line");
-    const instagram = redirectUrl("instagram");
     document.body.insertAdjacentHTML("beforeend", `
       <div class="ts-contact-dock" id="tsContactDock">
         <button class="ts-contact-launcher" id="tsContactLauncher" type="button" aria-label="LINEまたはInstagramで相談" aria-expanded="false" aria-controls="tsContactPopover">
@@ -72,8 +41,8 @@
           <span class="ts-contact-label">LINE・Instagramで相談</span>
         </button>
         <nav class="ts-contact-popover" id="tsContactPopover" aria-label="お問い合わせ先" hidden>
-          <a class="ts-contact-option" href="${line}"><img src="/assets/line-logo.svg" alt="" aria-hidden="true"><span>LINEで相談</span></a>
-          <a class="ts-contact-option" href="${instagram}"><img src="/assets/instagram-logo.svg" alt="" aria-hidden="true"><span>Instagramで相談</span></a>
+          <a class="ts-contact-option" href="${LINE_URL}" target="_blank" rel="noopener"><img src="/assets/line-logo.svg" alt="" aria-hidden="true"><span>LINEで相談</span></a>
+          <a class="ts-contact-option" href="${INSTAGRAM_URL}" target="_blank" rel="noopener"><img src="/assets/instagram-logo.svg" alt="" aria-hidden="true"><span>Instagramで相談</span></a>
         </nav>
       </div>`);
     const dock = document.getElementById("tsContactDock");
@@ -91,21 +60,6 @@
     });
   }
 
-  function routeFloatingContact(provider) {
-    const channel = provider === "instagram" ? "instagram" : "line";
-    window.open(redirectUrl(channel), "_blank", "noopener");
-  }
-
-  window.openFloatingContact = routeFloatingContact;
-  routeSocialLinks();
-  if (document.documentElement) {
-    const observer = new MutationObserver(records => {
-      for (const record of records) for (const node of record.addedNodes) {
-        if (node.nodeType === Node.ELEMENT_NODE) routeSocialLinks(node);
-      }
-    });
-    observer.observe(document.documentElement, { childList: true, subtree: true });
-  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountContactDock, { once: true });
   else mountContactDock();
 })();

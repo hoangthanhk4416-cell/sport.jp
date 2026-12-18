@@ -1,14 +1,6 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCRR4QG3"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<!-- End Google Tag Manager -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,follow">
@@ -37,12 +29,6 @@
     .status[hidden]{display:none}
     :focus-visible{outline:3px solid #145a4d;outline-offset:3px}
   </style>
-  <!-- Google Ads tag plus GA4 contact-click measurement for this redirect page. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18626687359"></script>
-  <script>
-    gtag('config', 'AW-18626687359');
-    gtag('config', 'G-G78TR6SZLW', {send_page_view: false});
-  </script>
 </head>
 <body>
   <main>
@@ -61,55 +47,22 @@
       const params = new URLSearchParams(location.search);
       const channel = params.get('to');
       const destinations = {line: 'https://lin.ee/qE1TJJ5', instagram: 'https://www.instagram.com/teamspirit_jp/'};
+      if (channel !== 'line' && channel !== 'instagram') {
+        location.replace('/contact/');
+        return;
+      }
       const destination = destinations[channel];
       const choices = document.getElementById('fallbackChoices');
       const message = document.getElementById('redirectMessage');
       const status = document.getElementById('redirectStatus');
-      if (!destination) return;
 
       for (const link of choices.querySelectorAll('a')) link.hidden = !link.classList.contains(channel);
       choices.hidden = false;
       message.textContent = channel === 'line' ? 'LINE公式アカウントを開いています。' : 'Instagram公式アカウントを開いています。';
       status.hidden = false;
 
-      const requestedSource = params.get('from') || '';
-      let sourcePage = 'direct';
-      if (requestedSource.startsWith('/') && !requestedSource.startsWith('//')) {
-        sourcePage = requestedSource.split(/[?#]/, 1)[0].slice(0, 200);
-      } else if (document.referrer) {
-        try {
-          const referrer = new URL(document.referrer);
-          if (referrer.origin === location.origin) sourcePage = referrer.pathname.slice(0, 200);
-        } catch (_) {}
-      }
-      let redirected = false;
-      const redirect = () => {
-        if (redirected) return;
-        redirected = true;
-        location.replace(destination);
-      };
-      function gtag_report_conversion(url) {
-        const callback = () => {
-          if (typeof url !== 'undefined' && !redirected) {
-            redirected = true;
-            window.location.replace(url);
-          }
-        };
-        gtag('event', 'conversion', {
-          send_to: 'AW-18626687359/Ks5aCMCi-8kdEP_i8rFF',
-          value: 1.0,
-          currency: 'VND',
-          event_callback: callback,
-          event_timeout: 1200
-        });
-        return false;
-      }
-      gtag('event', 'contact_click', {
-        contact_method: channel,
-        source_page: sourcePage
-      });
-      gtag_report_conversion(destination);
-      window.setTimeout(redirect, 1600);
+      // Bookmarks and cached links still work, but a visit is not a click.
+      location.replace(destination);
     })();
   </script>
 </body>

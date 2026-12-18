@@ -9,6 +9,7 @@
   gtag('js', new Date());
 </script>
 <!-- End Google Tag Manager -->
+<script defer src="/assets/contact-tracking.js?v=20261218"></script>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-G78TR6SZLW"></script><script>gtag('config','G-G78TR6SZLW');</script>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
@@ -140,9 +141,9 @@
  <script>
  const links = { Instagram: "https://www.instagram.com/teamspirit_jp/", LINE: "https://lin.ee/qE1TJJ5" };
  const status = document.getElementById('article-contact-status');
- document.querySelectorAll('[data-provider]').forEach(button => button.addEventListener('click', () => {
+ document.querySelectorAll('[data-provider]').forEach(button => button.addEventListener('click', event => {
  const provider = button.dataset.provider;
- if (links[provider]) { window.open(links[provider], '_blank', 'noopener'); return; }
+ if (links[provider]) { window.TSContactTracking?.track(event, links[provider]); window.open(links[provider], '_blank', 'noopener'); return; }
  status.textContent = `${provider}の相談窓口へ案内しています...`;
  }));
  </script>
