@@ -3,7 +3,7 @@
   if (window.TSContactTracking) return;
 
   const adsId = "AW-18626687359";
-  const analyticsId = "G-G78TR6SZLW";
+  const analyticsId = "G-DNZW7L3MGX";
   const lastClick = new Map();
 
   function channelFor(href) {
