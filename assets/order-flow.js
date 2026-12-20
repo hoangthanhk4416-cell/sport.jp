@@ -547,12 +547,12 @@
 
  function init() {
  ensureModal();
+ enhanceProducts();
  const requestedSize = new URLSearchParams(location.search).get("size");
  if (requestedSize) {
  Array.from(document.querySelectorAll(".product-info .product-size[data-size]"))
  .find(button => button.dataset.size === requestedSize)?.click();
  }
- enhanceProducts();
  let enhancementScheduled = false;
  const selector = ".product-info,.card,.product-card,.seo-cart-panel .contact-order-actions";
  const observer = new MutationObserver(records => {

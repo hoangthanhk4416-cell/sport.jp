@@ -1,0 +1,74 @@
+/* The shopping guide fits between the product lookbook and the virtual store. */
+.ts-home-main {
+  font-family: var(--ts-font);
+  color: #15251e;
+  background: #faf9f5;
+}
+.ts-home-main [id] { scroll-margin-top: 8rem; }
+.ts-home-main :focus-visible { outline: 3px solid #006552; outline-offset: 4px; }
+#app .ts-home-main .sport-catalog-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .6rem 1.5rem;
+}
+.ts-all-products, .ts-services-head a {
+  color: #174f41;
+  font-size: .85rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.ts-home-main .ts-services {
+  width: min(92vw, 1380px);
+  margin: clamp(2.5rem, 5vw, 5rem) auto;
+  color: #132b21;
+}
+.ts-services-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: 1.3rem;
+}
+.ts-services-head h2 {
+  color: inherit;
+  margin: 0;
+  font-size: clamp(1.4rem, 2.4vw, 2.25rem);
+  letter-spacing: -.045em;
+}
+.ts-services details {
+  border-top: 1px solid #ccd4cb;
+}
+.ts-services details:last-child { border-bottom: 1px solid #ccd4cb; }
+.ts-services summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.12rem .25rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 650;
+  color: inherit;
+}
+.ts-services summary::-webkit-details-marker { display: none; }
+.ts-services summary::after {
+  content: "+";
+  color: #285243;
+  line-height: 1;
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+.ts-services details[open] > summary::after { content: "−"; }
+.ts-services summary:hover { color: #006552; }
+.ts-services details > :not(summary) { margin-bottom: 1.5rem; }
+#app .ts-services .wrap { max-width: 100%; min-width: 0; }
+.ts-services .video-sec { margin-block: 2rem; }
+@media (max-width: 600px) {
+  .ts-home-main [id] { scroll-margin-top: 6.5rem; }
+  .ts-services summary { padding: 1rem .12rem; }
+  .ts-services-head h2 { font-size: 1.3rem; }
+}
