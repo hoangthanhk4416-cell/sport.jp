@@ -425,7 +425,7 @@
 }
 
 .home-page .home-feature-shirt img {
-  clip-path: inset(23% 16% 24% 16%);
+  clip-path: inset(21.5% 16% 24% 16%);
   transform: scale(1.63);
 }
 
@@ -605,7 +605,12 @@
 .home-page .home-rack-rail .home-rail-photo img {
   height: clamp(95px, 16vw, 214px);
   width: 100%;
+  object-position: center top;
   transition: transform .26s ease;
+}
+
+.home-page [data-room-view="overview"] .home-rack-rail .home-rail-photo img {
+  height: clamp(95px, 12vw, 150px);
 }
 
 .home-page .home-rack-rail .home-rail-photo:is(:hover,:focus-visible) {
@@ -702,6 +707,10 @@
 .home-page .home-dialog-content {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+@media (min-width: 900px) {
+  .home-page .home-stage-controls { margin-inline-end: 56px; }
 }
 
 @media (max-width: 680px) {
