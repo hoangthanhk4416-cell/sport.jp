@@ -1563,7 +1563,7 @@ html[data-theme="night"] .sim-feature-item p {
   }
 }
 
-</style><link rel="stylesheet" href="/assets/sport-catalog.css?v=5"><link rel="stylesheet" href="/assets/catalog.css?v=4"><link rel="stylesheet" href="/assets/storefront.css?v=6"><script src="/assets/google-customer-reviews.js?v=20261208-1" defer></script>
+</style><link rel="stylesheet" href="/assets/catalog.css?v=4"><link rel="stylesheet" href="/assets/storefront.css?v=6"><script src="/assets/google-customer-reviews.js?v=20261208-1" defer></script>
 
 <style id="ts-performance-accessibility">
 @media (pointer:coarse){.hero-dot,.kit-dot{min-width:24px;min-height:24px;background-clip:content-box;border:7px solid transparent;box-sizing:border-box}.hero-dot.active,.kit-dot.active{min-width:32px}.car-nav button,.kit-controls>button{min-width:44px;min-height:44px}}
@@ -1587,6 +1587,7 @@ html body .head,html[data-theme="day"] body .head,html[data-theme="night"] body 
 }
 </style>
 
+<link rel="stylesheet" href="/assets/home-showroom.css?v=1">
 <link rel="stylesheet" href="/assets/theme.css">
 <link rel="stylesheet" href="/assets/theme-home.css">
 <link rel="stylesheet" href="/assets/theme-product.css">
@@ -1596,39 +1597,489 @@ html body .head,html[data-theme="day"] body .head,html[data-theme="night"] body 
 <div id="app">
 <!-- Initial storefront markup is replaced by the existing home renderer when JavaScript starts. -->
 <header class="head"><div class="top"><div class="top-track" style="--ticker-duration: 22s;">TEAMSPIRIT-JPへようこそ。団体注文にはさまざまな特典をご用意しています。 商品をご確認のうえ、LINEまたはInstagramからご注文ください 😊</div></div><div class="util"><a href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener">LINE 相談</a><button class="storefront-util-button" type="button" onclick="openFloatingContact('instagram',event)">Instagram</button><button class="storefront-util-button" type="button" onclick="openCart()">カート</button><a href="pages/login/index.html">ログイン</a><a href="pages/signup/index.html">新規登録</a><a href="pages/orders/index.html">注文確認</a><a href="pages/language/index.html">日本語</a></div><div class="nav"><button class="mobile-menu-button" type="button" aria-label="メニュー" aria-controls="home-mobile-menu" aria-expanded="false" onclick="toggleMobileMenu(this)"><span aria-hidden="true">☰</span></button><div class="mobile-category-panel" id="home-mobile-menu" aria-label="メニュー"><h3>メニュー</h3><div class="mobile-category-grid"><button class="primary" type="button" onclick="window.open('/test/','_blank')">3Dデザイン</button><button class="primary" type="button" onclick="openCategory('products')">全商品</button><button class="" type="button" onclick="openCategory('custom')">カスタム</button><button class="" type="button" onclick="openCategory('accessory')">アクセサリー</button><button class="" type="button" onclick="openCategory('about')">私たちについて</button></div><div class="mobile-category-sub"><p>競技別ユニフォーム</p><div class="mobile-category-grid"><button type="button" onclick="openCategory('football')">サッカー</button><button type="button" onclick="openCategory('basketball')">バスケットボール</button><button type="button" onclick="openCategory('badminton')">バドミントン</button><button type="button" onclick="openCategory('pickleball')">ピックルボール</button><button type="button" onclick="openCategory('kids')">キッズ</button><button type="button" onclick="openCategory('halfzip')">ハーフジップ</button><button type="button" onclick="openCategory('volleyball')">バレーボール</button></div></div><div class="mobile-category-sub"><p>ご注文・相談</p><div class="mobile-category-grid"><button type="button" onclick="toggleMobileMenu(document.querySelector('.mobile-menu-button[aria-expanded=true]'));openCart()">カート</button><a href="/pages/orders/index.html">注文確認</a><a href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener">LINEで相談</a><button type="button" onclick="toggleMobileMenu(document.querySelector('.mobile-menu-button[aria-expanded=true]'));openFloatingContact('instagram',event)">Instagramで相談</button><a href="/pages/login/index.html">ログイン</a><a href="/pages/signup/index.html">新規登録</a><a href="/pages/language/index.html">言語</a></div></div></div><a class="brand" href="/">TEAMSPIRIT-JP</a><nav class="menu" aria-label="商品カテゴリー"><a class="menu-trigger" href="/test/" target="_blank" rel="noopener" style="color:#0284c7;font-weight:900;">3Dデザイン</a><div class="menu-item product-list-menu"><button class="menu-trigger product-list-trigger" type="button" onclick="openCategory('products')" aria-haspopup="true">全商品</button><div class="product-category-dropdown"><button type="button" onclick="openCategory('football')">サッカー</button><button type="button" onclick="openCategory('basketball')">バスケットボール</button><button type="button" onclick="openCategory('badminton')">バドミントン</button><button type="button" onclick="openCategory('pickleball')">ピックルボール</button><button type="button" onclick="openCategory('kids')">キッズ</button><button type="button" onclick="openCategory('halfzip')">ハーフジップ</button><button type="button" onclick="openCategory('volleyball')">バレーボール</button></div></div><button class="menu-trigger" type="button" onclick="openCategory('custom')">カスタム</button><button class="menu-trigger" type="button" onclick="openCategory('accessory')">アクセサリー</button><button class="menu-trigger" type="button" onclick="openCategory('about')">私たちについて</button></nav><button type="button" class="storefront-search-toggle" aria-label="商品検索" aria-expanded="false" aria-controls="home-search" onclick="toggleStorefrontSearch(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"></circle><path d="m15 15 4 4"></path></svg></button><div class="nav-actions" id="home-search"><form class="site-search" role="search" onsubmit="event.preventDefault();const first=document.querySelector('#searchResults .menu-product');if(first)first.click()"><span class="search-symbol" aria-hidden="true">⌕</span><input type="search" aria-label="商品検索" placeholder="商品名または品番を検索" oninput="searchProducts(this.value)" autocomplete="off"></form></div><div class="search-results" id="searchResults" hidden=""></div></div></header>
-<main><section class="wrap hero"><div class="hero-slide"><img class="hero-lcp-image" src="/uploads/739214774_1335746998722150_6196338363924074729_n-1.webp" alt="" width="1200" height="630" fetchpriority="high" decoding="async"><div class="hero-copy"><span class="hero-kicker" lang="en">CUSTOM TEAMWEAR</span><h1>チームの一着を、<br>オーダーメイドで<span>。</span></h1><p>デザイン・ロゴ・背番号のご相談からご注文まで<br>LINEまたはInstagramでお気軽にお問い合わせください。</p><div class="hero-actions"><a class="hero-action line" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener"><span class="talk-mini">LINE</span> LINEで相談</a><a class="hero-action outline storefront-hero-catalog" href="#sport-catalog">ユニフォームを見る</a></div></div></div><div class="dots" role="group" aria-label="メインビジュアル"><span class="hero-number" aria-hidden="true">01</span><button class="hero-dot active" aria-label="写真 1" onclick="showHeroSlide(0)"></button><button class="hero-dot " aria-label="写真 2" onclick="showHeroSlide(1)"></button><button class="hero-dot " aria-label="写真 3" onclick="showHeroSlide(2)"></button><button class="hero-pause" type="button" onclick="toggleHeroPlayback(this)" aria-label="自動再生を停止" hidden></button></div></section><section class="benefits-strip" aria-label="TEAMSPIRIT-JPの特徴"><p class="visually-hidden">サッカーユニフォームや団体チームウェアを、ご希望のデザインでオーダーメイド制作します。 デザイン・カラー・フォントのご相談からご注文まで、LINEまたはInstagramでお気軽にお問い合わせください。</p><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8 8 12 3 24l8 4 3-6v18h20V22l3 6 8-4-5-12-8-4c-2 4-14 4-16 0Z"></path><path d="M18 8c1 5 11 5 12 0M14 20v20M34 20v20"></path></svg></span><div class="benefit-copy"><strong>専門メーカー</strong><p>スポーツ用品カスタムのプロフェッショナル</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 5h25v35H9z"></path><path d="M15 13h13M15 20h13M15 27h8M29 33l4 4 8-10"></path></svg></span><div class="benefit-copy"><strong>ご注文は1枚から</strong><p>99%以上の商品を1枚からご注文いただけます</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24 24 5h15l4 4v15L24 43Z"></path><circle cx="34" cy="14" r="3"></circle><path d="m17 30 13-13M19 19h.1M29 30h.1"></path></svg></span><div class="benefit-copy"><strong>業界最安値</strong><p>最高品質の商品を適正価格でご提供します</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 13h27v22H3zM30 21h8l7 8v6H30z"></path><path d="M8 19h13M5 24h13M2 29h13"></path><circle cx="13" cy="37" r="4"></circle><circle cx="38" cy="37" r="4"></circle></svg></span><div class="benefit-copy"><strong>最短納期</strong><p>業界最速クラスの製造スピード</p></div></article></section><section class="wrap section sport-catalog" id="sport-catalog" aria-labelledby="sport-catalog-heading">
- <div class="sport-catalog-head"><h2 id="sport-catalog-heading">競技別ユニフォーム</h2></div>
- <nav class="sport-catalog-strip" data-sport-strip="" aria-label="競技別商品カテゴリー"><a class="sport-catalog-chip" href="/collections/football/" data-sport-category="football" aria-current="true"><span aria-hidden="true">⚽</span><span>サッカー</span></a><a class="sport-catalog-chip" href="/collections/basketball/" data-sport-category="basketball"><span aria-hidden="true">🏀</span><span>バスケットボール</span></a><a class="sport-catalog-chip" href="/collections/badminton/" data-sport-category="badminton"><span aria-hidden="true">🏸</span><span>バドミントン</span></a><a class="sport-catalog-chip" href="/collections/pickleball/" data-sport-category="pickleball"><span aria-hidden="true">🏓</span><span>ピックルボール</span></a><a class="sport-catalog-chip" href="/collections/kids/" data-sport-category="kids"><span aria-hidden="true">👕</span><span>キッズ</span></a><a class="sport-catalog-chip" href="/collections/halfzip/" data-sport-category="halfzip"><span aria-hidden="true">🧥</span><span>ハーフジップ</span></a><a class="sport-catalog-chip" href="/collections/volleyball/" data-sport-category="volleyball"><span aria-hidden="true">🏐</span><span>バレーボール</span></a></nav>
- <div class="sport-catalog-selection"><h3 id="sport-category-heading" data-sport-title="" tabindex="-1">サッカー</h3><a class="sport-catalog-collection" data-sport-collection="" href="http://127.0.0.1:3002/collections/football/">このカテゴリーをすべて見る →</a></div>
- <div class="sport-catalog-products" data-sport-products="" role="group" aria-labelledby="sport-category-heading"><article class="sport-catalog-card" data-product-id="teamspirit-jp32">
- <a class="sport-catalog-item" href="/products/teamspirit-jp32/"><span class="product-card-photos"><img src="/uploads/football-studio/teamspirit-jp32.webp" width="400" height="500" loading="lazy" decoding="async" alt=""><img class="product-card-photo-hover" src="/uploads/teamspirit-jp-products/teamspirit-jp-new32.webp" width="400" height="500" loading="lazy" decoding="async" alt=""></span><span class="sport-catalog-name">サクラピンク・サイバーライン</span><span class="sport-catalog-code">TEAMSPIRIT-JP32</span><span class="sport-catalog-price"><del>¥9,600</del>¥4,800</span></a>
- <a class="sport-catalog-order" href="/products/teamspirit-jp32/" aria-label="注文・無料サンプル − TEAMSPIRIT サッカーユニフォーム 32 [サクラピンク・サイバーライン]">注文・無料サンプル</a>
- </article><article class="sport-catalog-card" data-product-id="teamspirit-jp33">
- <a class="sport-catalog-item" href="/products/teamspirit-jp33/"><span class="product-card-photos"><img src="/uploads/football-studio/teamspirit-jp33.webp" width="400" height="500" loading="lazy" decoding="async" alt=""><img class="product-card-photo-hover" src="/uploads/teamspirit-jp-products/teamspirit-jp-new33.webp" width="400" height="500" loading="lazy" decoding="async" alt=""></span><span class="sport-catalog-name">アメジスト・ジオストライプ</span><span class="sport-catalog-code">TEAMSPIRIT-JP33</span><span class="sport-catalog-price"><del>¥9,600</del>¥4,800</span></a>
- <a class="sport-catalog-order" href="/products/teamspirit-jp33/" aria-label="注文・無料サンプル − TEAMSPIRIT サッカーユニフォーム 33 [アメジスト・ジオストライプ]">注文・無料サンプル</a>
- </article><article class="sport-catalog-card" data-product-id="teamspirit-jp34">
- <a class="sport-catalog-item" href="/products/teamspirit-jp34/"><span class="product-card-photos"><img src="/uploads/football-studio/teamspirit-jp34.webp" width="400" height="500" loading="lazy" decoding="async" alt=""><img class="product-card-photo-hover" src="/uploads/teamspirit-jp-products/teamspirit-jp-new34.webp" width="400" height="500" loading="lazy" decoding="async" alt=""></span><span class="sport-catalog-name">アイスミント・クリスタル</span><span class="sport-catalog-code">TEAMSPIRIT-JP34</span><span class="sport-catalog-price"><del>¥9,600</del>¥4,800</span></a>
- <a class="sport-catalog-order" href="/products/teamspirit-jp34/" aria-label="注文・無料サンプル − TEAMSPIRIT サッカーユニフォーム 34 [アイスミント・クリスタル]">注文・無料サンプル</a>
- </article><article class="sport-catalog-card" data-product-id="teamspirit-jp35">
- <a class="sport-catalog-item" href="/products/teamspirit-jp35/"><span class="product-card-photos"><img src="/uploads/football-studio/teamspirit-jp35.webp" width="400" height="500" loading="lazy" decoding="async" alt=""><img class="product-card-photo-hover" src="/uploads/teamspirit-jp-products/teamspirit-jp-new35.webp" width="400" height="500" loading="lazy" decoding="async" alt=""></span><span class="sport-catalog-name">プラチナホワイト・ミニマル</span><span class="sport-catalog-code">TEAMSPIRIT-JP35</span><span class="sport-catalog-price"><del>¥9,600</del>¥4,800</span></a>
- <a class="sport-catalog-order" href="/products/teamspirit-jp35/" aria-label="注文・無料サンプル − TEAMSPIRIT サッカーユニフォーム 35 [プラチナホワイト・ミニマル]">注文・無料サンプル</a>
- </article><article class="sport-catalog-card" data-product-id="teamspirit-jp36">
- <a class="sport-catalog-item" href="/products/teamspirit-jp36/"><span class="product-card-photos"><img src="/uploads/football-studio/teamspirit-jp36.webp" width="400" height="500" loading="lazy" decoding="async" alt=""><img class="product-card-photo-hover" src="/uploads/teamspirit-jp-products/teamspirit-jp-new36.webp" width="400" height="500" loading="lazy" decoding="async" alt=""></span><span class="sport-catalog-name">ボタニカルグリーン・バイタル</span><span class="sport-catalog-code">TEAMSPIRIT-JP36</span><span class="sport-catalog-price"><del>¥9,600</del>¥4,800</span></a>
- <a class="sport-catalog-order" href="/products/teamspirit-jp36/" aria-label="注文・無料サンプル − TEAMSPIRIT サッカーユニフォーム 36 [ボタニカルグリーン・バイタル]">注文・無料サンプル</a>
- </article><article class="sport-catalog-card" data-product-id="teamspirit-jp37">
- <a class="sport-catalog-item" href="/products/teamspirit-jp37/"><span class="product-card-photos"><img src="/uploads/football-studio/teamspirit-jp37.webp" width="400" height="500" loading="lazy" decoding="async" alt=""><img class="product-card-photo-hover" src="/uploads/teamspirit-jp-products/teamspirit-jp-new37.webp" width="400" height="500" loading="lazy" decoding="async" alt=""></span><span class="sport-catalog-name">スカイシアン・ストリーム</span><span class="sport-catalog-code">TEAMSPIRIT-JP37</span><span class="sport-catalog-price"><del>¥9,600</del>¥4,800</span></a>
- <a class="sport-catalog-order" href="/products/teamspirit-jp37/" aria-label="注文・無料サンプル − TEAMSPIRIT サッカーユニフォーム 37 [スカイシアン・ストリーム]">注文・無料サンプル</a>
- </article><article class="sport-catalog-card" data-product-id="teamspirit-jp38">
- <a class="sport-catalog-item" href="/products/teamspirit-jp38/"><span class="product-card-photos"><img src="/uploads/football-studio/teamspirit-jp38.webp" width="400" height="500" loading="lazy" decoding="async" alt=""><img class="product-card-photo-hover" src="/uploads/teamspirit-jp-products/teamspirit-jp-new38.webp" width="400" height="500" loading="lazy" decoding="async" alt=""></span><span class="sport-catalog-name">グラファイト・ピンドット</span><span class="sport-catalog-code">TEAMSPIRIT-JP38</span><span class="sport-catalog-price"><del>¥9,600</del>¥4,800</span></a>
- <a class="sport-catalog-order" href="/products/teamspirit-jp38/" aria-label="注文・無料サンプル − TEAMSPIRIT サッカーユニフォーム 38 [グラファイト・ピンドット]">注文・無料サンプル</a>
- </article><article class="sport-catalog-card" data-product-id="teamspirit-jp39">
- <a class="sport-catalog-item" href="/products/teamspirit-jp39/"><span class="product-card-photos"><img src="/uploads/football-studio/teamspirit-jp39.webp" width="400" height="500" loading="lazy" decoding="async" alt=""><img class="product-card-photo-hover" src="/uploads/teamspirit-jp-products/teamspirit-jp-new39.webp" width="400" height="500" loading="lazy" decoding="async" alt=""></span><span class="sport-catalog-name">オニキスブラック・シェード</span><span class="sport-catalog-code">TEAMSPIRIT-JP39</span><span class="sport-catalog-price"><del>¥9,600</del>¥4,800</span></a>
- <a class="sport-catalog-order" href="/products/teamspirit-jp39/" aria-label="注文・無料サンプル − TEAMSPIRIT サッカーユニフォーム 39 [オニキスブラック・シェード]">注文・無料サンプル</a>
- </article></div>
- <p class="sport-catalog-empty" data-sport-empty="" role="status" hidden="">商品情報は現在更新中です。</p>
- <div class="sport-catalog-controls" data-sport-controls="" aria-label="商品一覧のページ操作">
- <button type="button" data-sport-prev="" disabled="">前へ</button><span data-sport-count="" aria-live="polite">1 / 6</span><button type="button" data-sport-next="">次へ</button>
- </div></section></main>
+<main class="home-page"><section class="wrap hero"><div class="hero-slide"><img class="hero-lcp-image" src="/uploads/739214774_1335746998722150_6196338363924074729_n-1.webp" alt="" width="1200" height="630" fetchpriority="high" decoding="async"><div class="hero-copy"><span class="hero-kicker" lang="en">CUSTOM TEAMWEAR</span><h1>チームの一着を、<br>オーダーメイドで<span>。</span></h1><p>デザイン・ロゴ・背番号のご相談からご注文まで<br>LINEまたはInstagramでお気軽にお問い合わせください。</p><div class="hero-actions"><a class="hero-action line" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener"><span class="talk-mini">LINE</span> LINEで相談</a><a class="hero-action outline storefront-hero-catalog" href="#sport-catalog">ユニフォームを見る</a></div></div></div><div class="dots" role="group" aria-label="メインビジュアル"><span class="hero-number" aria-hidden="true">01</span><button class="hero-dot active" aria-label="写真 1" onclick="showHeroSlide(0)"></button><button class="hero-dot " aria-label="写真 2" onclick="showHeroSlide(1)"></button><button class="hero-dot " aria-label="写真 3" onclick="showHeroSlide(2)"></button><button class="hero-pause" type="button" onclick="toggleHeroPlayback(this)" aria-label="自動再生を停止" hidden></button></div></section><section class="benefits-strip" aria-label="TEAMSPIRIT-JPの特徴"><p class="visually-hidden">サッカーユニフォームや団体チームウェアを、ご希望のデザインでオーダーメイド制作します。 デザイン・カラー・フォントのご相談からご注文まで、LINEまたはInstagramでお気軽にお問い合わせください。</p><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8 8 12 3 24l8 4 3-6v18h20V22l3 6 8-4-5-12-8-4c-2 4-14 4-16 0Z"></path><path d="M18 8c1 5 11 5 12 0M14 20v20M34 20v20"></path></svg></span><div class="benefit-copy"><strong>専門メーカー</strong><p>スポーツ用品カスタムのプロフェッショナル</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 5h25v35H9z"></path><path d="M15 13h13M15 20h13M15 27h8M29 33l4 4 8-10"></path></svg></span><div class="benefit-copy"><strong>ご注文は1枚から</strong><p>99%以上の商品を1枚からご注文いただけます</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24 24 5h15l4 4v15L24 43Z"></path><circle cx="34" cy="14" r="3"></circle><path d="m17 30 13-13M19 19h.1M29 30h.1"></path></svg></span><div class="benefit-copy"><strong>業界最安値</strong><p>最高品質の商品を適正価格でご提供します</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 13h27v22H3zM30 21h8l7 8v6H30z"></path><path d="M8 19h13M5 24h13M2 29h13"></path><circle cx="13" cy="37" r="4"></circle><circle cx="38" cy="37" r="4"></circle></svg></span><div class="benefit-copy"><strong>最短納期</strong><p>業界最速クラスの製造スピード</p></div></article></section>
+<section class="home-catalog" id="sport-catalog" aria-labelledby="sport-catalog-heading">
+  <div class="home-inner home-catalog-head">
+    <div class="home-collection-head">
+      <h2 id="sport-catalog-heading">競技別ユニフォーム</h2>
+      <a class="home-text-link" href="/collections/all-products/">全商品一覧 <span aria-hidden="true">↗</span></a>
+    </div>
+    <nav class="home-collection-nav" aria-label="競技別商品カテゴリーと製作実績"><a href="#home-collection-football">サッカー</a><a href="#home-collection-basketball">バスケットボール</a><a href="#home-collection-badminton">バドミントン</a><a href="#home-collection-pickleball">ピックルボール</a><a href="#home-collection-kids">キッズ</a><a href="#home-collection-halfzip">ハーフジップ</a><a href="#home-collection-volleyball">バレーボール</a><a href="#home-collection-sports-windbreaker">スポーツウィンドブレーカー</a><a href="#home-collection-golf">ゴルフウェア</a><a href="#store-showroom">製作実績</a></nav>
+  </div>
+  <section class="home-collection" id="home-collection-football" aria-labelledby="home-title-football">
+  <div class="home-inner">
+    <div class="home-collection-head">
+      <h3 id="home-title-football" tabindex="-1">サッカー</h3>
+      <a class="home-text-link" href="/collections/football/" aria-label="サッカーの商品をすべて見る">すべて見る <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="home-product-grid"><article class="home-product" data-product-id="teamspirit-jp32">
+  <a class="home-product-link" href="/products/teamspirit-jp32/">
+    <span class="home-product-media"><img src="/uploads/football-studio/teamspirit-jp32.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT サッカーユニフォーム 32 [サクラピンク・サイバーライン]"></span>
+    <span class="home-product-code">TEAMSPIRIT-JP32</span>
+    <span class="home-product-name">サクラピンク・サイバーライン</span>
+    <span class="home-product-price"><del>¥9,600</del>¥4,800</span>
+  </a>
+  <a class="home-product-order" href="/products/teamspirit-jp32/" aria-label="注文・無料サンプル − TEAMSPIRIT サッカーユニフォーム 32 [サクラピンク・サイバーライン]">注文・無料サンプル</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-jp33">
+  <a class="home-product-link" href="/products/teamspirit-jp33/">
+    <span class="home-product-media"><img src="/uploads/football-studio/teamspirit-jp33.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT サッカーユニフォーム 33 [アメジスト・ジオストライプ]"></span>
+    <span class="home-product-code">TEAMSPIRIT-JP33</span>
+    <span class="home-product-name">アメジスト・ジオストライプ</span>
+    <span class="home-product-price"><del>¥9,600</del>¥4,800</span>
+  </a>
+  <a class="home-product-order" href="/products/teamspirit-jp33/" aria-label="注文・無料サンプル − TEAMSPIRIT サッカーユニフォーム 33 [アメジスト・ジオストライプ]">注文・無料サンプル</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-jp34">
+  <a class="home-product-link" href="/products/teamspirit-jp34/">
+    <span class="home-product-media"><img src="/uploads/football-studio/teamspirit-jp34.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT サッカーユニフォーム 34 [アイスミント・クリスタル]"></span>
+    <span class="home-product-code">TEAMSPIRIT-JP34</span>
+    <span class="home-product-name">アイスミント・クリスタル</span>
+    <span class="home-product-price"><del>¥9,600</del>¥4,800</span>
+  </a>
+  <a class="home-product-order" href="/products/teamspirit-jp34/" aria-label="注文・無料サンプル − TEAMSPIRIT サッカーユニフォーム 34 [アイスミント・クリスタル]">注文・無料サンプル</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-jp35">
+  <a class="home-product-link" href="/products/teamspirit-jp35/">
+    <span class="home-product-media"><img src="/uploads/football-studio/teamspirit-jp35.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT サッカーユニフォーム 35 [プラチナホワイト・ミニマル]"></span>
+    <span class="home-product-code">TEAMSPIRIT-JP35</span>
+    <span class="home-product-name">プラチナホワイト・ミニマル</span>
+    <span class="home-product-price"><del>¥9,600</del>¥4,800</span>
+  </a>
+  <a class="home-product-order" href="/products/teamspirit-jp35/" aria-label="注文・無料サンプル − TEAMSPIRIT サッカーユニフォーム 35 [プラチナホワイト・ミニマル]">注文・無料サンプル</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-jp36">
+  <a class="home-product-link" href="/products/teamspirit-jp36/">
+    <span class="home-product-media"><img src="/uploads/football-studio/teamspirit-jp36.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT サッカーユニフォーム 36 [ボタニカルグリーン・バイタル]"></span>
+    <span class="home-product-code">TEAMSPIRIT-JP36</span>
+    <span class="home-product-name">ボタニカルグリーン・バイタル</span>
+    <span class="home-product-price"><del>¥9,600</del>¥4,800</span>
+  </a>
+  <a class="home-product-order" href="/products/teamspirit-jp36/" aria-label="注文・無料サンプル − TEAMSPIRIT サッカーユニフォーム 36 [ボタニカルグリーン・バイタル]">注文・無料サンプル</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-jp37">
+  <a class="home-product-link" href="/products/teamspirit-jp37/">
+    <span class="home-product-media"><img src="/uploads/football-studio/teamspirit-jp37.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT サッカーユニフォーム 37 [スカイシアン・ストリーム]"></span>
+    <span class="home-product-code">TEAMSPIRIT-JP37</span>
+    <span class="home-product-name">スカイシアン・ストリーム</span>
+    <span class="home-product-price"><del>¥9,600</del>¥4,800</span>
+  </a>
+  <a class="home-product-order" href="/products/teamspirit-jp37/" aria-label="注文・無料サンプル − TEAMSPIRIT サッカーユニフォーム 37 [スカイシアン・ストリーム]">注文・無料サンプル</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-jp38">
+  <a class="home-product-link" href="/products/teamspirit-jp38/">
+    <span class="home-product-media"><img src="/uploads/football-studio/teamspirit-jp38.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT サッカーユニフォーム 38 [グラファイト・ピンドット]"></span>
+    <span class="home-product-code">TEAMSPIRIT-JP38</span>
+    <span class="home-product-name">グラファイト・ピンドット</span>
+    <span class="home-product-price"><del>¥9,600</del>¥4,800</span>
+  </a>
+  <a class="home-product-order" href="/products/teamspirit-jp38/" aria-label="注文・無料サンプル − TEAMSPIRIT サッカーユニフォーム 38 [グラファイト・ピンドット]">注文・無料サンプル</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-jp39">
+  <a class="home-product-link" href="/products/teamspirit-jp39/">
+    <span class="home-product-media"><img src="/uploads/football-studio/teamspirit-jp39.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT サッカーユニフォーム 39 [オニキスブラック・シェード]"></span>
+    <span class="home-product-code">TEAMSPIRIT-JP39</span>
+    <span class="home-product-name">オニキスブラック・シェード</span>
+    <span class="home-product-price"><del>¥9,600</del>¥4,800</span>
+  </a>
+  <a class="home-product-order" href="/products/teamspirit-jp39/" aria-label="注文・無料サンプル − TEAMSPIRIT サッカーユニフォーム 39 [オニキスブラック・シェード]">注文・無料サンプル</a>
+</article></div>
+  </div>
+</section>
+<section class="home-collection" id="home-collection-basketball" aria-labelledby="home-title-basketball">
+  <div class="home-inner">
+    <div class="home-collection-head">
+      <h3 id="home-title-basketball" tabindex="-1">バスケットボール</h3>
+      <a class="home-text-link" href="/collections/basketball/" aria-label="バスケットボールの商品をすべて見る">すべて見る <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="home-product-grid"><article class="home-product" data-product-id="teamspirit-bb-01-marine-blue">
+  <a class="home-product-link" href="/products/teamspirit-bb-01-marine-blue/">
+    <span class="home-product-media"><img src="/uploads/multisport/teamspirit-bb-01-marine-blue.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT バスケットボールユニフォーム 01［マリンブルー］"></span>
+    <span class="home-product-code">TEAMSPIRIT-BB-01-MARINE-BLUE</span>
+    <span class="home-product-name">マリンブルー</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT バスケットボールユニフォーム 01［マリンブルー］">LINEで見積もりを依頼</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-bb-02-platinum-geo">
+  <a class="home-product-link" href="/products/teamspirit-bb-02-platinum-geo/">
+    <span class="home-product-media"><img src="/uploads/multisport/teamspirit-bb-02-platinum-geo.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT バスケットボールユニフォーム 02［プラチナ・ジオ］"></span>
+    <span class="home-product-code">TEAMSPIRIT-BB-02-PLATINUM-GEO</span>
+    <span class="home-product-name">プラチナ・ジオ</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT バスケットボールユニフォーム 02［プラチナ・ジオ］">LINEで見積もりを依頼</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-bb-03-sakura-circuit">
+  <a class="home-product-link" href="/products/teamspirit-bb-03-sakura-circuit/">
+    <span class="home-product-media"><img src="/uploads/multisport/teamspirit-bb-03-sakura-circuit.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT バスケットボールユニフォーム 03［サクラ・サーキット］"></span>
+    <span class="home-product-code">TEAMSPIRIT-BB-03-SAKURA-CIRCUIT</span>
+    <span class="home-product-name">サクラ・サーキット</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT バスケットボールユニフォーム 03［サクラ・サーキット］">LINEで見積もりを依頼</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-bb-04-twilight-diagonal">
+  <a class="home-product-link" href="/products/teamspirit-bb-04-twilight-diagonal/">
+    <span class="home-product-media"><img src="/uploads/multisport/teamspirit-bb-04-twilight-diagonal.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT バスケットボールユニフォーム 04［トワイライト・ダイアゴナル］"></span>
+    <span class="home-product-code">TEAMSPIRIT-BB-04-TWILIGHT-DIAGONAL</span>
+    <span class="home-product-name">トワイライト・ダイアゴナル</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT バスケットボールユニフォーム 04［トワイライト・ダイアゴナル］">LINEで見積もりを依頼</a>
+</article></div>
+  </div>
+</section>
+<section class="home-collection" id="home-collection-badminton" aria-labelledby="home-title-badminton">
+  <div class="home-inner">
+    <div class="home-collection-head">
+      <h3 id="home-title-badminton" tabindex="-1">バドミントン</h3>
+      <a class="home-text-link" href="/collections/badminton/" aria-label="バドミントンの商品をすべて見る">すべて見る <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="home-product-grid"><article class="home-product" data-product-id="teamspirit-bd-01-cream-court">
+  <a class="home-product-link" href="/products/teamspirit-bd-01-cream-court/">
+    <span class="home-product-media"><img src="/uploads/multisport/teamspirit-bd-01-cream-court-style.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT バドミントンウェア 01［クリーム・コート］"></span>
+    <span class="home-product-code">TEAMSPIRIT-BD-01-CREAM-COURT</span>
+    <span class="home-product-name">クリーム・コート</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT バドミントンウェア 01［クリーム・コート］">LINEで見積もりを依頼</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-bd-02-crimson-rally">
+  <a class="home-product-link" href="/products/teamspirit-bd-02-crimson-rally/">
+    <span class="home-product-media"><img src="/uploads/multisport/teamspirit-bd-02-crimson-rally-style.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT バドミントンウェア 02［クリムゾン・ラリー］"></span>
+    <span class="home-product-code">TEAMSPIRIT-BD-02-CRIMSON-RALLY</span>
+    <span class="home-product-name">クリムゾン・ラリー</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT バドミントンウェア 02［クリムゾン・ラリー］">LINEで見積もりを依頼</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-bd-03-orange-crosscourt">
+  <a class="home-product-link" href="/products/teamspirit-bd-03-orange-crosscourt/">
+    <span class="home-product-media"><img src="/uploads/multisport/teamspirit-bd-03-orange-crosscourt-style.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT バドミントンウェア 03［オレンジ・クロスコート］"></span>
+    <span class="home-product-code">TEAMSPIRIT-BD-03-ORANGE-CROSSCOURT</span>
+    <span class="home-product-name">オレンジ・クロスコート</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT バドミントンウェア 03［オレンジ・クロスコート］">LINEで見積もりを依頼</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-bd-04-ivory-sprint">
+  <a class="home-product-link" href="/products/teamspirit-bd-04-ivory-sprint/">
+    <span class="home-product-media"><img src="/uploads/multisport/teamspirit-bd-04-ivory-sprint-style.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT バドミントンウェア 04［アイボリー・スプリント］"></span>
+    <span class="home-product-code">TEAMSPIRIT-BD-04-IVORY-SPRINT</span>
+    <span class="home-product-name">アイボリー・スプリント</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT バドミントンウェア 04［アイボリー・スプリント］">LINEで見積もりを依頼</a>
+</article></div>
+  </div>
+</section>
+<section class="home-collection" id="home-collection-pickleball" aria-labelledby="home-title-pickleball">
+  <div class="home-inner">
+    <div class="home-collection-head">
+      <h3 id="home-title-pickleball" tabindex="-1">ピックルボール</h3>
+      <a class="home-text-link" href="/collections/pickleball/" aria-label="ピックルボールの商品をすべて見る">すべて見る <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="home-product-grid"><article class="home-product" data-product-id="teamspirit-pb-01-sakura-floral">
+  <a class="home-product-link" href="/products/teamspirit-pb-01-sakura-floral/">
+    <span class="home-product-media"><img src="/uploads/kit-posters/teamspirit-pb-01-sakura-floral.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT ピックルボールウェア 01［サクラ・フローラル］"></span>
+    <span class="home-product-code">TEAMSPIRIT-PB-01-SAKURA-FLORAL</span>
+    <span class="home-product-name">サクラ・フローラル</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT ピックルボールウェア 01［サクラ・フローラル］">LINEで見積もりを依頼</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-pb-02-violet-ombre">
+  <a class="home-product-link" href="/products/teamspirit-pb-02-violet-ombre/">
+    <span class="home-product-media"><img src="/uploads/kit-posters/teamspirit-pb-02-violet-ombre.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT ピックルボールウェア 02［バイオレット・オンブレ］"></span>
+    <span class="home-product-code">TEAMSPIRIT-PB-02-VIOLET-OMBRE</span>
+    <span class="home-product-name">バイオレット・オンブレ</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT ピックルボールウェア 02［バイオレット・オンブレ］">LINEで見積もりを依頼</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-pb-03-ivory-blossom">
+  <a class="home-product-link" href="/products/teamspirit-pb-03-ivory-blossom/">
+    <span class="home-product-media"><img src="/uploads/kit-posters/teamspirit-pb-03-ivory-blossom.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT ピックルボールウェア 03［アイボリー・ブロッサム］"></span>
+    <span class="home-product-code">TEAMSPIRIT-PB-03-IVORY-BLOSSOM</span>
+    <span class="home-product-name">アイボリー・ブロッサム</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT ピックルボールウェア 03［アイボリー・ブロッサム］">LINEで見積もりを依頼</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-pb-04-mint-zigzag">
+  <a class="home-product-link" href="/products/teamspirit-pb-04-mint-zigzag/">
+    <span class="home-product-media"><img src="/uploads/kit-posters/teamspirit-pb-04-mint-zigzag.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT ピックルボールウェア 04［ミント・ジグザグ］"></span>
+    <span class="home-product-code">TEAMSPIRIT-PB-04-MINT-ZIGZAG</span>
+    <span class="home-product-name">ミント・ジグザグ</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT ピックルボールウェア 04［ミント・ジグザグ］">LINEで見積もりを依頼</a>
+</article></div>
+  </div>
+</section>
+<section class="home-collection" id="home-collection-kids" aria-labelledby="home-title-kids">
+  <div class="home-inner">
+    <div class="home-collection-head">
+      <h3 id="home-title-kids" tabindex="-1">キッズ</h3>
+      <a class="home-text-link" href="/collections/kids/" aria-label="キッズの商品をすべて見る">すべて見る <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="home-product-grid"><article class="home-product" data-product-id="teamspirit-jr-01-aqua-pastel">
+  <a class="home-product-link" href="/products/teamspirit-jr-01-aqua-pastel/">
+    <span class="home-product-media"><img src="/uploads/multisport/teamspirit-jr-01-aqua-pastel-style.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT キッズユニフォーム 01［アクア・パステル］"></span>
+    <span class="home-product-code">TEAMSPIRIT-JR-01-AQUA-PASTEL</span>
+    <span class="home-product-name">アクア・パステル</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT キッズユニフォーム 01［アクア・パステル］">LINEで見積もりを依頼</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-jr-02-white-navy-circuit">
+  <a class="home-product-link" href="/products/teamspirit-jr-02-white-navy-circuit/">
+    <span class="home-product-media"><img src="/uploads/multisport/teamspirit-jr-02-white-navy-circuit-style.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT キッズユニフォーム 02［ホワイト＆ネイビー・サーキット］"></span>
+    <span class="home-product-code">TEAMSPIRIT-JR-02-WHITE-NAVY-CIRCUIT</span>
+    <span class="home-product-name">ホワイト＆ネイビー・サーキット</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT キッズユニフォーム 02［ホワイト＆ネイビー・サーキット］">LINEで見積もりを依頼</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-jr-03-lime-diagonal">
+  <a class="home-product-link" href="/products/teamspirit-jr-03-lime-diagonal/">
+    <span class="home-product-media"><img src="/uploads/multisport/teamspirit-jr-03-lime-diagonal-style.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT キッズユニフォーム 03［ライム・ダイアゴナル］"></span>
+    <span class="home-product-code">TEAMSPIRIT-JR-03-LIME-DIAGONAL</span>
+    <span class="home-product-name">ライム・ダイアゴナル</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT キッズユニフォーム 03［ライム・ダイアゴナル］">LINEで見積もりを依頼</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-jr-04-berry-ombre">
+  <a class="home-product-link" href="/products/teamspirit-jr-04-berry-ombre/">
+    <span class="home-product-media"><img src="/uploads/multisport/teamspirit-jr-04-berry-ombre-style.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT キッズユニフォーム 04［ベリー・オンブレ］"></span>
+    <span class="home-product-code">TEAMSPIRIT-JR-04-BERRY-OMBRE</span>
+    <span class="home-product-name">ベリー・オンブレ</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT キッズユニフォーム 04［ベリー・オンブレ］">LINEで見積もりを依頼</a>
+</article></div>
+  </div>
+</section>
+<section class="home-collection" id="home-collection-halfzip" aria-labelledby="home-title-halfzip">
+  <div class="home-inner">
+    <div class="home-collection-head">
+      <h3 id="home-title-halfzip" tabindex="-1">ハーフジップ</h3>
+      <a class="home-text-link" href="/collections/halfzip/" aria-label="ハーフジップの商品をすべて見る">すべて見る <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="home-product-grid"><article class="home-product" data-product-id="teamspirit-jp27">
+  <a class="home-product-link" href="/products/teamspirit-jp27/">
+    <span class="home-product-media"><img src="/uploads/kit-posters/teamspirit-jp27.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT ジップ付きチームウェア［インディゴ・プロ］"></span>
+    <span class="home-product-code">TEAMSPIRIT-JP27</span>
+    <span class="home-product-name">インディゴ・プロ</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT ジップ付きチームウェア［インディゴ・プロ］">LINEで見積もりを依頼</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-jp28">
+  <a class="home-product-link" href="/products/teamspirit-jp28/">
+    <span class="home-product-media"><img src="/uploads/kit-posters/teamspirit-jp28.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT ジップ付きチームウェア［スカーレット・トレーニング］"></span>
+    <span class="home-product-code">TEAMSPIRIT-JP28</span>
+    <span class="home-product-name">スカーレット・トレーニング</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT ジップ付きチームウェア［スカーレット・トレーニング］">LINEで見積もりを依頼</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-jp29">
+  <a class="home-product-link" href="/products/teamspirit-jp29/">
+    <span class="home-product-media"><img src="/uploads/kit-posters/teamspirit-jp29.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT ジップ付きチームウェア［マリンブルー・アスリート］"></span>
+    <span class="home-product-code">TEAMSPIRIT-JP29</span>
+    <span class="home-product-name">マリンブルー・アスリート</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT ジップ付きチームウェア［マリンブルー・アスリート］">LINEで見積もりを依頼</a>
+</article>
+      <article class="home-product" data-product-id="teamspirit-jp30">
+  <a class="home-product-link" href="/products/teamspirit-jp30/">
+    <span class="home-product-media"><img src="/uploads/kit-posters/teamspirit-jp30.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT ジップ付きチームウェア［トリコロール・フュージョン］"></span>
+    <span class="home-product-code">TEAMSPIRIT-JP30</span>
+    <span class="home-product-name">トリコロール・フュージョン</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  <a class="home-product-order" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener" aria-label="LINEで見積もりを依頼 − TEAMSPIRIT ジップ付きチームウェア［トリコロール・フュージョン］">LINEで見積もりを依頼</a>
+</article></div>
+  </div>
+</section>
+<section class="home-collection" id="home-collection-volleyball" aria-labelledby="home-title-volleyball">
+  <div class="home-inner">
+    <div class="home-collection-head">
+      <h3 id="home-title-volleyball" tabindex="-1">バレーボール</h3>
+      <a class="home-text-link" href="/collections/volleyball/" aria-label="バレーボールの商品をすべて見る">すべて見る <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="home-product-grid"><article class="home-product" data-product-id="volleyball-aurora">
+  <a class="home-product-link" href="/products/volleyball-aurora/">
+    <span class="home-product-media"><img src="/uploads/volleyball/aurora-player-front-back.jpg" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT レディース バレーボールユニフォーム [AURORA]"></span>
+    <span class="home-product-code">VOLLEYBALL-AURORA</span>
+    <span class="home-product-name">AURORA</span>
+    <span class="home-product-price"><del>¥9,600</del>¥4,800</span>
+  </a>
+  <a class="home-product-order" href="/products/volleyball-aurora/" aria-label="注文・無料サンプル − TEAMSPIRIT レディース バレーボールユニフォーム [AURORA]">注文・無料サンプル</a>
+</article>
+      <article class="home-product" data-product-id="volleyball-tidal">
+  <a class="home-product-link" href="/products/volleyball-tidal/">
+    <span class="home-product-media"><img src="/uploads/volleyball/tidal-player-front-back.jpg" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT レディース バレーボールユニフォーム [TIDAL]"></span>
+    <span class="home-product-code">VOLLEYBALL-TIDAL</span>
+    <span class="home-product-name">TIDAL</span>
+    <span class="home-product-price"><del>¥9,600</del>¥4,800</span>
+  </a>
+  <a class="home-product-order" href="/products/volleyball-tidal/" aria-label="注文・無料サンプル − TEAMSPIRIT レディース バレーボールユニフォーム [TIDAL]">注文・無料サンプル</a>
+</article>
+      <article class="home-product" data-product-id="volleyball-volt">
+  <a class="home-product-link" href="/products/volleyball-volt/">
+    <span class="home-product-media"><img src="/uploads/volleyball/volt-player-front-back.jpg" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT レディース バレーボールユニフォーム [VOLT]"></span>
+    <span class="home-product-code">VOLLEYBALL-VOLT</span>
+    <span class="home-product-name">VOLT</span>
+    <span class="home-product-price"><del>¥9,600</del>¥4,800</span>
+  </a>
+  <a class="home-product-order" href="/products/volleyball-volt/" aria-label="注文・無料サンプル − TEAMSPIRIT レディース バレーボールユニフォーム [VOLT]">注文・無料サンプル</a>
+</article>
+      <article class="home-product" data-product-id="volleyball-coral">
+  <a class="home-product-link" href="/products/volleyball-coral/">
+    <span class="home-product-media"><img src="/uploads/volleyball/coral-player-front-back.jpg" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT レディース バレーボールユニフォーム [CORAL]"></span>
+    <span class="home-product-code">VOLLEYBALL-CORAL</span>
+    <span class="home-product-name">CORAL</span>
+    <span class="home-product-price"><del>¥9,600</del>¥4,800</span>
+  </a>
+  <a class="home-product-order" href="/products/volleyball-coral/" aria-label="注文・無料サンプル − TEAMSPIRIT レディース バレーボールユニフォーム [CORAL]">注文・無料サンプル</a>
+</article></div>
+  </div>
+</section>
+<section class="home-collection" id="home-collection-sports-windbreaker" aria-labelledby="home-title-sports-windbreaker">
+  <div class="home-inner">
+    <div class="home-collection-head">
+      <h3 id="home-title-sports-windbreaker" tabindex="-1">スポーツウィンドブレーカー</h3>
+      <a class="home-text-link" href="/collections/sports-windbreaker/" aria-label="スポーツウィンドブレーカーの商品をすべて見る">すべて見る <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="home-product-grid"><article class="home-product" data-product-id="teamspirit-w01">
+  <a class="home-product-link" href="/products/teamspirit-w01/">
+    <span class="home-product-media"><img src="/uploads/apparel/teamspirit-w01/01.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT 長袖ウィンドブレーカー［ノースライン］"></span>
+    <span class="home-product-code">TEAMSPIRIT-W01</span>
+    <span class="home-product-name">ノースライン</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  
+</article>
+      <article class="home-product" data-product-id="teamspirit-w02">
+  <a class="home-product-link" href="/products/teamspirit-w02/">
+    <span class="home-product-media"><img src="/uploads/apparel/teamspirit-w02/01.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT 長袖ウィンドブレーカー［エアシフト］"></span>
+    <span class="home-product-code">TEAMSPIRIT-W02</span>
+    <span class="home-product-name">エアシフト</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  
+</article>
+      <article class="home-product" data-product-id="teamspirit-w03">
+  <a class="home-product-link" href="/products/teamspirit-w03/">
+    <span class="home-product-media"><img src="/uploads/apparel/teamspirit-w03/01.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT 長袖ウィンドブレーカー［リッジシェル］"></span>
+    <span class="home-product-code">TEAMSPIRIT-W03</span>
+    <span class="home-product-name">リッジシェル</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  
+</article>
+      <article class="home-product" data-product-id="teamspirit-w04">
+  <a class="home-product-link" href="/products/teamspirit-w04/">
+    <span class="home-product-media"><img src="/uploads/apparel/teamspirit-w04/01.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT 長袖ウィンドブレーカー［ダブルトラック］"></span>
+    <span class="home-product-code">TEAMSPIRIT-W04</span>
+    <span class="home-product-name">ダブルトラック</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  
+</article></div>
+  </div>
+</section>
+<section class="home-collection" id="home-collection-golf" aria-labelledby="home-title-golf">
+  <div class="home-inner">
+    <div class="home-collection-head">
+      <h3 id="home-title-golf" tabindex="-1">ゴルフウェア</h3>
+      <a class="home-text-link" href="/collections/golf/" aria-label="ゴルフウェアの商品をすべて見る">すべて見る <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="home-product-grid"><article class="home-product" data-product-id="teamspirit-g01">
+  <a class="home-product-link" href="/products/teamspirit-g01/">
+    <span class="home-product-media"><img src="/uploads/apparel/teamspirit-g01/01.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT ゴルフベスト［フェアウェイ］"></span>
+    <span class="home-product-code">TEAMSPIRIT-G01</span>
+    <span class="home-product-name">フェアウェイ</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  
+</article>
+      <article class="home-product" data-product-id="teamspirit-g02">
+  <a class="home-product-link" href="/products/teamspirit-g02/">
+    <span class="home-product-media"><img src="/uploads/apparel/teamspirit-g02/01.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT ゴルフベスト［リンクス］"></span>
+    <span class="home-product-code">TEAMSPIRIT-G02</span>
+    <span class="home-product-name">リンクス</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  
+</article>
+      <article class="home-product" data-product-id="teamspirit-g03">
+  <a class="home-product-link" href="/products/teamspirit-g03/">
+    <span class="home-product-media"><img src="/uploads/apparel/teamspirit-g03/01.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT ゴルフベスト［グリーンライン］"></span>
+    <span class="home-product-code">TEAMSPIRIT-G03</span>
+    <span class="home-product-name">グリーンライン</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  
+</article>
+      <article class="home-product" data-product-id="teamspirit-g04">
+  <a class="home-product-link" href="/products/teamspirit-g04/">
+    <span class="home-product-media"><img src="/uploads/apparel/teamspirit-g04/01.webp" width="400" height="500" loading="lazy" decoding="async" alt="TEAMSPIRIT ゴルフベスト［ティーオフ］"></span>
+    <span class="home-product-code">TEAMSPIRIT-G04</span>
+    <span class="home-product-name">ティーオフ</span>
+    <span class="home-product-price">価格はお問い合わせください</span>
+  </a>
+  
+</article></div>
+  </div>
+</section>
+</section>
+<section class="home-showroom" id="store-showroom" aria-labelledby="home-showroom-title">
+  <div class="home-inner">
+    <div class="home-showroom-head">
+      <div>
+        <span class="home-showroom-kicker" lang="en">TEAMSPIRIT STORE</span>
+        <h2 id="home-showroom-title">実際の製作実績・商品写真</h2>
+        <p>実際に製作したユニフォームの色やプリント、仕上がりをご覧ください。</p>
+      </div>
+      <a class="home-text-link" href="#design-studio">デザイン・ご注文ガイド <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="home-showroom-photos" id="home-showroom-photos">
+      <div class="home-showroom-slide" data-showroom-slide>
+        <img src="/uploads/real-products/real-product-01.jpg" alt="実際の製作実績 01 写真 1" width="800" height="600" loading="lazy" decoding="async">
+        <img src="/uploads/real-products/real-product-02.jpg" alt="実際の製作実績 01 写真 2" width="800" height="600" loading="lazy" decoding="async">
+        <img src="/uploads/real-products/real-product-13.jpg" alt="実際の製作実績 01 写真 3" width="800" height="600" loading="lazy" decoding="async">
+        <img src="/uploads/real-products/real-product-16.jpg" alt="実際の製作実績 01 写真 4" width="800" height="600" loading="lazy" decoding="async">
+      </div>
+    </div>
+    
+  </div>
+</section>
+<section class="home-design home-inner" id="design-studio" aria-labelledby="home-design-title">
+  <div class="home-collection-head"><h2 id="home-design-title">デザイン・ご注文ガイド</h2></div>
+  <div class="shortcuts home-design-grid">
+    <a class="shortcut shortcut-action" href="https://lin.ee/qE1TJJ5"><span class="ico shortcut-icon-1" aria-hidden="true"></span><span>デザイン
+リクエスト</span></a>
+    <a class="shortcut shortcut-action" href="https://lin.ee/qE1TJJ5"><span class="ico shortcut-icon-2" aria-hidden="true"></span><span>見積もり
+お問い合わせ</span></a>
+    <a class="shortcut shortcut-action" href="https://lin.ee/qE1TJJ5"><span class="ico shortcut-icon-3" aria-hidden="true"></span><span>サンプル
+注文する</span></a>
+    <a class="shortcut shortcut-action" href="/test/"><span class="ico shortcut-icon-4" aria-hidden="true"></span><span>デザイン</span></a>
+    <a class="shortcut shortcut-action" href="/pages/custom-uniform-order/"><span class="ico shortcut-icon-5" aria-hidden="true"></span><span>デザイン リクエスト
+方法</span></a>
+    <a class="shortcut shortcut-action" href="/pages/color-font-guide/"><span class="ico shortcut-icon-6" aria-hidden="true"></span><span>カラー&amp;フォント
+ガイド</span></a>
+    <a class="shortcut shortcut-action" href="/pages/order-form-guide/"><span class="ico shortcut-icon-7" aria-hidden="true"></span><span>注文
+作成 方法</span></a>
+    <a class="shortcut shortcut-action" href="/pages/team-custom-faq/"><span class="ico shortcut-icon-8" aria-hidden="true"></span><span>ガイド</span></a>
+  </div>
+</section>
+</main>
 <footer class="footer">
   <div class="footer-wrap wrap foot">
     <div class="foot-main-row">
@@ -10386,7 +10837,6 @@ html body .head,html[data-theme="day"] body .head,html[data-theme="night"] body 
     ]
   }
 };</script>
-<script src="/assets/sport-catalog.js?v=2"></script>
 <script>(async function(){
  document.title="オーダーサッカーユニフォーム・チームウェア | TEAMSPIRIT-jp";
  const $=s=>document.querySelector(s);
@@ -10421,7 +10871,6 @@ html body .head,html[data-theme="day"] body .head,html[data-theme="night"] body 
  function applyNoticeMode(){document.querySelectorAll(".top-track").forEach(track=>{if(!track.firstElementChild){const message=document.createElement("span");message.textContent=track.textContent;const copy=message.cloneNode(true);copy.setAttribute("aria-hidden","true");track.replaceChildren(message,copy)}track.classList.toggle("is-static",data.noticeMotion==="static");track.style.setProperty("--ticker-duration",`${Math.max(5,Math.min(90,Number(data.noticeSpeed)||18))}s`)})}
  let heroTimer=null;
  let heroIndex=0;
- let kitTimer=null;
  let kitIndex=0;
  const productSectionTimers={popular:null,professional:null};
  const productSectionDelays={popular:null,professional:null};
@@ -10486,27 +10935,33 @@ html body .head,html[data-theme="day"] body .head,html[data-theme="night"] body 
  : product.category===slug||(Array.isArray(product.collections)&&product.collections.includes(slug))
  ));
  }
- const sportIcons={football:"⚽",volleyball:"🏐",basketball:"🏀",badminton:"🏸",pickleball:"🏓",kids:"👕",halfzip:"🧥","sports-windbreaker":"🧥",golf:"⛳"};
- let sportCatalogController;
-
- function sportCatalogSection(){
- const categories=productCollections.map(([slug,label],index)=>`<a class="sport-catalog-chip" href="/collections/${slug}/" data-sport-category="${slug}"${index===0?' aria-current="true"':''}><span aria-hidden="true">${sportIcons[slug]}</span><span>${label}</span></a>`).join("");
- return `<section class="wrap section sport-catalog" id="sport-catalog" aria-labelledby="sport-catalog-heading">
- <div class="sport-catalog-head"><h2 id="sport-catalog-heading">競技別ユニフォーム</h2></div>
- <nav class="sport-catalog-strip" data-sport-strip aria-label="競技別商品カテゴリー">${categories}</nav>
- <div class="sport-catalog-selection"><h3 id="sport-category-heading" data-sport-title>サッカー</h3><a class="sport-catalog-collection" data-sport-collection href="/collections/football/">このカテゴリーをすべて見る →</a></div>
- <div class="sport-catalog-products" data-sport-products role="group" aria-labelledby="sport-category-heading"></div>
- <p class="sport-catalog-empty" data-sport-empty role="status" hidden>商品情報は現在更新中です。</p>
- <div class="sport-catalog-controls" data-sport-controls aria-label="商品一覧のページ操作" hidden>
- <button type="button" data-sport-prev>前へ</button><span data-sport-count aria-live="polite"></span><button type="button" data-sport-next>次へ</button>
- </div></section>`;
- }
-
- function sportProducts(slug){
- const items=productsForCollection(slug);
- const updating=(data.products||[]).filter(product=>product.category===slug&&!product.hidden&&product.name&&!isDraftName(product.name)&&!product.image&&!product.hoverImage);
- return items.concat(updating);
- }
+function sportCatalogSection(){
+  const categories=productCollections.map(([slug,label])=>
+    `<a href="#home-collection-${slug}">${label}</a>`
+  ).join("");
+  const panels=productCollections.map(([slug,label])=>{
+    const products=productsForCollection(slug).slice(0,slug==="football"?8:4);
+    return `<section class="home-collection" id="home-collection-${slug}" aria-labelledby="home-title-${slug}">
+  <div class="home-inner">
+    <div class="home-collection-head">
+      <h3 id="home-title-${slug}" tabindex="-1">${label}</h3>
+      <a class="home-text-link" href="/collections/${slug}/" aria-label="${label}の商品をすべて見る">すべて見る <span aria-hidden="true">↗</span></a>
+    </div>
+    ${products.length?`<div class="home-product-grid">${products.map(homeProductCard).join("\n      ")}</div>`:`<p>商品情報は現在更新中です。</p>`}
+  </div>
+</section>`;
+  }).join("\n");
+  return `<section class="home-catalog" id="sport-catalog" aria-labelledby="sport-catalog-heading">
+  <div class="home-inner home-catalog-head">
+    <div class="home-collection-head">
+      <h2 id="sport-catalog-heading">競技別ユニフォーム</h2>
+      <a class="home-text-link" href="/collections/all-products/">全商品一覧 <span aria-hidden="true">↗</span></a>
+    </div>
+    <nav class="home-collection-nav" aria-label="競技別商品カテゴリーと製作実績">${categories}<a href="#store-showroom">製作実績</a></nav>
+  </div>
+  ${panels}
+</section>`;
+}
 
  function catalogCardPhotos(product, src, width, height, alt=""){
  const primary=`<img src="${attr(src)}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${attr(alt)}">`;
@@ -10518,26 +10973,26 @@ html body .head,html[data-theme="day"] body .head,html[data-theme="night"] body 
  return `<span class="product-card-photos">${primary}<img class="product-card-photo-hover" src="${attr(secondary)}" width="${width}" height="${height}" loading="lazy" decoding="async" alt=""></span>`;
  }
 
- function sportProductCard(product){
- const name=product.name||product.id;
- const title=attr(name);
- const variant=name.match(/(?:［|\[)(.+?)(?:］|\])\s*$/);
- const shortName=attr(variant?.[1]||name.replace(/^TEAMSPIRIT(?:-JP)?\s+/i,""));
- const src=product.image||product.hoverImage;
- if(!src){
- return `<article class="sport-catalog-card"><span class="sport-catalog-name">${title}</span><button type="button" class="sport-catalog-unavailable" data-sport-unavailable aria-expanded="false">商品情報</button><p data-sport-updating hidden>商品情報は現在更新中です。</p></article>`;
- }
- const path="/products/"+seoSlug(product.id)+"/";
- const inquiry=product.orderByInquiry||!product.price;
- const discount=discountPercent(product);
- const price=inquiry?"価格はお問い合わせください":`${discount?`<del>${attr(product.oldPrice)}</del>`:""}${attr(product.price)}`;
- const quoteLink=product.orderByInquiry&&!["sports-windbreaker","golf"].includes(product.category)?(contactLink(product.lineLink)||LINE_LINK):"";
- const orderLabel=quoteLink?"LINEで見積もりを依頼":(inquiry?"商品詳細":"注文・無料サンプル");
- return `<article class="sport-catalog-card" data-product-id="${attr(product.id)}">
- <a class="sport-catalog-item" href="${path}">${catalogCardPhotos(product,src,400,500)}<span class="sport-catalog-name">${shortName}</span><span class="sport-catalog-code">${attr(product.id.toUpperCase())}</span><span class="sport-catalog-price">${price}</span></a>
- <a class="sport-catalog-order" href="${attr(quoteLink||path)}"${quoteLink?' target="_blank" rel="noopener"':""} aria-label="${orderLabel} − ${title}">${orderLabel}</a>
- </article>`;
- }
+function homeProductCard(product){
+  const name=product.name||product.id;
+  const variant=name.match(/(?:［|\[)(.+?)(?:］|\])\s*$/);
+  const shortName=variant?.[1]||name.replace(/^TEAMSPIRIT(?:-JP)?\s+/i,"");
+  const path="/products/"+seoSlug(product.id)+"/";
+  const inquiry=product.orderByInquiry||!product.price;
+  const quoteLink=product.orderByInquiry&&!["sports-windbreaker","golf"].includes(product.category)
+    ? (contactLink(product.lineLink)||LINE_LINK) : "";
+  const orderLabel=quoteLink?"LINEで見積もりを依頼":"注文・無料サンプル";
+  return `<article class="home-product" data-product-id="${attr(product.id)}">
+  <a class="home-product-link" href="${path}">
+    <span class="home-product-media"><img src="${attr(product.image||product.hoverImage)}" width="400" height="500" loading="lazy" decoding="async" alt="${attr(name)}"></span>
+    <span class="home-product-code">${attr(product.id.toUpperCase())}</span>
+    <span class="home-product-name">${attr(shortName)}</span>
+    <span class="home-product-price">${inquiry?"価格はお問い合わせください":`${discountPercent(product)?`<del>${attr(product.oldPrice)}</del>`:""}${attr(product.price)}`}</span>
+  </a>
+  ${quoteLink||!inquiry?`<a class="home-product-order" href="${attr(quoteLink||path)}"${quoteLink?' target="_blank" rel="noopener"':""} aria-label="${orderLabel} − ${attr(name)}">${orderLabel}</a>`:""}
+</article>`;
+}
+
  function navigationMenu(){return `<a class="menu-trigger" href="/test/" target="_blank" rel="noopener" style="color:#0284c7;font-weight:900;">3Dデザイン</a><div class="menu-item product-list-menu"><button class="menu-trigger product-list-trigger" type="button" onclick="openCategory('products')" aria-haspopup="true">全商品</button><div class="product-category-dropdown">${productCollections.map(([slug,label])=>`<button type="button" onclick="openCategory('${slug}')">${label}</button>`).join("")}</div></div>${mainCategories.map(([slug,label])=>`<button class="menu-trigger" type="button" onclick="openCategory('${slug}')">${label}</button>`).join("")}`}
  function mobileCategoryMenu(){const main=[["sim3d","3Dデザイン"],["products","全商品"],...mainCategories];return `<button class="mobile-menu-button" type="button" aria-label="メニュー" aria-controls="home-mobile-menu" aria-expanded="false" onclick="toggleMobileMenu(this)"><span aria-hidden="true">☰</span></button><div class="mobile-category-panel" id="home-mobile-menu" aria-label="メニュー"><h3>メニュー</h3><div class="mobile-category-grid">${main.map(([slug,label],index)=>`<button class="${index===0?'primary':index===1?'primary':''}" type="button" onclick="${slug==='sim3d'?'window.open(\'/test/\',\'_blank\')':`openCategory('${slug}')`}">${label}</button>`).join("")}</div><div class="mobile-category-sub"><p>競技別ユニフォーム</p><div class="mobile-category-grid">${productCollections.map(([slug,label])=>`<button type="button" onclick="openCategory('${slug}')">${label}</button>`).join("")}</div></div><div class="mobile-category-sub"><p>ご注文・相談</p><div class="mobile-category-grid"><button type="button" onclick="toggleMobileMenu(document.querySelector('.mobile-menu-button[aria-expanded=true]'));openCart()">カート</button><a href="/pages/orders/index.html">注文確認</a><a href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener">LINEで相談</a><button type="button" onclick="toggleMobileMenu(document.querySelector('.mobile-menu-button[aria-expanded=true]'));openFloatingContact('instagram',event)">Instagramで相談</button><a href="/pages/login/index.html">ログイン</a><a href="/pages/signup/index.html">新規登録</a><a href="/pages/language/index.html">言語</a></div></div></div>`}
  window.toggleMobileMenu=function(button){const panel=button?.nextElementSibling;if(!panel)return;const open=!panel.classList.contains("is-open");const search=button.closest(".nav").querySelector(".storefront-search-toggle[aria-expanded=true]");if(open&&search)toggleStorefrontSearch(search,false);document.querySelectorAll(".mobile-category-panel.is-open").forEach(item=>item.classList.remove("is-open"));document.querySelectorAll(".mobile-menu-button[aria-expanded='true']").forEach(item=>item.setAttribute("aria-expanded","false"));panel.classList.toggle("is-open",open);button.setAttribute("aria-expanded",open?"true":"false")}
@@ -10581,20 +11036,60 @@ html body .head,html[data-theme="day"] body .head,html[data-theme="night"] body 
   {title:'実際の製作実績 04',images:['real-product-11.jpg','real-product-12.jpg','real-product-14.jpg','real-product-15.jpg'].map(file=>base+file)}
  ];
 }
- function kitProductRow(id){
- const product=(data.products||[]).find(item=>item.id===id&&isPublicProduct(item));
- if(!product)return `<div class="kit-item kit-missing"><div class="kit-placeholder">?</div><div><b>Product ID: ${attr(id)}</b><br><span>商品 こと ありません</span></div></div>`;
- return `<button class="kit-item" type="button" onclick="openProduct(decodeURIComponent('${encodeURIComponent(product.id)}'))"><img src="${attr(product.image||product.hoverImage)}" alt="${attr(product.name||product.id)}" loading="lazy" decoding="async"><div><b>${attr(product.name||product.id)}</b><br><span class="sold">${attr(product.badge||product.category||'PRODUCT')}</span></div></button>`;
- }
- function showKitSlide(index){
- const slides=teamKitSlides();if(!slides.length)return;
- kitIndex=(index+slides.length)%slides.length;
- const track=document.querySelector(".kit-track");if(track)track.style.transform=`translateX(-${kitIndex*100}%)`;
- document.querySelectorAll(".kit-dot").forEach((dot,dotIndex)=>dot.classList.toggle("active",dotIndex===kitIndex));
- }
- window.showKitSlide=showKitSlide;
+function showroomSection(interactive){
+  const slides=teamKitSlides();
+  const photos=interactive?slides:slides.slice(0,1);
+  return `<section class="home-showroom" id="store-showroom" aria-labelledby="home-showroom-title">
+  <div class="home-inner">
+    <div class="home-showroom-head">
+      <div>
+        <span class="home-showroom-kicker" lang="en">TEAMSPIRIT STORE</span>
+        <h2 id="home-showroom-title">実際の製作実績・商品写真</h2>
+        <p>実際に製作したユニフォームの色やプリント、仕上がりをご覧ください。</p>
+      </div>
+      <a class="home-text-link" href="#design-studio">デザイン・ご注文ガイド <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="home-showroom-photos" id="home-showroom-photos">
+      ${photos.map((slide,index)=>`<div class="home-showroom-slide" data-showroom-slide${index?' hidden':''}>
+        ${slide.images.map((image,photoIndex)=>`<img src="${attr(image)}" alt="${attr(slide.title)} 写真 ${photoIndex+1}" width="800" height="600" loading="lazy" decoding="async">`).join("\n        ")}
+      </div>`).join("\n      ")}
+    </div>
+    ${interactive?`<div class="home-showroom-controls" aria-label="製作実績の写真を切り替える">
+      <button type="button" onclick="moveKitSlide(-1)" aria-label="前の製作実績" aria-controls="home-showroom-photos">←</button>
+      <span data-showroom-count aria-live="polite">1 / ${slides.length}</span>
+      <button type="button" onclick="moveKitSlide(1)" aria-label="次の製作実績" aria-controls="home-showroom-photos">→</button>
+    </div>`:""}
+  </div>
+</section>`;
+}
+
+function showKitSlide(index){
+  const slides=[...document.querySelectorAll("[data-showroom-slide]")];
+  if(!slides.length)return;
+  kitIndex=(index+slides.length)%slides.length;
+  slides.forEach((slide,slideIndex)=>{slide.hidden=slideIndex!==kitIndex;});
+  document.querySelector("[data-showroom-count]").textContent=`${kitIndex+1} / ${slides.length}`;
+}
  window.moveKitSlide=delta=>showKitSlide(kitIndex+delta);
- function startKitCarousel(slides){clearInterval(kitTimer);kitIndex=0;showKitSlide(0);if(slides.length>1&&!matchMedia('(max-width:768px), (pointer:coarse), (prefers-reduced-motion:reduce)').matches)kitTimer=setInterval(()=>{if(!document.hidden&&inViewport(document.querySelector(".teamkits")))showKitSlide(kitIndex+1)},5000);}
+
+function designStudioSection(interactive){
+  const links=["/test/","/pages/custom-uniform-order/","/pages/color-font-guide/","/pages/order-form-guide/","/pages/team-custom-faq/"];
+  return `<section class="home-design home-inner" id="design-studio" aria-labelledby="home-design-title">
+  <div class="home-collection-head"><h2 id="home-design-title">デザイン・ご注文ガイド</h2></div>
+  <div class="shortcuts home-design-grid">
+    ${data.shortcuts.map((shortcut,index)=>{
+      const label=attr(String(shortcut.title||"").trim()||"よくある質問");
+      const item=`<span class="ico shortcut-icon-${index+1}" aria-hidden="true"></span><span>${label}</span>`;
+      if(index<3&&interactive){
+        return `<button class="shortcut shortcut-action" type="button" data-design-title="${label}" onclick="openContactChoice(this.dataset.designTitle)">${item}</button>`;
+      }
+      const destination=index<3?LINE_LINK:links[index-3];
+      return destination?`<a class="shortcut shortcut-action" href="${attr(destination)}">${item}</a>`:"";
+    }).join("\n    ")}
+  </div>
+</section>`;
+}
+
  function card(p,cart=false){
  if(p.orderByInquiry){
  return `<article class="card" data-id="${attr(p.id)}"><a href="/products/${seoSlug(p.id)}/"><div class="pic">${catalogCardPhotos(p,p.image,900,900,p.name)}</div><div class="name">${attr(p.name)}</div><p class="catalog-inquiry">価格はお問い合わせください</p></a></article>`;
@@ -10609,9 +11104,21 @@ html body .head,html[data-theme="day"] body .head,html[data-theme="night"] body 
  function productBy(id){const visible=data.products.filter(isPublicProduct);return visible.find(p=>p.id===id)||visible[0]}
  function seoSlug(value){return String(value||"product").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"product"}
  window.openProduct=function(id){location.href="/products/"+seoSlug(id)+"/"}
- window.openCategory=function(slug){if(sportCatalogController?.select(slug)){const button=document.querySelector(".mobile-menu-button[aria-expanded=true]");if(button)toggleMobileMenu(button);return;}if(slug==="about"){location.href="/about/";return}location.href="/collections/"+(slug==="products"?"all-products":seoSlug(slug))+"/"}
+ window.openCategory=function(slug){
+  const section=document.getElementById("home-collection-"+slug);
+  if(section){
+   const button=document.querySelector(".mobile-menu-button[aria-expanded=true]");
+   if(button)toggleMobileMenu(button);
+   if(location.hash!=="#"+section.id)location.hash="#"+section.id;
+   else section.scrollIntoView({block:"start"});
+   section.querySelector("h3").focus({preventScroll:true});
+   return;
+  }
+  location.href=slug==="about"?"/about/":"/collections/"+(slug==="products"?"all-products":seoSlug(slug))+"/";
+ }
  window.showHome=function(){location.hash="";render()}
 function home(){
+ kitIndex=0;
  const persistentFloatingTools=document.querySelector("body > .floating-tools");
  const persistentFloatingToast=document.querySelector("body > .floating-toast");
  updateSeo("オーダーサッカーユニフォーム・チームウェア | TEAMSPIRIT-jp","TEAMSPIRIT-jp サッカー ユニフォーム, 団体 チームウェア カスタム 制作. デザイン・カラー・フォントのご相談からご注文まで、LINEまたはInstagramでお気軽にお問い合わせください。");
@@ -10622,9 +11129,8 @@ function home(){
 
 
 
- const kitSlides=teamKitSlides();
  app.innerHTML=`<header class="head"><div class="top"><div class="top-track">${data.topNotice}</div></div><div class="util"><a href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener">LINE 相談</a><button class="storefront-util-button" type="button" onclick="openFloatingContact('instagram',event)">Instagram</button><button class="storefront-util-button" type="button" onclick="openCart()">カート</button><a href="pages/login/index.html">ログイン</a><a href="pages/signup/index.html">新規登録</a><a href="pages/orders/index.html">注文確認</a><a href="pages/language/index.html">日本語</a></div><div class="nav">${mobileCategoryMenu()}<a class="brand" href="/">${data.brand}</a><nav class="menu" aria-label="商品カテゴリー">${navigationMenu()}</nav><button type="button" class="storefront-search-toggle" aria-label="商品検索" aria-expanded="false" aria-controls="home-search" onclick="toggleStorefrontSearch(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg></button><div class="nav-actions" id="home-search"><form class="site-search" role="search" onsubmit="event.preventDefault();const first=document.querySelector('#searchResults .menu-product');if(first)first.click()"><span class="search-symbol" aria-hidden="true">⌕</span><input type="search" aria-label="商品検索" placeholder="商品名または品番を検索" oninput="searchProducts(this.value)" autocomplete="off"></form></div><div class="search-results" id="searchResults" hidden></div></div></header>
-<main><section class="wrap hero"><div class="hero-slide"><img class="hero-lcp-image" src="${attr(banners[0]||"")}" alt="" width="1200" height="630" fetchpriority="high" decoding="async"><div class="hero-copy"><span class="hero-kicker" lang="en">CUSTOM TEAMWEAR</span><h1>チームの一着を、<br>オーダーメイドで<span>。</span></h1><p>デザイン・ロゴ・背番号のご相談からご注文まで<br>LINEまたはInstagramでお気軽にお問い合わせください。</p><div class="hero-actions"><a class="hero-action line" href="${LINE_LINK}" target="_blank" rel="noopener"><span class="talk-mini">LINE</span> LINEで相談</a><a class="hero-action outline storefront-hero-catalog" href="#sport-catalog">ユニフォームを見る</a></div></div></div><div class="dots" role="group" aria-label="メインビジュアル"><span class="hero-number" aria-hidden="true">01</span>${banners.map((image,index)=>`<button class="hero-dot ${index===0?"active":""}" aria-label="写真 ${index+1}" onclick="showHeroSlide(${index})"></button>`).join("")}<button class="hero-pause" type="button" onclick="toggleHeroPlayback(this)" aria-label="自動再生を停止" hidden></button></div></section><section class="benefits-strip" aria-label="TEAMSPIRIT-JPの特徴"><p class="visually-hidden">サッカーユニフォームや団体チームウェアを、ご希望のデザインでオーダーメイド制作します。 デザイン・カラー・フォントのご相談からご注文まで、LINEまたはInstagramでお気軽にお問い合わせください。</p><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8 8 12 3 24l8 4 3-6v18h20V22l3 6 8-4-5-12-8-4c-2 4-14 4-16 0Z"/><path d="M18 8c1 5 11 5 12 0M14 20v20M34 20v20"/></svg></span><div class="benefit-copy"><strong>専門メーカー</strong><p>スポーツ用品カスタムのプロフェッショナル</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 5h25v35H9z"/><path d="M15 13h13M15 20h13M15 27h8M29 33l4 4 8-10"/></svg></span><div class="benefit-copy"><strong>ご注文は1枚から</strong><p>99%以上の商品を1枚からご注文いただけます</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24 24 5h15l4 4v15L24 43Z"/><circle cx="34" cy="14" r="3"/><path d="m17 30 13-13M19 19h.1M29 30h.1"/></svg></span><div class="benefit-copy"><strong>業界最安値</strong><p>最高品質の商品を適正価格でご提供します</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 13h27v22H3zM30 21h8l7 8v6H30z"/><path d="M8 19h13M5 24h13M2 29h13"/><circle cx="13" cy="37" r="4"/><circle cx="38" cy="37" r="4"/></svg></span><div class="benefit-copy"><strong>最短納期</strong><p>業界最速クラスの製造スピード</p></div></article></section>
+<main class="home-page"><section class="wrap hero"><div class="hero-slide"><img class="hero-lcp-image" src="${attr(banners[0]||"")}" alt="" width="1200" height="630" fetchpriority="high" decoding="async"><div class="hero-copy"><span class="hero-kicker" lang="en">CUSTOM TEAMWEAR</span><h1>チームの一着を、<br>オーダーメイドで<span>。</span></h1><p>デザイン・ロゴ・背番号のご相談からご注文まで<br>LINEまたはInstagramでお気軽にお問い合わせください。</p><div class="hero-actions"><a class="hero-action line" href="${LINE_LINK}" target="_blank" rel="noopener"><span class="talk-mini">LINE</span> LINEで相談</a><a class="hero-action outline storefront-hero-catalog" href="#sport-catalog">ユニフォームを見る</a></div></div></div><div class="dots" role="group" aria-label="メインビジュアル"><span class="hero-number" aria-hidden="true">01</span>${banners.map((image,index)=>`<button class="hero-dot ${index===0?"active":""}" aria-label="写真 ${index+1}" onclick="showHeroSlide(${index})"></button>`).join("")}<button class="hero-pause" type="button" onclick="toggleHeroPlayback(this)" aria-label="自動再生を停止" hidden></button></div></section><section class="benefits-strip" aria-label="TEAMSPIRIT-JPの特徴"><p class="visually-hidden">サッカーユニフォームや団体チームウェアを、ご希望のデザインでオーダーメイド制作します。 デザイン・カラー・フォントのご相談からご注文まで、LINEまたはInstagramでお気軽にお問い合わせください。</p><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8 8 12 3 24l8 4 3-6v18h20V22l3 6 8-4-5-12-8-4c-2 4-14 4-16 0Z"/><path d="M18 8c1 5 11 5 12 0M14 20v20M34 20v20"/></svg></span><div class="benefit-copy"><strong>専門メーカー</strong><p>スポーツ用品カスタムのプロフェッショナル</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 5h25v35H9z"/><path d="M15 13h13M15 20h13M15 27h8M29 33l4 4 8-10"/></svg></span><div class="benefit-copy"><strong>ご注文は1枚から</strong><p>99%以上の商品を1枚からご注文いただけます</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24 24 5h15l4 4v15L24 43Z"/><circle cx="34" cy="14" r="3"/><path d="m17 30 13-13M19 19h.1M29 30h.1"/></svg></span><div class="benefit-copy"><strong>業界最安値</strong><p>最高品質の商品を適正価格でご提供します</p></div></article><article class="benefit-card"><span class="benefit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 13h27v22H3zM30 21h8l7 8v6H30z"/><path d="M8 19h13M5 24h13M2 29h13"/><circle cx="13" cy="37" r="4"/><circle cx="38" cy="37" r="4"/></svg></span><div class="benefit-copy"><strong>最短納期</strong><p>業界最速クラスの製造スピード</p></div></article></section>
 
 ${sportCatalogSection()}
 <section class="wrap combo-sale-section" id="monthly-combo">
@@ -10769,25 +11275,22 @@ ${sportCatalogSection()}
   </div>
 </section>
 
-<section class="shortcuts" aria-label="カスタム 制作 ご案内">${data.shortcuts.map((x,index)=>index<3?`<div class="shortcut shortcut-action" role="button" tabindex="0" onclick="openContactChoice(decodeURIComponent('${encodeURIComponent(x.title||'')}'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openContactChoice(decodeURIComponent('${encodeURIComponent(x.title||'')}'))}"><div class="ico shortcut-icon-${index+1}" role="img" aria-label="${attr(String(x.title||'').replace(/\n/g,' '))}"></div>${x.title}</div>`:index===3?`<div class="shortcut shortcut-action" role="link" tabindex="0" onclick="location.href='/test/'" onkeydown="if(event.key==='Enter'){location.href='/test/'}"><div class="ico shortcut-icon-${index+1}" role="img" aria-label="${attr(String(x.title||'').replace(/\n/g,' '))}"></div>${x.title}</div>`:index===4?`<div class="shortcut shortcut-action" role="link" tabindex="0" onclick="location.href='/pages/custom-uniform-order/'" onkeydown="if(event.key==='Enter'){location.href='/pages/custom-uniform-order/'}"><div class="ico shortcut-icon-${index+1}" role="img" aria-label="${attr(String(x.title||'').replace(/\n/g,' '))}"></div>${x.title}</div>`:index===5?`<div class="shortcut shortcut-action" role="link" tabindex="0" onclick="location.href='/pages/color-font-guide/'" onkeydown="if(event.key==='Enter'){location.href='/pages/color-font-guide/'}"><div class="ico shortcut-icon-${index+1}" role="img" aria-label="${attr(String(x.title||'').replace(/\n/g,' '))}"></div>${x.title}</div>`:index===6?`<div class="shortcut shortcut-action" role="link" tabindex="0" onclick="location.href='/pages/order-form-guide/'" onkeydown="if(event.key==='Enter'){location.href='/pages/order-form-guide/'}"><div class="ico shortcut-icon-${index+1}" role="img" aria-label="${attr(String(x.title||'').replace(/\n/g,' '))}"></div>${x.title}</div>`:`<div class="shortcut"><div class="ico shortcut-icon-${index+1}" role="img" aria-label="${attr(String(x.title||'').replace(/\n/g,' '))}"></div>${x.title}</div>`).join("")}</section>
  <div class="contact-choice" id="contactChoice" hidden role="dialog" aria-modal="true" aria-labelledby="contactChoiceHeading" onclick="if(event.target===this)closeContactChoice()"><div class="contact-dialog"><button class="contact-close" type="button" aria-label="閉じる" onclick="closeContactChoice()">×</button><h2 id="contactChoiceHeading">ご希望の相談方法を選択</h2><p><strong id="contactChoiceTitle"></strong><br>ご希望の相談方法をお選びください。</p><div class="contact-options"><button class="contact-option instagram" type="button" onclick="chooseContact('instagram',event)"><span aria-hidden="true">◎</span> Instagram</button><button class="contact-option line" type="button" onclick="chooseContact('line',event)"><span aria-hidden="true">●</span> LINE</button></div><p class="contact-choice-status" id="contactChoiceStatus" role="status" aria-live="polite"></p></div></div>
  <aside class="floating-tools" aria-label="クイックメニュー"><button class="floating-tool line" type="button" onclick="openFloatingContact('line',event)" aria-label="LINEで相談"><img class="line-mark-image" src="/assets/line-logo.svg" alt="" aria-hidden="true"></button><button class="floating-tool cart" type="button" onclick="openCart()" aria-label="カート"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L20 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="cart-count" hidden></span></button><a class="floating-tool order-lookup" href="/pages/orders/" aria-label="注文・配送状況"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v8L12 20l-8-4.5z"/><path d="M4 7.5 12 12l8-4.5M12 12v8"/><circle cx="18.2" cy="17.8" r="2.7"/><path d="m20.1 19.7 1.7 1.7"/></svg></a><button class="floating-tool instagram" type="button" onclick="openFloatingContact('instagram',event)" aria-label="Instagramで相談"><span class="instagram-mark" aria-hidden="true"></span></button></aside><div class="floating-toast" id="floatingToast" role="status" aria-live="polite" hidden></div>
 
  <section class="wrap section"><div class="center-title">今人気の商品</div><div class="carousel-row popular" data-product-section="popular" data-card-cart="true">${productSectionSlice("popular",popular).map(p=>card(p,true)).join("")}</div>${productSectionPager("popular")}</section>
 
 
- <section class="teamkits"><div class="wrap"><h2>実際の製作実績・商品写真</h2><div class="kit-carousel"><div class="kit-track">${kitSlides.map((slide,index)=>`<div class="kit-slide"><div class="kit-box"><div class="kit-photo"><img src="${attr(slide.images[0])}" alt="${attr(slide.title)} 写真 1" loading="${index===0?'eager':'lazy'}" decoding="async"><span>${attr(slide.title)}</span></div><div class="kit-products">${slide.images.slice(1,4).map((image,imageIndex)=>`<img class="kit-detail-image" src="${attr(image)}" alt="${attr(slide.title)} 写真 ${imageIndex+2}" loading="lazy" decoding="async">`).join("")}</div></div></div>`).join("")}</div></div><div class="kit-controls"><button type="button" onclick="moveKitSlide(-1)" aria-label="前の製作実績">‹</button><div class="kit-dots">${kitSlides.map((slide,index)=>`<button class="kit-dot ${index===0?'active':''}" type="button" onclick="showKitSlide(${index})" aria-label="製作実績 ${index+1}"></button>`).join("")}</div><button type="button" onclick="moveKitSlide(1)" aria-label="次の製作実績">›</button></div></div></section>
- ${data.youtubeUrl?`<section class="wrap video-sec"><h2>Highlight</h2><div class="video"><iframe src="${data.youtubeUrl}" title="TEAMSPIRIT Highlight" loading="lazy" allowfullscreen></iframe></div></section>`:""}</main>${footer()}`;
+ ${data.youtubeUrl?`<section class="wrap video-sec"><h2>Highlight</h2><div class="video"><iframe src="${data.youtubeUrl}" title="TEAMSPIRIT Highlight" loading="lazy" allowfullscreen></iframe></div></section>`:""}
+ ${showroomSection(true)}
+ ${designStudioSection(true)}</main>${footer()}`;
  const floatingTools=app.querySelector(".floating-tools");const floatingToast=app.querySelector(".floating-toast");if(persistentFloatingTools){if(floatingTools)floatingTools.remove()}else if(floatingTools)document.body.appendChild(floatingTools);if(persistentFloatingToast){if(floatingToast)floatingToast.remove()}else if(floatingToast)document.body.appendChild(floatingToast);stabilizeFloatingTools();
- const galleryShortcut=document.querySelector(".shortcuts .shortcut:nth-child(4)");if(galleryShortcut){galleryShortcut.classList.add("shortcut-action");galleryShortcut.setAttribute("role","link");galleryShortcut.tabIndex=0;galleryShortcut.onclick=()=>location.href="/test/";galleryShortcut.onkeydown=event=>{if(event.key==="Enter")location.href="/test/"};}const faqShortcut=document.querySelector(".shortcuts .shortcut:nth-child(8)");if(faqShortcut){faqShortcut.classList.add("shortcut-action");faqShortcut.setAttribute("role","link");faqShortcut.tabIndex=0;faqShortcut.onclick=()=>location.href="/pages/team-custom-faq/";faqShortcut.onkeydown=event=>{if(event.key==="Enter")location.href="/pages/team-custom-faq/"};}
- sportCatalogController=window.mountSportCatalog(document.getElementById("sport-catalog"),sportProducts,sportProductCard);
  if(new URLSearchParams(location.search).get("search")==="1"){
  const toggle=app.querySelector(".storefront-search-toggle");
  if(matchMedia("(max-width:900px)").matches)toggleStorefrontSearch(toggle,true);
  else app.querySelector(".head input[type=search]").focus();
  }
  startHeroCarousel(banners);
- startKitCarousel(kitSlides);
  enableProductSectionAutoplay("popular",0);
 
  }
@@ -11024,19 +11527,22 @@ ${sportCatalogSection()}
 </footer>`;
 }
  function renderProductReviews(product){const container=document.querySelector(".review-card");if(!container)return;const reviews=Array.isArray(product.reviews)?product.reviews.filter(review=>review&&(review.text||(Array.isArray(review.images)&&review.images.length))):[];container.className="product-reviews";container.innerHTML=reviews.map(review=>{const stars=Math.max(0,Math.min(5,Number(review.stars)||0));const images=Array.isArray(review.images)?review.images.filter(Boolean):[];const author=review.author?`<small class="product-review-author">${attr(review.author)}${review.date?` - ${attr(review.date)}`:""}</small>`:"";const rating=stars?`${"\u2605".repeat(stars)}${"\u2606".repeat(5-stars)}`:"Review note";const label=stars?`${stars} of 5 rating`:"Review note without rating";return `<article class="product-review"><div class="product-review-stars" aria-label="${label}">${rating}</div>${review.text?`<p class="product-review-text">${attr(review.text)}</p>`:""}${author}${images.length?`<div class="product-review-images">${images.map((image,index)=>`<img src="${attr(image)}" alt="${attr(product.name||product.id)} feedback image ${index+1}" loading="lazy">`).join("")}</div>`:""}</article>`}).join("")||`<div class="product-review-empty">No real customer feedback has been added yet.</div>`}
+ function currentHomeAnchor(){
+  const id=location.hash.slice(1);
+  if(!/^(?:sport-catalog|store-showroom|design-studio|monthly-combo|home-collection-[a-z-]+)$/.test(id))return null;
+  const target=document.getElementById(id);
+  return target?.closest(".home-page")?target:null;
+ }
  function render(){
- sportCatalogController?.destroy();
- sportCatalogController=null;
  clearInterval(heroTimer);
- clearInterval(kitTimer);
  Object.keys(productSectionTimers).forEach(stopProductSectionCarousel);
  const productMatch=location.hash.match(/product\/(.+)/),categoryMatch=location.hash.match(/category\/([^/?]+)/);
  if(productMatch && data.products.some(product=>product.id===productMatch[1]&&product.orderByInquiry)){openProduct(productMatch[1]);return}
  if(categoryMatch && ["trackjacket","windbreaker"].includes(categoryMatch[1])){openCategory("halfzip");return}
  productMatch?detail(productMatch[1]):categoryMatch?categoryPage(categoryMatch[1]):home();if(productMatch)renderProductReviews(productBy(productMatch[1]));applyNoticeMode();updateCartCount();
- if(location.hash==="#sport-catalog"){
-   requestAnimationFrame(()=>document.getElementById("sport-catalog")?.scrollIntoView({block:"start"}));
- }else window.scrollTo(0,0);
+ const anchor=currentHomeAnchor();
+ if(anchor)requestAnimationFrame(()=>anchor.scrollIntoView({block:"start"}));
+ else window.scrollTo(0,0);
  if(!window.SITE_DATA && !document.querySelector(".edit-page-link")){
  const a=document.createElement("a");
  a.className="edit-page-link";
@@ -11046,7 +11552,10 @@ ${sportCatalogSection()}
  }
  }
  addEventListener("keydown",event=>{if(event.key==="Escape")closeContactChoice()});
- addEventListener("hashchange",render);render();
+ addEventListener("hashchange",()=>{
+  if(!currentHomeAnchor())render();
+ });
+ render();
  if(!window.SITE_DATA){
  setInterval(async()=>{
  try{
