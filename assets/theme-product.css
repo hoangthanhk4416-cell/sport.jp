@@ -833,4 +833,15 @@ body.storefront-with-order-bar > .storefront-order-bar .storefront-action {
   border-radius: 10px;
   font-weight: 850;
 }
+
+/* Ease in the product itself. Keep the header, cart and contact links stable. */
+@media (prefers-reduced-motion:no-preference) {
+  body main.detail, body main > :is(.product-detail,.catalog-detail) {
+    transform-origin:50% 20vh;
+    animation:ts-product-arrive 290ms cubic-bezier(.22,.7,.28,1);
+  }
+  @keyframes ts-product-arrive {
+    from { transform:translateY(10px) scale(.974); opacity:.55 }
+    to { transform:none; opacity:1 }
+  }
 }

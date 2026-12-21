@@ -85,7 +85,8 @@
     const controls = stage.querySelector('.ts-store-select')
     const [prev, name, next] = controls.children
     let turn = 0, active = shop[0], closer = false, ignoreHover = 0
-    let dragging = null, blockClick = false
+    let dragging = null, blockClick = false, viewer
+    const reduced = matchMedia('(prefers-reduced-motion:reduce)')
     const product = idx => lookup.get('teamspirit-' + active.pieces[idx][0])
     const url = p => '/products/' + encodeURIComponent(p.seoSlug || p.id) + '/'
     const load = rack => rack.el.querySelectorAll('[data-photo]').forEach(img => {
@@ -229,8 +230,8 @@
         id: event.pointerId,
         x: event.clientX,
         y: event.clientY,
-        distance: Math.min(480, stage.clientWidth * .68),
-        detail: event.target.closest('.ts-store-inspect')
+        distance: viewer ? viewer.display.clientWidth * viewer.travel : Math.min(480, stage.clientWidth * .68),
+        detail: viewer
       }
     })
     stage.addEventListener('pointermove', event => {
@@ -247,8 +248,9 @@
         blockClick = true
         if (!dragging.detail) world.classList.add('ts-turning')
       }
-      if (dragging.detail) return
+      if (reduced.matches) return
       const progress = Math.max(-1, Math.min(1, dx / dragging.distance))
+      if (dragging.detail) return dragging.detail.preview(progress)
       const direction = Math.sign(progress)
       if (direction && dragging.direction !== direction) load(shop[wrap(turn + direction, shop.length)])
       dragging.direction = direction
@@ -267,7 +269,7 @@
       const threshold = Math.min(48, Math.max(28, distance * .12))
       const step = event.type === 'pointerup' && Math.abs(dx) >= threshold ? Math.sign(dx) : 0
       if (detail) {
-        if (step) detail.querySelector(step > 0 ? '.ts-inspect-next' : '.ts-inspect-prev').click()
+        if (detail === viewer) detail.move(step)
       } else {
         rotate(turn + step)
       }
@@ -291,6 +293,7 @@
       const link = info.querySelector('a')
       link.innerHTML='商品ページを見る'+icon('go')
       const exit = () => {
+        viewer = null
         detail.remove()
         for (const child of stage.children) child.inert=false
         name.focus({preventScroll:true})
@@ -303,10 +306,39 @@
         window.openProductOptions(product(active.selected).id)
       })
       info.append(add)
+      // Slide a second hanger into the same space during the gesture.
+      const display = detail.querySelector('.ts-inspect-display')
+      const travel = width < 650 ? .55 : .76
+      let shirt = display.querySelector('.ts-garment'), neighbor, side
+      function place(el, offset, animate = false, remove = false) {
+        const start = {transform:el.style.transform, opacity:el.style.opacity}
+        const away = Math.min(1,Math.abs(offset))
+        el.style.transform = 'translateX(' + offset*travel*100 + '%) scale(' + (1 - away*.35) + ')'
+        el.style.opacity = 1 - away*away
+        if (animate && el.animate && !reduced.matches) {
+          const motion = el.animate([start,{transform:el.style.transform,opacity:el.style.opacity}],
+            {duration:320,easing:'cubic-bezier(.22,.8,.24,1)'})
+          if (remove) motion.onfinish = () => el.remove()
+        } else if (remove) el.remove()
+      }
+      function prepare(dir) {
+        if (!dir || dir === side) return
+        side = dir
+        neighbor?.remove()
+        neighbor = shirt.cloneNode(false)
+        neighbor.innerHTML = hanger + uniform(active.pieces[wrap(active.selected + dir,active.pieces.length)])
+        load({el:neighbor})
+        place(neighbor,dir)
+        display.prepend(neighbor)
+      }
+      function preview(progress) {
+        prepare(Math.sign(progress))
+        place(shirt,-progress)
+        if (neighbor) place(neighbor,side-progress)
+      }
       function showItem() {
         const p = product(active.selected)
         detail.setAttribute('aria-label', p.name)
-        detail.querySelector('.ts-garment').innerHTML = hanger + uniform(active.pieces[active.selected])
         info.querySelector('h3').textContent = p.name.replace(/^TEAMSPIRIT\s*/, '')
         info.querySelector('p').textContent = p.orderByInquiry ? '価格はお問い合わせください' : p.setPrice ? '上下セット ' + p.setPrice : p.price || ''
         link.href = url(p)
@@ -314,9 +346,19 @@
         load({el:detail})
       }
       function move(step) {
-        choose(active.selected + step)
-        showItem()
+        if (step) {
+          prepare(step)
+          place(shirt,-step,true,true)
+          shirt = neighbor
+          choose(active.selected + step)
+          showItem()
+        } else if (neighbor) place(neighbor,side,true,true)
+        place(shirt,0,true)
+        side = neighbor = null
       }
+      viewer = {display,travel,preview,move}
+      shirt.innerHTML = hanger + uniform(active.pieces[active.selected])
+      place(shirt,0)
       detail.querySelector('.ts-inspect-prev').addEventListener('click', () => move(-1))
       detail.querySelector('.ts-inspect-next').addEventListener('click', () => move(1))
       showItem()

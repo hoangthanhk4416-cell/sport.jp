@@ -112,7 +112,7 @@
   opacity:0;
   pointer-events:none;
   transform-origin:center bottom;
-  transition:transform .48s var(--snap), opacity .32s;
+  cursor:grab;
   -webkit-tap-highlight-color:transparent;
 }
 .ts-lookbook .lk-sku:is([data-pos="0"],[data-pos="+1"],[data-pos="-1"]),
@@ -125,7 +125,7 @@
   width:min(48%,58vh);
   height:90%;
   bottom:-1%;
-  transform:translateX(calc(-50% + var(--pull,0px))) scale(var(--scale,1));
+  transform:translateX(-50%) scale(var(--scale,1));
   z-index:3;
 }
 .ts-lookbook .lk-show .lk-photo {
@@ -155,7 +155,8 @@
   box-shadow:0 0 0 6px #ffffff45,0 3px 14px #1114;
   transition:background .25s,box-shadow .25s;
 }
-.ts-lookbook .lk-sku[data-pos="0"] .lk-pin,.ts-lookbook .lk-sku:hover .lk-pin {
+.ts-lookbook .lk-stage:not(.is-moving) .lk-sku:is([data-pos="0"],:hover) .lk-pin,
+.ts-lookbook .is-nearest .lk-pin {
   background:var(--fluor);
   box-shadow:0 0 0 7px #d5fa553f,0 0 0 8px #d5fa558c,0 5px 16px #1114;
 }
@@ -287,7 +288,7 @@
   z-index:3;
   transform-origin:center;
   --scale:.94;
-  transform:translate(calc(-50% + var(--pull,0px)),-50%) scale(var(--scale));
+  transform:translate(-50%,-50%) scale(var(--scale));
 }
 .ts-lookbook .lk-scene .lk-sku:is([data-pos="-1"],[data-pos="+1"]) {
   z-index:2;
@@ -309,20 +310,24 @@
   .ts-lookbook .lk-scene .lk-stage { container-type:size }
   .ts-lookbook .lk-show .lk-sku {
     left:50%;
-    transform:translateX(calc(-50% + (var(--x,50) - 50)*1cqw + var(--pull,0px))) scale(var(--scale,1));
+    transform:translateX(calc(-50% + (var(--x,50) - 50)*1cqw)) scale(var(--scale,1));
   }
   .ts-lookbook .lk-scene .lk-sku {
     left:50%;
     top:50%;
-    transform:translate(calc(-50% + (var(--x,50) - 50)*1cqw + var(--pull,0px)),calc(-50% + (var(--y,43) - 50)*1cqh)) scale(var(--scale));
+    transform:translate(calc(-50% + (var(--x,50) - 50)*1cqw),calc(-50% + (var(--y,43) - 50)*1cqh)) scale(var(--scale));
   }
 }
-.ts-lookbook .lk-stage.is-dragging .lk-sku { transition:none }
+.ts-lookbook .lk-stage.is-moving .lk-sku { left:50%; will-change:transform,opacity }
+.ts-lookbook .lk-scene .lk-stage.is-moving .lk-sku { top:50% }
+.ts-lookbook .lk-stage.is-dragging, .ts-lookbook .lk-stage.is-dragging .lk-sku { cursor:grabbing }
+.ts-lookbook .lk-stage.is-moving .lk-photo img { transition:none }
+.ts-lookbook .lk-stage.is-moving .lk-photo { transform:none }
 .looks-loading .lk-picked:not([data-lk="football"]) .lk-photo img,
 .ts-lookbook .lk-stage[data-waiting] .lk-photo img { display:none }
 .ts-lookbook .lk-scene .lk-sku:hover { opacity:1 }
 .ts-lookbook .lk-scene .lk-photo { transition:transform .4s var(--snap) }
-.ts-lookbook .lk-scene .lk-sku:hover .lk-photo { transform:translateY(-1.8%) }
+.ts-lookbook .lk-scene .lk-stage:not(.is-moving) .lk-sku:hover .lk-photo { transform:translateY(-1.8%) }
 .ts-lookbook [data-lk="football"] .lk-photo img { position:absolute; height:164%; top:-24%; width:164%; left:-32%; clip-path:polygon(31% 0, 100% 0, 100% 100%, 0 100%, 0 22%, 28% 22%) }
 .ts-lookbook [data-lk="basketball"] .lk-photo img { position:absolute; height:157%; top:-30%; width:157%; left:-28.5%; clip-path:polygon(29% 0,100% 0,100% 100%,0 100%,0 21%,27% 21%) }
 .ts-lookbook :is([data-lk="football"],[data-lk="basketball"]) .lk-photo img { filter:contrast(1.16) }
@@ -426,7 +431,13 @@ html:has(.ts-lookbook dialog[open]) { overflow:hidden }
   display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
   gap:16px; min-width:0;
 }
-.ts-lookbook .lk-gallery { --gallery-height:clamp(300px,61svh,760px); grid-column:1/-1; touch-action:pan-y pinch-zoom }
+.ts-lookbook .lk-gallery { --gallery-height:clamp(300px,61svh,760px); grid-column:1/-1; touch-action:pan-y pinch-zoom;
+  display:grid; grid-template-columns:minmax(0,1fr); align-items:center;
+  overflow:hidden; user-select:none;
+}
+.ts-lookbook .lk-gallery > * { grid-area:1/1; pointer-events:none }
+.ts-lookbook .lk-gallery { cursor:grab }
+.ts-lookbook .lk-gallery:active { cursor:grabbing }
 .ts-lookbook .lk-gallery > img { width:100%; height:var(--gallery-height) }
 .ts-lookbook .lk-gallery .lk-zip { width:min(100%, var(--gallery-height) * .8); height:auto }
 .ts-lookbook .lk-thumbs .lk-zip { width:80%; height:auto; filter:none }
@@ -554,6 +565,36 @@ html:has(.ts-lookbook dialog[open]) { overflow:hidden }
   .ts-lookbook .lk-gallery { --gallery-height:27svh }
   .ts-lookbook .lk-thumbs { justify-content:center }
   .ts-lookbook .lk-info p { font-size:12px }
+}
+/* The scroll position drives framing in both directions. No scroll
+   listeners or forced snapping; leave headings and order buttons stable. */
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .ts-lookbook .lk-scene .lk-stage {
+      animation:lk-focus linear both;
+      animation-timeline:view(block 96px 0px);
+    }
+    @keyframes lk-focus {
+      0% { transform:translateY(4%) scale(.86) }
+      32%,68% { transform:translateY(0) scale(1) }
+      100% { transform:translateY(-4%) scale(.86) }
+    }
+  }
+  /* Discrete display lets the native dialog return focus straight away. */
+  @supports (transition-behavior:allow-discrete) {
+    .ts-lookbook .lk-detail:not([open]) {
+      opacity:0; transform:scale(.94); pointer-events:none;
+      transition:opacity .18s, transform .2s, display .2s allow-discrete, overlay .2s allow-discrete;
+    }
+    .ts-lookbook .lk-detail:not([open])::backdrop {
+      opacity:0; pointer-events:none;
+      transition:opacity .18s, display .2s allow-discrete, overlay .2s allow-discrete;
+    }
+  }
+  .ts-lookbook .lk-detail[open]::backdrop { animation:lk-veil .25s ease-out }
+  .ts-lookbook .lk-detail[open] .lk-choices { animation:lk-info-in .32s var(--snap) }
+  @keyframes lk-veil { from {opacity:0} }
+  @keyframes lk-info-in { from { opacity:0; transform:translateY(12px) } }
 }
 @media (prefers-reduced-motion:reduce) {
   .ts-lookbook *, .ts-lookbook *::before, .ts-lookbook *::after { transition:none !important }

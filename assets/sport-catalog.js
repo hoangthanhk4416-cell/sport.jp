@@ -1,4 +1,4 @@
-window.mountSportCatalog = function (root, productsFor, renderCard) {
+window.mountSportCatalog = function (root, productsFor, renderCard, scrollToSection = el => el.scrollIntoView({block:'start'})) {
   const tabs = [...root.querySelectorAll('[data-sport-category]')];
   const title = root.querySelector('[data-sport-title]');
   const collection = root.querySelector('[data-sport-collection]');
@@ -15,13 +15,17 @@ window.mountSportCatalog = function (root, productsFor, renderCard) {
   let page = 0;
   title.tabIndex = -1;
 
-  function renderPage() {
+  function renderPage(direction = 0) {
     const products = inventory[current];
     const pageSize = mobile.matches ? 6 : 8;
     const pages = Math.ceil(products.length / pageSize);
     page = Math.max(0, Math.min(page, pages - 1));
     rail.innerHTML = products.slice(page * pageSize, (page + 1) * pageSize).map(renderCard).join('');
     rail.hidden = products.length === 0;
+    if (typeof direction === 'number' && direction && rail.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      rail.animate([{opacity:.48,transform:'translateX(' + Math.sign(direction)*12 + 'px) scale(.985)'},
+        {opacity:1,transform:'none'}], {duration:270,easing:'ease-out'});
+    }
     empty.hidden = products.length > 0;
     controls.hidden = pages <= 1;
     prev.disabled = page === 0;
@@ -30,6 +34,7 @@ window.mountSportCatalog = function (root, productsFor, renderCard) {
   }
 
   function select(index, remember = true) {
+    const direction = index - current;
     current = index;
     page = 0;
     const active = tabs[index];
@@ -42,7 +47,7 @@ window.mountSportCatalog = function (root, productsFor, renderCard) {
     if (remember) {
       try { sessionStorage.setItem(storageKey, active.dataset.sportCategory); } catch {}
     }
-    renderPage();
+    renderPage(remember ? direction : 0);
   }
 
   tabs.forEach((tab, index) => tab.addEventListener('click', event => {
@@ -53,9 +58,9 @@ window.mountSportCatalog = function (root, productsFor, renderCard) {
 
   function turnPage(direction) {
     page += direction;
-    renderPage();
+    renderPage(direction);
     title.focus({preventScroll: true});
-    title.scrollIntoView({block: 'start'});
+    scrollToSection(title);
   }
 
   prev.addEventListener('click', () => turnPage(-1));
@@ -78,7 +83,7 @@ window.mountSportCatalog = function (root, productsFor, renderCard) {
       const index = tabs.findIndex(tab => tab.dataset.sportCategory === slug);
       if (index < 0) return false;
       select(index);
-      root.scrollIntoView({block: 'start'});
+      scrollToSection(root);
       tabs[index].focus({preventScroll: true});
       return true;
     },

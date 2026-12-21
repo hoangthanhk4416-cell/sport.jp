@@ -1592,8 +1592,8 @@ html body .head,html[data-theme="day"] body .head,html[data-theme="night"] body 
 <link rel="stylesheet" href="/assets/theme-product.css">
 <link rel="stylesheet" href="/assets/theme-dialogs.css">
 <link rel="stylesheet" href="/assets/home-layout.css?v=3">
-<link rel="stylesheet" href="/assets/home-products.css?v=3">
-<link rel="stylesheet" href="/assets/home-store.css?v=3">
+<link rel="stylesheet" href="/assets/home-products.css?v=4">
+<link rel="stylesheet" href="/assets/home-store.css?v=4">
 <link rel="stylesheet" href="/assets/home-design.css">
 </head>
 <body>
@@ -10743,9 +10743,9 @@ html body .head,html[data-theme="day"] body .head,html[data-theme="night"] body 
     ]
   }
 };</script>
-<script src="/assets/sport-catalog.js?v=2"></script>
-<script src="/assets/home-products.js?v=3"></script>
-<script src="/assets/home-store.js?v=3"></script>
+<script src="/assets/sport-catalog.js?v=3"></script>
+<script src="/assets/home-products.js?v=4"></script>
+<script src="/assets/home-store.js?v=4"></script>
 <script>(async function(){
  document.title="オーダーサッカーユニフォーム・チームウェア | TEAMSPIRIT-jp";
  const $=s=>document.querySelector(s);
@@ -11000,11 +11000,11 @@ function home(){
  layout.querySelector("[data-home-popular]").innerHTML = `<section class="wrap section"><div class="center-title">今人気の商品</div><div class="carousel-row popular" data-product-section="popular" data-card-cart="true">${productSectionSlice("popular",popular).map(p=>card(p,true)).join("")}</div>${productSectionPager("popular")}</section>`;
  layout.querySelector("[data-home-works]").innerHTML = `<section class="teamkits"><div class="wrap"><h2>実際の製作実績・商品写真</h2><div class="kit-carousel"><div class="kit-track">${kitSlides.map((slide,index)=>`<div class="kit-slide"><div class="kit-box"><div class="kit-photo"><img src="${attr(slide.images[0])}" alt="${attr(slide.title)} 写真 1" loading="lazy" decoding="async"><span>${attr(slide.title)}</span></div><div class="kit-products">${slide.images.slice(1,4).map((image,imageIndex)=>`<img class="kit-detail-image" src="${attr(image)}" alt="${attr(slide.title)} 写真 ${imageIndex+2}" loading="lazy" decoding="async">`).join("")}</div></div></div>`).join("")}</div></div><div class="kit-controls"><button type="button" onclick="moveKitSlide(-1)" aria-label="前の製作実績">‹</button><div class="kit-dots">${kitSlides.map((slide,index)=>`<button class="kit-dot ${index===0?'active':''}" type="button" onclick="showKitSlide(${index})" aria-label="製作実績 ${index+1}"></button>`).join("")}</div><button type="button" onclick="moveKitSlide(1)" aria-label="次の製作実績">›</button></div></div></section>
  ${data.youtubeUrl?`<section class="wrap video-sec"><h2>Highlight</h2><div class="video"><iframe src="${data.youtubeUrl}" title="TEAMSPIRIT Highlight" loading="lazy" allowfullscreen></iframe></div></section>`:""}`;
- disposeLooks = window.mountHomeProducts(layout, visible);
+ homeProducts = window.mountHomeProducts(layout, visible);
  disposeStore = window.mountHomeStore(layout.querySelector("[data-home-store]"), visible);
  const floatingTools=app.querySelector(".floating-tools");const floatingToast=app.querySelector(".floating-toast");if(persistentFloatingTools){if(floatingTools)floatingTools.remove()}else if(floatingTools)document.body.appendChild(floatingTools);if(persistentFloatingToast){if(floatingToast)floatingToast.remove()}else if(floatingToast)document.body.appendChild(floatingToast);stabilizeFloatingTools();
  const galleryShortcut=document.querySelector(".shortcuts .shortcut:nth-child(4)");if(galleryShortcut){galleryShortcut.classList.add("shortcut-action");galleryShortcut.setAttribute("role","link");galleryShortcut.tabIndex=0;galleryShortcut.onclick=()=>location.href="/test/";galleryShortcut.onkeydown=event=>{if(event.key==="Enter")location.href="/test/"};}const faqShortcut=document.querySelector(".shortcuts .shortcut:nth-child(8)");if(faqShortcut){faqShortcut.classList.add("shortcut-action");faqShortcut.setAttribute("role","link");faqShortcut.tabIndex=0;faqShortcut.onclick=()=>location.href="/pages/team-custom-faq/";faqShortcut.onkeydown=event=>{if(event.key==="Enter")location.href="/pages/team-custom-faq/"};}
- sportCatalogController=window.mountSportCatalog(document.getElementById("sport-catalog"),sportProducts,sportProductCard);
+ sportCatalogController=window.mountSportCatalog(document.getElementById("sport-catalog"),sportProducts,sportProductCard,homeProducts?.scrollTo);
  if(new URLSearchParams(location.search).get("search")==="1"){
  const toggle=app.querySelector(".storefront-search-toggle");
  if(matchMedia("(max-width:900px)").matches)toggleStorefrontSearch(toggle,true);
@@ -11248,10 +11248,10 @@ function home(){
 </footer>`;
 }
  function renderProductReviews(product){const container=document.querySelector(".review-card");if(!container)return;const reviews=Array.isArray(product.reviews)?product.reviews.filter(review=>review&&(review.text||(Array.isArray(review.images)&&review.images.length))):[];container.className="product-reviews";container.innerHTML=reviews.map(review=>{const stars=Math.max(0,Math.min(5,Number(review.stars)||0));const images=Array.isArray(review.images)?review.images.filter(Boolean):[];const author=review.author?`<small class="product-review-author">${attr(review.author)}${review.date?` - ${attr(review.date)}`:""}</small>`:"";const rating=stars?`${"\u2605".repeat(stars)}${"\u2606".repeat(5-stars)}`:"Review note";const label=stars?`${stars} of 5 rating`:"Review note without rating";return `<article class="product-review"><div class="product-review-stars" aria-label="${label}">${rating}</div>${review.text?`<p class="product-review-text">${attr(review.text)}</p>`:""}${author}${images.length?`<div class="product-review-images">${images.map((image,index)=>`<img src="${attr(image)}" alt="${attr(product.name||product.id)} feedback image ${index+1}" loading="lazy">`).join("")}</div>`:""}</article>`}).join("")||`<div class="product-review-empty">No real customer feedback has been added yet.</div>`}
- let disposeLooks, disposeStore;
+ let homeProducts, disposeStore;
  function render(){
- disposeLooks?.();
- disposeLooks = null;
+ homeProducts?.destroy();
+ homeProducts = null;
  disposeStore?.();
  disposeStore = null;
  sportCatalogController?.destroy();
@@ -11283,7 +11283,10 @@ function home(){
    requestAnimationFrame(() => target.scrollIntoView({block:"start"}));
    return true;
  }
- addEventListener("hashchange", () => { if (!scrollToHomeSection()) render(); });
+ addEventListener("hashchange", () => {
+   if (!location.hash && app.querySelector(".ts-home-main")) return;
+   if (!scrollToHomeSection()) render();
+ });
  render();
  if(!window.SITE_DATA){
  setInterval(async()=>{

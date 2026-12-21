@@ -206,7 +206,7 @@
   display:flex;align-items:center;justify-content:center;height:68%;width:36%;position:relative;
 }
 .ts-inspect-display::before {content:"";position:absolute;top:1%;right:-16%;left:-35%;height:10px;border-radius:6px;background:linear-gradient(#222,#c1c6c8 25%,#4b504e 54%,#181a1a);box-shadow:0 46px 6px #30241324}
-.ts-inspect-display .ts-garment {width:100%}
+.ts-inspect-display .ts-garment {position:absolute;inset:0;width:100%;transform-origin:center top;pointer-events:none}
 .ts-inspect-display > :is(.ts-inspect-prev,.ts-inspect-next) {
   position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;
   width:42px;height:42px;border-radius:50%;background:#fffc;box-shadow:0 2px 14px #242a2614;
