@@ -1,0 +1,150 @@
+/* The Studio preview is a local render. No 3D engine is loaded on the homepage. */
+@layer tsDesign {
+  #app .ts-design {
+    position: relative;
+    box-sizing: border-box;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    align-items: center;
+    width: var(--content, min(1380px, 92vw));
+    max-width: 100%;
+    margin: var(--section-gap, clamp(42px, 5.5vw, 84px)) auto;
+    padding: 0;
+    overflow: hidden;
+    color: white !important;
+    background:
+      linear-gradient(113deg, transparent 52%, #51bb9b12 52% 54%, transparent 54% 55%, #51bb9b18 55% 57%, transparent 57%),
+      radial-gradient(ellipse 62% 125% at 84% 48%, #137a67, transparent 75%),
+      #082d28 !important;
+    border: 0;
+    border-radius: 16px;
+    font-family: var(--ts-font, sans-serif);
+    text-align: left;
+    text-shadow: none !important;
+  }
+  #app .ts-design-copy {
+    position: relative;
+    z-index: 1;
+    padding: clamp(40px, 4vw, 66px) 0 clamp(40px, 4vw, 66px) clamp(30px, 5vw, 78px);
+  }
+  #app .ts-design-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 16px;
+    font: 800 13px/1.4 Arial, sans-serif;
+    letter-spacing: .14em;
+    color: var(--ts-lime, #d5fa55) !important;
+  }
+  #app .ts-design-kicker::before {
+    content: "";
+    width: 24px;
+    height: 14px;
+    transform: skew(-21deg);
+    background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px);
+  }
+  #app #ts-design-heading {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: #fff !important;
+    font-size: clamp(34px, 3.6vw, 56px);
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: .01em;
+    text-align: left;
+    text-shadow: none !important;
+  }
+  #app .ts-design-desc {
+    margin: 20px 0 26px;
+    font-size: clamp(14px, 1.1vw, 16px);
+    line-height: 1.9;
+    text-wrap: pretty;
+    color: #dcf2eb !important;
+  }
+  #app .ts-design-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+  }
+  #app .ts-design-start {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 23px;
+    border-radius: 7px;
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 800;
+    color: var(--ts-ink, #102521) !important;
+    background: var(--ts-lime, #d5fa55) !important;
+    text-decoration: none !important;
+    box-sizing: border-box;
+  }
+  #app .ts-design-start:hover { background: #e6ff92 !important; }
+  #app .ts-design-legacy {
+    padding: 8px 0;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+    text-underline-offset: 5px;
+    text-decoration: underline !important;
+    text-decoration-color: #ffffff77 !important;
+    color: #eef8f5 !important;
+  }
+  #app .ts-design-legacy:hover { color: var(--ts-lime, #d5fa55) !important; }
+  #app .ts-design-preview {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 28px 0;
+    min-width: 0;
+    z-index: 0;
+  }
+  #app .ts-design-preview::before,
+  #app .ts-design-preview::after {
+    content: "";
+    position: absolute;
+    width: 93%;
+    aspect-ratio: 1;
+    border: 1px solid #c6ffce39;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+  }
+  #app .ts-design-preview::after { width: 104%; border-color: #c6ffce21; }
+  #app .ts-design-preview img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(12px 22px 16px #001e1d60);
+  }
+  @media (max-width: 850px) {
+    #app .ts-design { grid-template-columns: 1fr 1fr; }
+    #app .ts-design-copy { padding: 33px 0 32px 26px; }
+    #app .ts-design-links { flex-direction: column; align-items: start; gap: 8px; }
+    #app .ts-design-desc { margin: 16px 0 20px; }
+    #app .ts-design-desc br { display: none; }
+  }
+  @media (max-width: 680px) {
+    #app .ts-design {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: stretch;
+      background: radial-gradient(ellipse 90% 45% at 52% 20%, #137a67, transparent 90%), #082d28 !important;
+    }
+    #app .ts-design-preview { width: min(95%, 370px); margin: 0 auto; padding: 22px 0 8px; }
+    #app .ts-design-preview::before, #app .ts-design-preview::after { width: 100%; }
+    #app .ts-design-preview::after { width: 110%; }
+    #app .ts-design-copy { padding: 25px clamp(20px, 6vw, 40px) 22px; }
+    #app .ts-design-kicker { margin-bottom: 12px; font-size: 12px; }
+    #app #ts-design-heading { font-size: clamp(26px, 7.6vw, 36px); }
+    #app .ts-design-links { align-items: center; }
+    #app .ts-design-start { width: 100%; }
+  }
+}

@@ -1,0 +1,258 @@
+/* Virtual shop — a square room with a 730-unit radius. */
+.ts-store {
+  --shop-ink:#142320;
+  --shop-motion: .68s cubic-bezier(.22,.8,.24,1);
+  color:var(--shop-ink); font-family:var(--ts-font,Arial,sans-serif);
+  margin: clamp(44px,6vw,88px) auto; width:min(92vw,1380px); scroll-margin-top:90px;
+}
+.ts-home-main .ts-store[id] {scroll-margin-top:115px}
+.ts-store *, .ts-store *::before, .ts-store *::after {box-sizing:border-box}
+.ts-store a {color:inherit;text-decoration:none}
+.ts-store button {border:0; color:inherit; padding:0; background:none; cursor:pointer; font:inherit}
+.ts-store-heading {display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.ts-store-heading h2 {display:flex;flex-wrap:wrap;gap:7px 20px;align-items:baseline;margin:0;font-size:15px;font-weight:700;line-height:1.25}
+.ts-store-heading h2 span {font:900 clamp(32px,4.2vw,62px)/1 Arial,sans-serif;letter-spacing:-.065em}
+.ts-store-heading p {display:flex;align-items:center;font-size:13px;font-weight:500;margin:0 0 3px;line-height:1.3;color:#46534e}
+.ts-store-heading svg {margin-right:9px}
+.ts-store-stage {
+  --ts-lens:606px; position:relative; isolation:isolate; overflow:hidden; overflow:clip; width:100%;
+  height:clamp(550px,53vw,765px);background:#dedbd3;user-select:none;-webkit-user-select:none;
+  touch-action:pan-y pinch-zoom;
+}
+.ts-store:not([data-ready]) .ts-store-stage {height:112px}
+.ts-store-viewport {
+  position:absolute;inset:0;cursor:grab;
+}
+.ts-store-viewport:active {cursor:grabbing}
+.ts-store-world {
+  position:absolute;inset:0;perspective:var(--ts-lens);perspective-origin:50% 46%;transition:perspective var(--shop-motion);
+  --ts-pose:translateZ(var(--ts-lens)) rotateY(var(--ts-turn,0deg));
+}
+.ts-store-world > * {transition:transform var(--shop-motion)}
+.ts-store-world.ts-turning > * {transition:none}
+.ts-wall,.ts-store-ground,.ts-store-ceiling {position:absolute;left:calc(50% - 731px);width:1462px;backface-visibility:hidden}
+.ts-store-ground,.ts-store-ceiling {height:1462px;top:calc(46% - 731px);pointer-events:none}
+.ts-store-ground {
+  transform:var(--ts-pose) rotateX(90deg) translateZ(-267px);
+  background:
+    radial-gradient(ellipse closest-side,#ebebe5 0%,#e3e1d952 83%,#928c8045 96%,#847d6e88 100%) center/142% 142%,
+    repeating-linear-gradient(90deg,transparent 0 365px,#4d3a2615 365px 366px),
+    repeating-linear-gradient(0deg,transparent 0 365px,#36261412 365px 366px),
+    #d7d4cb;
+  box-shadow:inset 0 0 65px #33271438;
+}
+.ts-store-ceiling {transform:var(--ts-pose) rotateX(-90deg) translateZ(-375px);background:#e5e5df;box-shadow:inset 0 0 80px #635f555f}
+.ts-wall {
+  --shop-wall:#e2e1db;
+  top:calc(46% - 376px);height:644px;overflow:hidden;
+  transform:var(--ts-pose) rotateY(var(--ts-face)) translateZ(-730px);
+  background:
+    radial-gradient(ellipse 31% 87% at 50% 36%,#fffefa99,transparent 88%),
+    radial-gradient(ellipse 17% 70% at 23% 42%,#fffbed85,transparent),
+    radial-gradient(ellipse 17% 70% at 77% 42%,#fffbed80,transparent),
+    radial-gradient(#3221050f .68px,transparent .9px) left top / 5px 5px,
+    linear-gradient(90deg,#19140d30,transparent 9% 91%,#19140d34),
+    var(--shop-wall);
+  box-shadow:inset 0 14px 60px #19150821;
+  border-bottom:9px solid #c5c2ba;
+}
+.ts-wall::before,.ts-wall::after {
+  position:absolute;top:8%;width:152px;height:5px;left:calc(50% - 76px);background:#fffef7;border-radius:60%;
+  box-shadow:0 3px 7px #fff,0 0 32px 9px #fffde1, 0 36px 84px 33px #fffef463;
+}
+.ts-wall::before {content:"";margin-left:-394px}
+.ts-wall::after {content:"";margin-left:394px}
+.ts-store-sign {
+  display:flex;align-items:center;justify-content:center;gap:10px;position:absolute;top:102px;left:0;width:100%;color:#202d29;
+  text-shadow:0 2px 0 #777c78,0 8px 10px #27180834;letter-spacing:-.045em;
+  font:italic 1000 38px/.9 Arial,sans-serif;
+}
+.ts-store-sign i {display:block;width:44px;height:38px;background:currentColor;mask:url(/assets/theme-mark.svg) center/contain no-repeat}
+.ts-wall-badminton {--shop-wall:#cbd9ce}
+.ts-wall-kids {--shop-wall:#ebe6d9}
+.ts-wall-basketball {--shop-wall:#cbc7c1}
+.ts-store-display {position:absolute;left:50%}
+.ts-display-rail {
+  top:210px;height:8px;width:1186px;margin-left:-593px;
+  background:linear-gradient(#1d2121,#aaacac 28%,#444747 54%,#151818 75%);border-radius:9px;
+  box-shadow:7px 37px 5px #44361e2f,5px 5px 8px #44361e22
+}
+.ts-display-rail::before,.ts-display-rail::after {
+  content:"";position:absolute;width:26px;height:8px;top:-5px;background:linear-gradient(#aab0ad,#262a27);border-radius:6px;
+  transform:rotate(-30deg);box-shadow:10px 7px 10px #39200339
+}
+.ts-display-rail::before {left:0}
+.ts-display-rail::after {right:0;transform:rotate(30deg)}
+.ts-piece {position:relative;display:flex;align-items:flex-start;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ts-display-rail .ts-piece {
+  height:320px;width:119px;position:absolute;left:50%;margin-left:-59.5px;top:-3px;
+  transform:translateX(var(--ts-x));transition:transform .44s cubic-bezier(.22,.72,.21,1);
+}
+.ts-garment {
+  height:100%;position:relative;display:flex;justify-content:center;
+  filter:drop-shadow(2px 4px 3px #30261424) drop-shadow(15px 55px 11px #3728103f);
+}
+.ts-display-rail .ts-garment {
+  flex:none;width:248px;transform:perspective(1200px) rotateY(var(--ts-tilt));transform-origin:50% 5%;
+  transition:transform .46s cubic-bezier(.22,.72,.21,1);
+}
+.ts-display-rail .ts-piece.ts-pick {z-index:1}
+.ts-display-rail .ts-piece.ts-pick .ts-garment {transform:none}
+.ts-display-rail .ts-piece:not(.ts-pick) .ts-garment {pointer-events:none}
+/* The hook faces the bar even while the hanger rotates below it. A fixed
+   bend fits the rail and the straight stem reaches the collar at any zoom. */
+.ts-display-rail .ts-piece::before,.ts-inspect-display .ts-garment::before {
+  content:"";position:absolute;pointer-events:none;left:calc(50% - 12px);width:24px;
+  top:calc(var(--bar-axis,7px) - 9px);bottom:89.5%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 21'%3E%3Cpath d='M5.5 5.5C8 -1 18 0 18 8C18 13 12 13 12 18V20' stroke='%232e302f' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 5Q8.5 0 14 2M17.5 5Q19 10 15.5 11.5M11.8 16V20' stroke='%23d2d1c9' stroke-width='1' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center top / 24px 21px no-repeat,
+    linear-gradient(90deg,#373a37,#adaea8 36%,#30302e 72%) center bottom / 3px calc(100% - 18px) no-repeat;
+  filter:drop-shadow(1px 1px 1px #332b2538);
+}
+/* Size the shoulder to the height of the garment, independent of the
+   width of its display bay. Only the crown shows above the neckline. */
+.ts-hanger {
+  position:absolute;left:50%;transform:translateX(-50%);height:24%;aspect-ratio:1.48;
+  top:0;pointer-events:none;
+}
+.ts-hanger i {
+  position:absolute;top:calc(42% - 3px);left:calc(50% - 3px);width:6px;height:5px;
+  background:linear-gradient(90deg,#403e36,#b7b3a9 36%,#59554c 68%,#393732);border-radius:1px;
+}
+.ts-hanger::after {
+  content:"";position:absolute;inset:42% 0 0;
+  background:linear-gradient(105deg,#71431f,#c49053 30%,#e9c28e 46%,#dca86b 65%,#774922);
+  clip-path:polygon(0 100%,3% 84%,23% 33%,37% 9%,44% 1%,50% 0,56% 1%,63% 9%,77% 33%,97% 84%,100% 100%);
+}
+.ts-wall-basketball .ts-hanger {aspect-ratio:1.04}
+.ts-cut {
+  --shoulder:35%;--cuff:40%;--armpit:20%;--waist:23%;--hem:20%;--of:97%;--seam:10%;
+  position:relative;display:block;top:13%;height:87%;flex:none;overflow:hidden;
+  clip-path:polygon(0 var(--shoulder),8% calc(var(--seam) + 5%),12% var(--seam),36% var(--neck,1%),39% 0,61% 0,64% var(--neck,1%),88% var(--seam),92% calc(var(--seam) + 5%),100% var(--shoulder),
+    84% var(--cuff),82% calc(var(--cuff) - 5%),calc(100% - var(--armpit)) var(--cuff),calc(100% - var(--waist)) 60%,calc(100% - var(--hem)) var(--of),66% 99%,50% 100%,34% 99%,var(--hem) var(--of),var(--waist) 60%,var(--armpit) var(--cuff),18% calc(var(--cuff) - 5%),16% var(--cuff));
+}
+.ts-cut img {position:absolute;display:block;max-width:none;max-height:none;pointer-events:none;object-fit:fill}
+.ts-cut::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#291d0d24,transparent 28% 72%,#291d0d23);pointer-events:none}
+.ts-wall-badminton .ts-cut {--shoulder:40%;--cuff:45%;--waist:24%;--hem:17%;--seam:13%;--neck:3%}
+.ts-wall-badminton .ts-cut:is([data-ts-model^="bd-07"],[data-ts-model^="bd-10"]) {--seam:15%;--neck:4.9%}
+.ts-wall-football .ts-cut[data-ts-model^="jp4"]:not([data-ts-model="jp41"]) {--shoulder:39%;--cuff:44%;--waist:21%;--hem:19%}
+.ts-wall-football .ts-cut[data-ts-model="jp32"] {--cuff:45%;--shoulder:40%}
+.ts-wall-kids .ts-cut {--shoulder:38%;--cuff:46%;--armpit:23%;--hem:17%;--seam:16%;--neck:2%}
+.ts-wall-basketball .ts-cut {clip-path:polygon(33% 0,67% 0,89% 5.8%,88% 18%,99% 33%,92% 52%,98% 97%,78% 99%,50% 100%,18% 99%,1% 97%,8% 52%,1% 33%,12% 18%,11% 5.8%)}
+.ts-display-locker {
+  top:160px;width:var(--ts-locker-width,746px);height:433px;padding:12px;display:grid;
+  transform:translateX(calc(-50% + var(--ts-shift,0px))) scale(var(--ts-locker-scale,1));
+  grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:9px;
+  background:repeating-linear-gradient(91deg,#fff2 1px,transparent 2px 8px,#45221208 9px),#cdab7d;
+  box-shadow:0 2px #734b32,1px -2px #f6e2be,14px 28px 21px #20140836;
+  transition:transform var(--shop-motion),width var(--shop-motion);
+}
+.ts-display-locker .ts-piece {
+  background:radial-gradient(ellipse at 50% -25%, #f8dbac,#d9b987 72%);box-shadow:inset 0 10px 21px #59310652,inset 0 -5px 8px #59310629;
+  border-bottom:1px solid #ffe6c4;
+}
+.ts-display-locker .ts-piece::before {
+  content:"";position:absolute;top:5px;left:26%;width:48%;height:1px;background:#fff;
+  box-shadow:0 3px 8px 3px #fff4d5aa;
+}
+/* A peg fixed into each back panel holds the hanger. Its center stays
+   at 14px from the top when the highlighted kit moves forward. */
+.ts-display-locker .ts-garment {
+  margin-top:8px;width:147px;height:170px;transform-origin:50% 6px;
+  filter:drop-shadow(3px 8px 4px #36240150);transition:transform .35s;
+}
+.ts-display-locker .ts-pick .ts-garment {transform:scale(1.065)}
+.ts-display-locker .ts-piece::after {
+  content:"";position:absolute;top:8px;left:calc(50% - 6px);width:12px;height:12px;
+  background:radial-gradient(circle at 43% 39%,#e5ded1,#55514a 32%,#2b2926 40%,#9f9382 52%,#504b43 67%,#21201e 70%);
+  border-radius:50%;box-shadow:1px 2px 2px #4c351c47;pointer-events:none;
+}
+.ts-display-locker .ts-hanger i {
+  top:6px;left:calc(50% - 1.25px);height:calc(42% - 5px);width:2.5px;
+}
+.ts-display-locker .ts-piece.ts-pick {box-shadow:inset 0 6px 30px #fffbe3;background:#f5d6a7}
+.ts-store-id,.ts-store-zoom,.ts-store-select,.ts-store-tabs {position:absolute;z-index:1}
+.ts-store-id {display:flex;gap:10px;align-items:center;top:26px;left:28px;font-size:12px;letter-spacing:.06em;color:#192521}
+.ts-store-id span {font-variant-numeric:tabular-nums;color:#4c534f}
+.ts-store-id b {font-weight:800}
+.ts-store button.ts-store-zoom,.ts-store button.ts-inspect-close {
+  top:18px;right:20px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 16px;
+  background:#fffc;border-radius:28px;height:40px;box-shadow:0 2px 6px #242a2610;font-size:13px;font-weight:600
+}
+.ts-store-zoom svg {width:16px;height:16px}
+.ts-store-select,.ts-store-tabs {
+  display:flex;align-items:center;justify-content:center;left:50%;transform:translateX(-50%);
+  margin:0;white-space:nowrap;
+}
+.ts-store-select {bottom:96px;gap:8px}
+.ts-store-select button {display:flex;align-items:center;justify-content:center;height:42px;border-radius:40px;background:#fffc;box-shadow:0 2px 14px #242a260d}
+.ts-store-select button:not(:nth-child(2)) {width:42px}
+.ts-store-select button:nth-child(2) {gap:9px;padding:0 15px 0 18px;font-size:14px;font-weight:700}
+.ts-store-select button:nth-child(2) svg {width:16px}
+.ts-store-tabs {
+  bottom:25px;padding:5px;border-radius:40px;background:#fffefaed;box-shadow:0 3px 22px #0002;gap:2px;
+  max-width:calc(100% - 20px)
+}
+.ts-store-tabs a {font-size:13px;font-weight:700;line-height:1;padding:14px 23px;border-radius:35px;transition:background .2s}
+.ts-store-tabs a:hover,.ts-store-select button:hover,.ts-store button.ts-store-zoom:hover {background:#fff}
+.ts-store-tabs [aria-current=true],.ts-store-tabs [aria-current=true]:hover {background:var(--shop-ink);color:white}
+.ts-store-inspect {
+  position:absolute;z-index:2;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(36px,10vw,150px);
+  background:radial-gradient(ellipse at 33% 28%,#fdfbf5,#ebeae5 53%,#cccbc4);
+  animation:tsInspectIn .35s cubic-bezier(.25,.8,.25,1) both;
+}
+.ts-inspect-display {
+  --bar-axis:calc(1% + 5px);--arrow-offset:-20px;
+  display:flex;align-items:center;justify-content:center;height:68%;width:36%;position:relative;
+}
+.ts-inspect-display::before {content:"";position:absolute;top:1%;right:-16%;left:-35%;height:10px;border-radius:6px;background:linear-gradient(#222,#c1c6c8 25%,#4b504e 54%,#181a1a);box-shadow:0 46px 6px #30241324}
+.ts-inspect-display .ts-garment {width:100%}
+.ts-inspect-display > :is(.ts-inspect-prev,.ts-inspect-next) {
+  position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;
+  width:42px;height:42px;border-radius:50%;background:#fffc;box-shadow:0 2px 14px #242a2614;
+}
+.ts-inspect-display > .ts-inspect-prev {left:var(--arrow-offset)}
+.ts-inspect-display > .ts-inspect-next {right:var(--arrow-offset)}
+.ts-inspect-display > button:hover {background:#fff}
+.ts-inspect-display > button:active {background:#eff4ee}
+.ts-inspect-info {position:relative;font-size:16px;padding:32px;max-width:358px;width:36%;border:1px solid #fff;border-radius:20px;background:#fffffff0;box-shadow:4px 22px 44px #16160c16}
+.ts-inspect-info span {font-size:11px;font-weight:700;letter-spacing:.12em;color:#58665d}
+.ts-inspect-info h3 {font-size:clamp(17px,1.8vw,23px);line-height:1.55;margin:7px 0 12px}
+.ts-inspect-info p {margin:0 0 22px;font-size:15px;font-weight:600}
+.ts-inspect-info a,.ts-inspect-info button {display:flex;justify-content:center;align-items:center;gap:12px;font-size:14px;font-weight:700;width:100%;height:46px;border-radius:24px}
+.ts-inspect-info a {background:var(--shop-ink);color:white}
+.ts-inspect-info button {margin-top:8px;border:1px solid #ccd0ca}
+.ts-inspect-info button[hidden] {display:none}
+.ts-inspect-info a:hover {background:#006552}
+.ts-inspect-info button:hover {background:#eef2ee}
+.ts-store button.ts-inspect-close {position:absolute;z-index:1;top:18px;right:20px;width:42px;padding:0}
+@keyframes tsInspectIn {from{opacity:0;transform:scale(.975)}}
+@media (max-width:960px) {
+  .ts-store-heading p span {display:none}
+  .ts-store-inspect {gap:5%}
+  .ts-inspect-info {width:43%;padding:22px}
+  .ts-inspect-display {height:54%;width:39%}
+}
+@media (max-width:700px) {
+  .ts-store {width:100%}
+  .ts-store-heading {align-items:flex-start;flex-direction:column;margin:0 4vw 14px}
+  .ts-store-heading h2 {flex-direction:column;gap:6px;font-size:13px}
+  .ts-store-heading p {font-size:12px}
+  .ts-store-stage {height:clamp(518px,70svh,625px)}
+  .ts-store-id {top:24px;left:14px;font-size:10px}
+  .ts-store button.ts-store-zoom {top:12px;right:14px;font-size:12px;padding:0 12px}
+  .ts-store-select {bottom:83px;gap:6px}
+  .ts-store-select button:nth-child(2) {font-size:clamp(10px,3vw,12px);padding:0 12px;gap:5px}
+  .ts-store-tabs {bottom:20px;gap:0}
+  .ts-store-tabs a {font-size:clamp(11px,3vw,13px);padding:14px clamp(8px,3vw,16px)}
+  .ts-store-inspect {flex-direction:column;justify-content:space-evenly;gap:0}
+  .ts-inspect-display {width:min(100%,420px);height:43%;--bar-axis:calc(1% + 3.5px);--arrow-offset:clamp(10px,50% - 149px,26px)}
+  .ts-inspect-display::before {right:-50%;left:-50%;height:7px}
+  .ts-inspect-info {width:90%;padding:15px 19px}
+  .ts-inspect-info h3 {margin:4px 0;font-size:16px}
+  .ts-inspect-info p {margin:5px 0 12px;font-size:13px}
+  .ts-inspect-info a,.ts-inspect-info button {height:40px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .ts-store * {transition:none!important;animation:none!important}
+}

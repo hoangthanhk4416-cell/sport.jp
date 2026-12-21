@@ -1490,6 +1490,8 @@ def generate_seo_pages(site_root: Path, site: dict):
         
     # Add extra guide pages
     extra_pages = ["/pages/custom-uniform-order/", "/pages/color-font-guide/", "/pages/order-form-guide/", "/pages/team-custom-faq/"]
+    if (site_root / "design/studio/index.html").is_file():
+        extra_pages.append("/design/studio/")
     for ep in extra_pages:
         xml.append(f'  <url><loc>{SITE_URL}{ep}</loc><lastmod>{today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>')
 

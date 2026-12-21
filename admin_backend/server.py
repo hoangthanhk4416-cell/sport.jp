@@ -49,6 +49,7 @@ ONLINE_MODE = (
 )
 ADMIN_ORIGIN = os.environ.get("TEAMSPIRIT_ADMIN_ORIGIN", "https://teamspiritsport.jp").rstrip("/")
 SESSION_TTL = 7 * 24 * 60 * 60
+SITE_DATA_RE = re.compile(r"<script>window\.SITE_DATA\s*=\s*(\{.*?\});</script>", re.S)
 
 
 def yen_price(value, fallback):
@@ -63,8 +64,36 @@ def bundled_root():
     return Path(__file__).resolve().parent / "seed"
 
 
+def storefront_source(seed_site):
+    """Prefer the deployed storefront in a checkout, even if startup sync fails."""
+    if not getattr(sys, "frozen", False):
+        repo = Path(__file__).resolve().parents[1]
+        index = repo / "index.html"
+        if (repo / "CNAME").is_file() and index.is_file() and SITE_DATA_RE.search(index.read_text(encoding="utf-8")):
+            return repo
+    return seed_site
+
+
+def refresh_homepage(source, seed_site, target):
+    source_index = source / "index.html"
+    if not source_index.is_file():
+        return
+    html = source_index.read_bytes().decode("utf-8")
+    if target.is_file():
+        previous = SITE_DATA_RE.search(target.read_bytes().decode("utf-8"))
+        # The repository includes a partial runtime with the old bundled data.
+        # Only that exact initial payload may be replaced by the public catalog.
+        seed_index = seed_site / "index.html"
+        seed_data = SITE_DATA_RE.search(seed_index.read_bytes().decode("utf-8")) if seed_index.is_file() else None
+        if previous and (not seed_data or previous[1] != seed_data[1]):
+            html = SITE_DATA_RE.sub(lambda _: previous[0], html, count=1)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(html.encode("utf-8"))
+
+
 def prepare_root():
     seed = bundled_root()
+    source = storefront_source(seed / "site")
     if getattr(sys, "frozen", False):
         preferred = Path(sys.executable).resolve().parent / DATA_FOLDER_NAME
         fallback = Path.home() / "Documents" / DATA_FOLDER_NAME
@@ -73,38 +102,27 @@ def prepare_root():
         fallback = preferred
     for target in (preferred, fallback):
         try:
-            if not target.exists():
+            fresh_install = not target.exists()
+            if fresh_install:
                 shutil.copytree(seed, target)
-            else:
+            if not fresh_install or source != seed / "site":
                 editor_seed = seed / "editor"
                 if editor_seed.exists():
                     shutil.copytree(editor_seed, target / "editor", dirs_exist_ok=True)
                 # Refresh the website shell/SEO on every app update while preserving
                 # the user's products, banners, links and other SITE_DATA edits.
-                seed_index = seed / "site" / "index.html"
                 target_index = target / "site" / "index.html"
-                if seed_index.exists() and target_index.exists():
-                    data_pattern = re.compile(r"<script>window\.SITE_DATA\s*=\s*(\{.*?\});</script>", re.S)
-                    old_html = target_index.read_text(encoding="utf-8")
-                    fresh_html = seed_index.read_text(encoding="utf-8")
-                    old_data = data_pattern.search(old_html)
-                    if old_data:
-                        fresh_html = data_pattern.sub(
-                            lambda _match: f"<script>window.SITE_DATA={old_data.group(1)};</script>",
-                            fresh_html,
-                            count=1,
-                        )
-                    target_index.write_text(fresh_html, encoding="utf-8")
+                refresh_homepage(source, seed / "site", target_index)
                 for filename in ("robots.txt", "sitemap.xml"):
                     source_file = seed / "site" / filename
                     if source_file.exists():
                         shutil.copy2(source_file, target / "site" / filename)
-                seed_assets = seed / "site" / "assets"
-                if seed_assets.exists():
-                    shutil.copytree(seed_assets, target / "site" / "assets", dirs_exist_ok=True)
+                for folder in ("assets", "design"):
+                    if (source / folder).is_dir():
+                        shutil.copytree(source / folder, target / "site" / folder, dirs_exist_ok=True)
                 if target_index.exists():
                     refreshed_html = target_index.read_text(encoding="utf-8")
-                    refreshed_data = data_pattern.search(refreshed_html)
+                    refreshed_data = SITE_DATA_RE.search(refreshed_html)
                     if refreshed_data:
                         generate_seo_pages(target / "site", json.loads(refreshed_data.group(1)))
             return target
@@ -260,7 +278,6 @@ def admin_session_secret_():
     return hashlib.sha256(("TEAMSPIRIT-JP:" + secret).encode("utf-8")).digest()
 
 
-SITE_DATA_RE = re.compile(r"<script>window\.SITE_DATA\s*=\s*(\{.*?\});</script>", re.S)
 NOTICE_OVERRIDE_RE = re.compile(r"\s*<script>window\.SITE_DATA\.topNotice\s*=\s*(.*?);</script>\s*", re.S)
 
 
