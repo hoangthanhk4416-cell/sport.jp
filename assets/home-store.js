@@ -51,12 +51,12 @@
       '<div class="ts-store-viewport"><div class="ts-store-world"><div class="ts-store-ground"></div><div class="ts-store-ceiling"></div></div></div>' +
       '<div class="ts-store-id"><span></span><b></b></div><button class="ts-store-zoom" type="button"></button>' +
       '<div class="ts-store-select"><button type="button" aria-label="前のウェア">' + icon('prev') + '</button><button type="button" aria-live="polite"></button><button type="button" aria-label="次のウェア">' + icon('next') + '</button></div>')
-    const camera = stage.querySelector('.ts-store-viewport')
-    const world = camera.firstElementChild
+    const world = stage.querySelector('.ts-store-world')
     const zoom = stage.querySelector('.ts-store-zoom')
     const controls = stage.querySelector('.ts-store-select')
     const [prev, name, next] = controls.children
-    let turn = 0, active = shop[0], closer = false, dragging, blockClick = false, ignoreHover = 0
+    let turn = 0, active = shop[0], closer = false, ignoreHover = 0
+    let dragging = null, blockClick = false
     const product = idx => lookup.get('teamspirit-' + active.pieces[idx][0])
     const url = p => '/products/' + encodeURIComponent(p.seoSlug || p.id) + '/'
     const load = rack => rack.el.querySelectorAll('[data-photo]').forEach(img => {
@@ -65,8 +65,15 @@
     })
     const setCamera = () => {
       const w = stage.clientWidth, h = stage.clientHeight
+      if (!w || !h) return
       const perspective = Math.max(h*.80, Math.min(w*.45, h*1.07))
       stage.style.setProperty('--ts-lens', (closer ? perspective*1.18 : perspective) + 'px')
+      // Fit all three columns between the edges of the unzoomed viewport.
+      // Compress the gaps first, then scale the cabinet on narrow phones.
+      const available = (w - 12) * 730 / perspective
+      const cabinet = closer ? 746 : Math.max(642, Math.min(746, available))
+      stage.style.setProperty('--ts-locker-width', cabinet + 'px')
+      stage.style.setProperty('--ts-locker-scale', closer ? 1 : Math.min(1, available / cabinet))
       zoom.innerHTML = icon(closer ? 'minus' : 'plus') + (closer ? '全体を見る' : '近くで見る')
       zoom.setAttribute('aria-pressed', String(closer))
       arrange(active)
@@ -89,7 +96,7 @@
       })
       if (type==='locker') {
         const dx = (selected % 3 - 1) * -236
-        rack.rail.style.setProperty('--ts-shift', (width<650 ? dx : 0)+'px')
+        rack.rail.style.setProperty('--ts-shift', (closer && width<650 ? dx : 0)+'px')
       }
       if (active!==rack) return
       name.textContent = shortName(product(selected))
@@ -144,7 +151,7 @@
         button.addEventListener('click',event => {
           if (event.metaKey||event.ctrlKey||event.altKey||event.shiftKey) return
           event.preventDefault()
-          if (active!==rack||blockClick) return
+          if (active!==rack) return
           choose(index)
           inspect()
         })
@@ -176,73 +183,123 @@
         if (e.target.closest('.ts-piece')) active.buttons[active.selected].focus({preventScroll:true})
       }
     })
-    camera.addEventListener('pointerdown',e=>{
-      if (e.button!==0 || !e.isPrimary) return
-      blockClick=false
-      dragging={x:e.clientX,y:e.clientY,id:e.pointerId,delta:0}
-    })
-    camera.addEventListener('pointermove',e=>{
-      if (e.pointerId!==dragging?.id) return
-      const dx = dragging.x-e.clientX
-      if (!dragging.delta && (Math.abs(dx)<7 || Math.abs(e.clientY-dragging.y)>Math.abs(dx))) return
-      if (!dragging.delta) {
-        camera.setPointerCapture(e.pointerId)
-        world.classList.add('ts-turning')
+    // The entire stage accepts a swipe, including the links and the control bar.
+    // Keep ordinary taps on their original targets until movement is horizontal.
+    stage.addEventListener('dragstart', event => event.preventDefault())
+    stage.addEventListener('click', event => {
+      if (!blockClick || event.detail === 0) return
+      event.preventDefault()
+      event.stopImmediatePropagation()
+    }, true)
+    stage.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || !event.isPrimary) return
+      blockClick = false
+      dragging = {
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        distance: Math.min(480, stage.clientWidth * .68),
+        detail: event.target.closest('.ts-store-inspect')
       }
-      dragging.delta=Math.max(-1,Math.min(1,dx/Math.min(480,stage.clientWidth*.68)))
-      load(shop[wrap(turn+Math.sign(dx),4)])
-      world.style.setProperty('--ts-turn', (turn+dragging.delta)*90+'deg')
     })
-    const finish = event=>{
-      if (event.pointerId!==dragging?.id) return
-      const {delta}=dragging
-      dragging=null
+    stage.addEventListener('pointermove', event => {
+      if (event.pointerId !== dragging?.id) return
+      const dx = dragging.x - event.clientX
+      if (!blockClick) {
+        const dy = dragging.y - event.clientY
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 7) return
+        if (Math.abs(dy) >= Math.abs(dx)) {
+          dragging = null
+          return
+        }
+        stage.setPointerCapture(event.pointerId)
+        blockClick = true
+        if (!dragging.detail) world.classList.add('ts-turning')
+      }
+      if (dragging.detail) return
+      const progress = Math.max(-1, Math.min(1, dx / dragging.distance))
+      const direction = Math.sign(progress)
+      if (direction && dragging.direction !== direction) load(shop[wrap(turn + direction, shop.length)])
+      dragging.direction = direction
+      world.style.setProperty('--ts-turn', (turn + progress) * 90 + 'deg')
+    })
+    function finish(event) {
+      if (event.pointerId !== dragging?.id) return
+      // Transferring implicit touch capture from the shirt fires a bubbling
+      // lostpointercapture on that child. Only the stage can end this drag.
+      if (event.type === 'lostpointercapture' && event.target !== stage) return
+      const {x, detail, distance} = dragging
+      dragging = null
+      if (!blockClick) return
       world.classList.remove('ts-turning')
-      if (delta) {
-        blockClick=true
-        setTimeout(()=>{blockClick=false},180)
-        rotate(turn+(Math.abs(delta)>.19 && event.type!=='pointercancel' ? Math.sign(delta) : 0))
+      const dx = x - event.clientX
+      const threshold = Math.min(48, Math.max(28, distance * .12))
+      const step = event.type === 'pointerup' && Math.abs(dx) >= threshold ? Math.sign(dx) : 0
+      if (detail) {
+        if (step) detail.querySelector(step > 0 ? '.ts-inspect-next' : '.ts-inspect-prev').click()
+      } else {
+        rotate(turn + step)
       }
     }
-    for(const type of ['pointerup','pointercancel','lostpointercapture']) camera.addEventListener(type,finish)
-    camera.addEventListener('pointerleave',event=>{if(!dragging?.delta) finish(event)})
+    for (const type of ['pointerup','pointercancel','lostpointercapture']) stage.addEventListener(type, finish)
+    stage.addEventListener('pointerleave', event => {
+      if (!blockClick && event.pointerType === 'mouse') finish(event)
+    })
     function inspect() {
-      const p=product(active.selected)
       const detail=document.createElement('div')
       detail.className='ts-store-inspect ts-wall-' + active.slug
       detail.setAttribute('role','dialog')
-      detail.setAttribute('aria-label',p.name)
       detail.innerHTML =
         '<button type="button" class="ts-inspect-close" aria-label="閉じる">'+icon('close')+'</button>'+
-        '<div class="ts-inspect-display"><div class="ts-garment">'+hanger+uniform(active.pieces[active.selected])+'</div></div>'+
-        '<div class="ts-inspect-info"><span>'+active.title+'</span><h3></h3><p></p><a></a></div>'
+        '<div class="ts-inspect-display"><div class="ts-garment"></div>'+
+        '<button type="button" class="ts-inspect-prev" aria-label="前のウェア">'+icon('prev')+'</button>'+
+        '<button type="button" class="ts-inspect-next" aria-label="次のウェア">'+icon('next')+'</button></div>'+
+        '<div class="ts-inspect-info"><span>'+active.title+'</span><h3 aria-live="polite"></h3><p></p><a></a></div>'
       const close = detail.firstElementChild
       const info = detail.lastElementChild
       const link = info.querySelector('a')
-      info.querySelector('h3').textContent=p.name.replace(/^TEAMSPIRIT\s*/,'')
-      info.querySelector('p').textContent=p.orderByInquiry?'価格はお問い合わせください':p.setPrice?'上下セット '+p.setPrice:p.price||''
-      link.href=url(p)
       link.innerHTML='商品ページを見る'+icon('go')
       const exit = () => {
         detail.remove()
         for (const child of stage.children) child.inert=false
         name.focus({preventScroll:true})
       }
-      if (!p.orderByInquiry && p.price && typeof window.openProductOptions==='function') {
-        const add=document.createElement('button')
-        add.type='button'
-        add.textContent='サイズ・数量を選択'
-        add.addEventListener('click',()=>{exit();window.openProductOptions(p.id)})
-        info.append(add)
+      const add = document.createElement('button')
+      add.type = 'button'
+      add.textContent = 'サイズ・数量を選択'
+      add.addEventListener('click', () => {
+        exit()
+        window.openProductOptions(product(active.selected).id)
+      })
+      info.append(add)
+      function showItem() {
+        const p = product(active.selected)
+        detail.setAttribute('aria-label', p.name)
+        detail.querySelector('.ts-garment').innerHTML = hanger + uniform(active.pieces[active.selected])
+        info.querySelector('h3').textContent = p.name.replace(/^TEAMSPIRIT\s*/, '')
+        info.querySelector('p').textContent = p.orderByInquiry ? '価格はお問い合わせください' : p.setPrice ? '上下セット ' + p.setPrice : p.price || ''
+        link.href = url(p)
+        add.hidden = p.orderByInquiry || !p.price || typeof window.openProductOptions !== 'function'
+        load({el:detail})
       }
+      function move(step) {
+        choose(active.selected + step)
+        showItem()
+      }
+      detail.querySelector('.ts-inspect-prev').addEventListener('click', () => move(-1))
+      detail.querySelector('.ts-inspect-next').addEventListener('click', () => move(1))
+      showItem()
       for (const child of stage.children) child.inert=true
       stage.append(detail)
-      load({el:detail})
       close.focus({preventScroll:true})
       close.addEventListener('click',exit)
       detail.addEventListener('keydown',event=>{
         event.stopPropagation()
         if (event.key==='Escape') exit()
+        if (event.key==='ArrowLeft' || event.key==='ArrowRight') {
+          event.preventDefault()
+          move(event.key === 'ArrowLeft' ? -1 : 1)
+        }
       })
     }
     setCamera()

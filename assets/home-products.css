@@ -308,12 +308,47 @@
 .ts-lookbook [data-lk="basketball"] .lk-photo img { position:absolute; height:157%; top:-30%; width:157%; left:-28.5%; clip-path:polygon(29% 0,100% 0,100% 100%,0 100%,0 21%,27% 21%) }
 .ts-lookbook :is([data-lk="football"],[data-lk="basketball"]) .lk-photo img { filter:contrast(1.16) }
 .ts-lookbook [data-lk="shell"] .lk-photo img { filter:contrast(1.06) }
-.ts-lookbook :is([data-lk="training"],[data-lk="volley"]) .lk-photo {
+.ts-lookbook [data-lk="volley"] .lk-photo {
   box-shadow:0 16px 34px -16px #141e214d;
   width:88%;
   margin:auto;
 }
-.ts-lookbook [data-lk="training"] .lk-photo { height:auto }
+/* Keep the original product photographs and frame the front garment in each
+   1122 × 1402 poster. Contours follow the actual cuffs, neckline and hem. */
+.ts-lookbook .lk-zip {
+  position:relative;
+  display:block;
+  aspect-ratio:4/5;
+  overflow:hidden;
+  margin:auto;
+  pointer-events:none;
+  filter:drop-shadow(0 4px 3px #15243321) drop-shadow(0 14px 15px #27395329);
+}
+.ts-lookbook .lk-zip img {
+  position:absolute;
+  object-fit:fill;
+  width:216%;
+  height:216%;
+  left:-61%;
+  top:-50%;
+  -webkit-mask:var(--zip-outline) center / 100% 100% no-repeat;
+  mask:var(--zip-outline) center / 100% 100% no-repeat;
+}
+.lk-zip img[src$="/teamspirit-jp27.webp"] {
+  --zip-outline:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1122 1402' preserveAspectRatio='none'><path d='M521 374 Q575 397 636 374 Q646 394 660 400 L742 442 Q778 461 790 531 Q821 679 798 944 Q778 947 751 942 Q745 741 718 630 Q708 689 713 740 L726 929 C707 948 470 958 419 929 Q435 823 435 652 Q407 784 397 951 Q370 954 347 951 Q328 722 364 538 Q376 472 407 450 L503 396 Z'/></svg>");
+}
+.lk-zip img[src$="/teamspirit-jp28.webp"] {
+  --zip-outline:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1122 1402' preserveAspectRatio='none'><path d='M528 352 Q587 366 641 352 Q649 369 672 383 L747 424 C798 451 822 703 797 932 L749 929 Q746 745 719 651 Q713 705 721 796 L729 913 C699 933 461 933 429 913 Q449 751 441 661 Q418 763 405 930 L358 932 C338 748 370 469 409 438 L503 381 Q519 367 528 352Z'/></svg>");
+}
+.lk-zip img[src$="/teamspirit-jp29.webp"] {
+  --zip-outline:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1122 1402' preserveAspectRatio='none'><path d='M521 354 Q574 363 629 354 L651 383 L739 431 Q770 448 780 534 Q805 723 783 930 Q760 931 735 926 Q736 831 722 732 L725 707 Q714 657 705 613 Q695 684 698 732 L716 909 C699 930 463 936 429 911 L441 757 Q446 693 439 610 Q416 758 411 926 Q386 932 363 930 Q339 720 371 506 Q379 451 406 434 L496 384 Q511 374 521 354 Z'/></svg>");
+}
+.lk-zip img[src$="/teamspirit-jp30.webp"] {
+  --zip-outline:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1122 1402' preserveAspectRatio='none'><path d='M526 375 Q582 395 638 375 L660 401 L754 450 Q783 469 795 558 Q829 738 798 951 L751 948 Q747 737 715 629 Q705 696 711 741 L708 776 Q715 809 716 852 L721 926 C691 945 459 950 427 926 L434 818 L443 765 Q432 737 440 694 L433 637 Q406 777 387 950 Q363 954 340 951 Q323 756 362 550 Q374 476 408 452 L502 400 Z'/></svg>");
+}
+.lk-zip img[src$="/teamspirit-jp31.webp"] {
+  --zip-outline:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1122 1402' preserveAspectRatio='none'><path d='M522 364 Q579 368 634 364 L656 396 L741 443 C793 472 814 739 800 943 L750 943 Q739 781 711 650 Q707 721 715 786 L723 918 C693 939 471 945 427 918 L439 774 Q445 711 438 644 Q418 793 400 943 L350 943 Q331 731 370 528 Q381 470 412 447 L500 398 Q512 390 522 364Z'/></svg>");
+}
 .ts-lookbook [data-lk="volley"] .lk-photo { height:auto; aspect-ratio:1; border-radius:50% }
 .ts-lookbook :is([data-lk="training"],[data-lk="volley"]) .lk-sku { display:flex; align-items:center }
 .ts-lookbook .lk-scene > .lk-choices { width:clamp(256px,23%,360px); bottom:9%; right:var(--space) }
@@ -372,14 +407,16 @@ html:has(.ts-lookbook dialog[open]) { overflow:hidden }
   display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
   gap:16px; min-width:0;
 }
-.ts-lookbook .lk-gallery { grid-column:1/-1; touch-action:pan-y pinch-zoom }
-.ts-lookbook .lk-gallery img { width:100%; height:clamp(300px,61svh,760px) }
+.ts-lookbook .lk-gallery { --gallery-height:clamp(300px,61svh,760px); grid-column:1/-1; touch-action:pan-y pinch-zoom }
+.ts-lookbook .lk-gallery > img { width:100%; height:var(--gallery-height) }
+.ts-lookbook .lk-gallery .lk-zip { width:min(100%, var(--gallery-height) * .8); height:auto }
+.ts-lookbook .lk-thumbs .lk-zip { width:80%; height:auto; filter:none }
 .ts-lookbook .lk-split .lk-choices { max-width:410px; min-width:0 }
 .ts-lookbook .lk-split .lk-info h3 { font-size:clamp(25px,2.3vw,36px); line-height:1.2 }
 .ts-lookbook .lk-split .lk-category { margin-top:12px }
 .ts-lookbook .lk-thumbs, .ts-lookbook .lk-navigate { display:flex; gap:8px; align-items:center }
 .ts-lookbook .lk-thumbs button { border:1px solid var(--line); width:min(5vw,72px); aspect-ratio:1 }
-.ts-lookbook .lk-thumbs img { width:100%; height:100% }
+.ts-lookbook .lk-thumbs button > img { width:100%; height:100% }
 .ts-lookbook .lk-thumbs button:is(:hover,[aria-pressed="true"]) { border-color:var(--ink) }
 .ts-lookbook .lk-navigate { grid-column:2; white-space:nowrap; font-size:12px; font-weight:650 }
 .ts-lookbook .lk-navigate button { border:1px solid var(--line) }
@@ -480,7 +517,7 @@ html:has(.ts-lookbook dialog[open]) { overflow:hidden }
   .ts-lookbook .lk-size button { font-size:12px; min-height:42px }
   .ts-lookbook .lk-split { display:block; padding:30px var(--space) max(22px,env(safe-area-inset-bottom)) }
   .ts-lookbook .lk-split .lk-choices { margin:14px auto 0; max-width:none }
-  .ts-lookbook .lk-gallery img { width:100%; height:clamp(202px,34svh,370px) }
+  .ts-lookbook .lk-gallery { --gallery-height:clamp(202px,34svh,370px) }
   .ts-lookbook .lk-detail-photos { column-gap:6px; row-gap:12px }
   .ts-lookbook .lk-thumbs button { width:min(10.8vw,53px) }
   .ts-lookbook .lk-navigate { gap:2px; font-size:11px }
@@ -495,7 +532,7 @@ html:has(.ts-lookbook dialog[open]) { overflow:hidden }
   .ts-lookbook .lk-strip a, .ts-lookbook .lk-strip a.lk-shortcut { font-size:10px }
   .ts-lookbook .lk-detail-photos { grid-template-columns:minmax(0,1fr) }
   .ts-lookbook .lk-navigate { grid-column:1; grid-row:3; justify-content:center; gap:18px }
-  .ts-lookbook .lk-gallery img { height:27svh }
+  .ts-lookbook .lk-gallery { --gallery-height:27svh }
   .ts-lookbook .lk-thumbs { justify-content:center }
   .ts-lookbook .lk-info p { font-size:12px }
 }

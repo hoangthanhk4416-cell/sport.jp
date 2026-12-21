@@ -17,11 +17,11 @@
 .ts-store-stage {
   --ts-lens:606px; position:relative; isolation:isolate; overflow:hidden; overflow:clip; width:100%;
   height:clamp(550px,53vw,765px);background:#dedbd3;user-select:none;-webkit-user-select:none;
+  touch-action:pan-y pinch-zoom;
 }
 .ts-store:not([data-ready]) .ts-store-stage {height:112px}
 .ts-store-viewport {
   position:absolute;inset:0;cursor:grab;
-  touch-action:pan-y pinch-zoom;
 }
 .ts-store-viewport:active {cursor:grabbing}
 .ts-store-world {
@@ -99,38 +99,53 @@
 .ts-display-rail .ts-piece.ts-pick {z-index:1}
 .ts-display-rail .ts-piece.ts-pick .ts-garment {transform:none}
 .ts-display-rail .ts-piece:not(.ts-pick) .ts-garment {pointer-events:none}
-.ts-hanger {position:absolute;width:70%;height:25%;top:0;left:15%}
-.ts-hanger::before {
-  content:"";position:absolute;left:calc(50% - 7px);top:0;width:14px;height:17%;
-  border-radius:50% 50% 12% 12%;border:2px solid #565655;border-bottom:0;transform:rotate(30deg)
+/* The hook faces the bar even while the hanger rotates below it. A fixed
+   bend fits the rail and the straight stem reaches the collar at any zoom. */
+.ts-display-rail .ts-piece::before,.ts-inspect-display .ts-garment::before {
+  content:"";position:absolute;pointer-events:none;left:calc(50% - 12px);width:24px;
+  top:calc(var(--bar-axis,7px) - 9px);bottom:89.5%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 21'%3E%3Cpath d='M5.5 5.5C8 -1 18 0 18 8C18 13 12 13 12 18V20' stroke='%232e302f' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 5Q8.5 0 14 2M17.5 5Q19 10 15.5 11.5M11.8 16V20' stroke='%23d2d1c9' stroke-width='1' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center top / 24px 21px no-repeat,
+    linear-gradient(90deg,#373a37,#adaea8 36%,#30302e 72%) center bottom / 3px calc(100% - 18px) no-repeat;
+  filter:drop-shadow(1px 1px 1px #332b2538);
 }
-.ts-hanger i {position:absolute;top:15%;left:49.5%;height:25%;width:2px;background:#47483e}
+/* Size the shoulder to the height of the garment, independent of the
+   width of its display bay. Only the crown shows above the neckline. */
+.ts-hanger {
+  position:absolute;left:50%;transform:translateX(-50%);height:24%;aspect-ratio:1.48;
+  top:0;pointer-events:none;
+}
+.ts-hanger i {
+  position:absolute;top:calc(42% - 3px);left:calc(50% - 3px);width:6px;height:5px;
+  background:linear-gradient(90deg,#403e36,#b7b3a9 36%,#59554c 68%,#393732);border-radius:1px;
+}
 .ts-hanger::after {
-  content:"";position:absolute;inset:34% 0 0;
-  background:linear-gradient(#845a36,#dbb37d 20%,#ca9b63 35%,#875833 48%,#bd8d50 82%);
-  clip-path:polygon(0 81%,1% 73%,11% 48%,41% 5%,46% 0,54% 0,59% 5%,89% 48%,99% 73%,100% 100%,50% 41%,0 100%);
+  content:"";position:absolute;inset:42% 0 0;
+  background:linear-gradient(105deg,#71431f,#c49053 30%,#e9c28e 46%,#dca86b 65%,#774922);
+  clip-path:polygon(0 100%,3% 84%,23% 33%,37% 9%,44% 1%,50% 0,56% 1%,63% 9%,77% 33%,97% 84%,100% 100%);
 }
+.ts-wall-basketball .ts-hanger {aspect-ratio:1.04}
 .ts-cut {
   --shoulder:35%;--cuff:40%;--armpit:20%;--waist:23%;--hem:20%;--of:97%;--seam:10%;
   position:relative;display:block;top:13%;height:87%;flex:none;overflow:hidden;
-  clip-path:polygon(0 var(--shoulder),8% calc(var(--seam) + 5%),12% var(--seam),36% 1%,39% 0,61% 0,64% 1%,88% var(--seam),92% calc(var(--seam) + 5%),100% var(--shoulder),
+  clip-path:polygon(0 var(--shoulder),8% calc(var(--seam) + 5%),12% var(--seam),36% var(--neck,1%),39% 0,61% 0,64% var(--neck,1%),88% var(--seam),92% calc(var(--seam) + 5%),100% var(--shoulder),
     84% var(--cuff),82% calc(var(--cuff) - 5%),calc(100% - var(--armpit)) var(--cuff),calc(100% - var(--waist)) 60%,calc(100% - var(--hem)) var(--of),66% 99%,50% 100%,34% 99%,var(--hem) var(--of),var(--waist) 60%,var(--armpit) var(--cuff),18% calc(var(--cuff) - 5%),16% var(--cuff));
 }
 .ts-cut img {position:absolute;display:block;max-width:none;max-height:none;pointer-events:none;object-fit:fill}
 .ts-cut::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#291d0d24,transparent 28% 72%,#291d0d23);pointer-events:none}
-.ts-wall-badminton .ts-cut {--shoulder:40%;--cuff:45%;--waist:24%;--hem:17%;--seam:13%}
-.ts-wall-badminton .ts-cut:is([data-ts-model^="bd-07"],[data-ts-model^="bd-10"]) {--seam:15%}
-.ts-wall-badminton .ts-hanger {top:2%}
+.ts-wall-badminton .ts-cut {--shoulder:40%;--cuff:45%;--waist:24%;--hem:17%;--seam:13%;--neck:3%}
+.ts-wall-badminton .ts-cut:is([data-ts-model^="bd-07"],[data-ts-model^="bd-10"]) {--seam:15%;--neck:4.9%}
 .ts-wall-football .ts-cut[data-ts-model^="jp4"]:not([data-ts-model="jp41"]) {--shoulder:39%;--cuff:44%;--waist:21%;--hem:19%}
 .ts-wall-football .ts-cut[data-ts-model="jp32"] {--cuff:45%;--shoulder:40%}
-.ts-wall-kids .ts-cut {--shoulder:38%;--cuff:46%;--armpit:23%;--hem:17%}
-.ts-wall-basketball .ts-cut {clip-path:polygon(20% 0,80% 0,89% 5%,88% 18%,99% 33%,92% 52%,98% 97%,78% 99%,50% 100%,18% 99%,1% 97%,8% 52%,1% 33%,12% 18%,11% 5%)}
+.ts-wall-kids .ts-cut {--shoulder:38%;--cuff:46%;--armpit:23%;--hem:17%;--seam:16%;--neck:2%}
+.ts-wall-basketball .ts-cut {clip-path:polygon(33% 0,67% 0,89% 5.8%,88% 18%,99% 33%,92% 52%,98% 97%,78% 99%,50% 100%,18% 99%,1% 97%,8% 52%,1% 33%,12% 18%,11% 5.8%)}
 .ts-display-locker {
-  top:160px;width:746px;height:433px;transform:translateX(calc(-50% + var(--ts-shift,0px)));padding:12px;display:grid;
+  top:160px;width:var(--ts-locker-width,746px);height:433px;padding:12px;display:grid;
+  transform:translateX(calc(-50% + var(--ts-shift,0px))) scale(var(--ts-locker-scale,1));
   grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:9px;
   background:repeating-linear-gradient(91deg,#fff2 1px,transparent 2px 8px,#45221208 9px),#cdab7d;
   box-shadow:0 2px #734b32,1px -2px #f6e2be,14px 28px 21px #20140836;
-  transition:transform var(--shop-motion);
+  transition:transform var(--shop-motion),width var(--shop-motion);
 }
 .ts-display-locker .ts-piece {
   background:radial-gradient(ellipse at 50% -25%, #f8dbac,#d9b987 72%);box-shadow:inset 0 10px 21px #59310652,inset 0 -5px 8px #59310629;
@@ -140,9 +155,21 @@
   content:"";position:absolute;top:5px;left:26%;width:48%;height:1px;background:#fff;
   box-shadow:0 3px 8px 3px #fff4d5aa;
 }
-.ts-display-locker .ts-garment {margin-top:10px;width:147px;height:170px;filter:drop-shadow(3px 8px 4px #36240150);transition:transform .35s}
-.ts-display-locker .ts-pick .ts-garment {transform:scale(1.12)}
-.ts-display-locker .ts-hanger::before {border-width:1.3px;width:7px;left:calc(50% - 3.5px)}
+/* A peg fixed into each back panel holds the hanger. Its center stays
+   at 14px from the top when the highlighted kit moves forward. */
+.ts-display-locker .ts-garment {
+  margin-top:8px;width:147px;height:170px;transform-origin:50% 6px;
+  filter:drop-shadow(3px 8px 4px #36240150);transition:transform .35s;
+}
+.ts-display-locker .ts-pick .ts-garment {transform:scale(1.065)}
+.ts-display-locker .ts-piece::after {
+  content:"";position:absolute;top:8px;left:calc(50% - 6px);width:12px;height:12px;
+  background:radial-gradient(circle at 43% 39%,#e5ded1,#55514a 32%,#2b2926 40%,#9f9382 52%,#504b43 67%,#21201e 70%);
+  border-radius:50%;box-shadow:1px 2px 2px #4c351c47;pointer-events:none;
+}
+.ts-display-locker .ts-hanger i {
+  top:6px;left:calc(50% - 1.25px);height:calc(42% - 5px);width:2.5px;
+}
 .ts-display-locker .ts-piece.ts-pick {box-shadow:inset 0 6px 30px #fffbe3;background:#f5d6a7}
 .ts-store-id,.ts-store-zoom,.ts-store-select,.ts-store-tabs {position:absolute;z-index:1}
 .ts-store-id {display:flex;gap:10px;align-items:center;top:26px;left:28px;font-size:12px;letter-spacing:.06em;color:#192521}
@@ -174,9 +201,20 @@
   background:radial-gradient(ellipse at 33% 28%,#fdfbf5,#ebeae5 53%,#cccbc4);
   animation:tsInspectIn .35s cubic-bezier(.25,.8,.25,1) both;
 }
-.ts-inspect-display {display:flex;align-items:center;justify-content:center;height:68%;width:36%;position:relative}
+.ts-inspect-display {
+  --bar-axis:calc(1% + 5px);--arrow-offset:-20px;
+  display:flex;align-items:center;justify-content:center;height:68%;width:36%;position:relative;
+}
 .ts-inspect-display::before {content:"";position:absolute;top:1%;right:-16%;left:-35%;height:10px;border-radius:6px;background:linear-gradient(#222,#c1c6c8 25%,#4b504e 54%,#181a1a);box-shadow:0 46px 6px #30241324}
 .ts-inspect-display .ts-garment {width:100%}
+.ts-inspect-display > :is(.ts-inspect-prev,.ts-inspect-next) {
+  position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;
+  width:42px;height:42px;border-radius:50%;background:#fffc;box-shadow:0 2px 14px #242a2614;
+}
+.ts-inspect-display > .ts-inspect-prev {left:var(--arrow-offset)}
+.ts-inspect-display > .ts-inspect-next {right:var(--arrow-offset)}
+.ts-inspect-display > button:hover {background:#fff}
+.ts-inspect-display > button:active {background:#eff4ee}
 .ts-inspect-info {position:relative;font-size:16px;padding:32px;max-width:358px;width:36%;border:1px solid #fff;border-radius:20px;background:#fffffff0;box-shadow:4px 22px 44px #16160c16}
 .ts-inspect-info span {font-size:11px;font-weight:700;letter-spacing:.12em;color:#58665d}
 .ts-inspect-info h3 {font-size:clamp(17px,1.8vw,23px);line-height:1.55;margin:7px 0 12px}
@@ -184,6 +222,7 @@
 .ts-inspect-info a,.ts-inspect-info button {display:flex;justify-content:center;align-items:center;gap:12px;font-size:14px;font-weight:700;width:100%;height:46px;border-radius:24px}
 .ts-inspect-info a {background:var(--shop-ink);color:white}
 .ts-inspect-info button {margin-top:8px;border:1px solid #ccd0ca}
+.ts-inspect-info button[hidden] {display:none}
 .ts-inspect-info a:hover {background:#006552}
 .ts-inspect-info button:hover {background:#eef2ee}
 .ts-store button.ts-inspect-close {position:absolute;z-index:1;top:18px;right:20px;width:42px;padding:0}
@@ -207,8 +246,8 @@
   .ts-store-tabs {bottom:20px;gap:0}
   .ts-store-tabs a {font-size:clamp(11px,3vw,13px);padding:14px clamp(8px,3vw,16px)}
   .ts-store-inspect {flex-direction:column;justify-content:space-evenly;gap:0}
-  .ts-inspect-display {width:180px;height:43%}
-  .ts-inspect-display::before {right:-98%;left:-98%;height:7px}
+  .ts-inspect-display {width:min(100%,420px);height:43%;--bar-axis:calc(1% + 3.5px);--arrow-offset:clamp(10px,50% - 149px,26px)}
+  .ts-inspect-display::before {right:-50%;left:-50%;height:7px}
   .ts-inspect-info {width:90%;padding:15px 19px}
   .ts-inspect-info h3 {margin:4px 0;font-size:16px}
   .ts-inspect-info p {margin:5px 0 12px;font-size:13px}

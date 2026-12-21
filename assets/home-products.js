@@ -81,7 +81,9 @@
       }).map(link => {
         const d = link.dataset, product = catalog?.get(d.sku);
         const image = link.querySelector('img');
-        const shots = [image.getAttribute('src'), ...(d.lkExtra || '').split(' ').filter(Boolean)];
+        const src = image.getAttribute('src');
+        const shots = [src, ...(d.lkExtra || '').split(' ').filter(Boolean)];
+        if (type === 'training') shots.splice(1, 0, src);
         const priced = (type === 'football' || type === 'volley') && !product?.orderByInquiry;
         return {link, shots, alt: image.alt, name: d.lkName, kind: d.lkKind,
           code: d.lkCode, tone: d.lkTone, href: link.getAttribute('href'),
@@ -248,9 +250,16 @@
       function show() {
         const frame = node('div','lk-detail-photos');
         const gallery = node('div','lk-gallery');
-        const full = node('img');
-        full.draggable = false;
-        gallery.append(full);
+        function photo(it, index, alt) {
+          const img = node('img');
+          img.draggable = false;
+          img.src = it.shots[index];
+          img.alt = alt;
+          if (type !== 'training' || index !== 0) return img;
+          const front = node('span', 'lk-zip');
+          front.append(img);
+          return front;
+        }
         const thumbs = node('div','lk-thumbs');
         const navigation = node('div','lk-navigate');
         const quantity = node('span');
@@ -271,16 +280,13 @@
         function load() {
           const it = products[active];
           const showImage = j => {
-            full.src = it.shots[j];
-            full.alt = it.alt + '　写真 ' + (j+1);
+            gallery.replaceChildren(photo(it, j, it.alt + '　写真 ' + (j+1)));
             [...thumbs.children].forEach((btn,k) => btn.setAttribute('aria-pressed',String(j===k)));
           };
           thumbs.replaceChildren();
-          it.shots.forEach((url,j) => {
+          it.shots.forEach((_,j) => {
             const btn = button('', '写真 ' + (j+1), () => showImage(j));
-            const img = node('img');
-            img.src = url; img.alt = '';
-            btn.append(img);
+            btn.append(photo(it, j, ''));
             thumbs.append(btn);
           });
           thumbs.hidden = it.shots.length < 2;

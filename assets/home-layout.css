@@ -72,3 +72,97 @@
   .ts-services summary { padding: 1rem .12rem; }
   .ts-services-head h2 { font-size: 1.3rem; }
 }
+
+/* The scripts attach these controls to body. Give them space beside the
+   sticky announcement instead of floating them over merchandise. */
+body:has(.ts-home-main) > #tsSupportLauncher {
+  top: 0;
+  bottom: auto;
+  right: var(--ts-gutter);
+  width: 90px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #0b2b26;
+  color: var(--ts-lime);
+  font: 600 12px/1 var(--ts-font);
+  filter: none;
+  transform: none;
+}
+body:has(.ts-home-main) > #tsSupportLauncher img { display: none; }
+body:has(.ts-home-main) > #tsSupportLauncher::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3 4H21V17H10L5 21V17H3ZM8 9H16M8 12H14'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+body:has(.ts-home-main) > #tsSupportLauncher:hover { color: white; }
+@media (min-width: 901px) {
+  /* The desktop utility row already links directly to LINE and Instagram. */
+  body:has(.ts-home-main) > #tsContactDock { display: none; }
+  body:has(.ts-home-main) > #tsSupportLauncher::after { content: "サポート"; }
+  body:has(.ts-home-main) > #tsSupportPanel {
+    top: 44px;
+    bottom: auto;
+    right: var(--ts-gutter);
+    height: min(720px, calc(100dvh - 60px));
+  }
+}
+@media (max-width: 900px) {
+  body:has(.ts-home-main) > #tsSupportLauncher::before { width: 23px; height: 23px; }
+  /* The shared keyboard handler repositions the launcher while chat is open. */
+  body:has(.ts-home-main) > #tsSupportLauncher[aria-expanded="true"] { visibility: hidden; }
+  body:has(.ts-home-main) #tsContactDock #tsContactLauncher {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+  body:has(.ts-home-main) #tsContactDock .ts-contact-logos img {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: none;
+  }
+  .ts-home-main [id] { scroll-margin-top: 7rem; }
+}
+/* Match the layer used for the shared header's priority rules. */
+@layer tsShell {
+  body:has(.ts-home-main) :is(#tsSupportLauncher, #tsContactLauncher):focus-visible {
+    outline: 2px solid var(--ts-lime) !important;
+    outline-offset: -3px !important;
+  }
+  body:has(.ts-home-main):has(> #tsSupportLauncher) .head .util {
+    padding-right: calc(var(--ts-gutter) + 106px) !important;
+  }
+  @media (max-width: 900px) {
+    body:has(.ts-home-main) .head { background: #0b2b26 !important; }
+    body:has(.ts-home-main) .head .top { min-height: 40px !important; }
+    body:has(.ts-home-main):has(> #tsSupportLauncher) .head .top { margin-right: 122px !important; }
+    body:has(.ts-home-main) > #tsSupportLauncher {
+      top: 0 !important;
+      bottom: auto !important;
+      right: 4px !important;
+      height: 40px !important;
+      background: #0b2b26 !important;
+      border-radius: 0 !important;
+    }
+    body:has(.ts-home-main) > #tsContactDock {
+      top: 0 !important;
+      bottom: auto !important;
+      right: 48px !important;
+    }
+    body:has(.ts-home-main) #tsContactDock #tsContactLauncher {
+      min-height: 40px !important;
+      height: 40px !important;
+    }
+    body:has(.ts-home-main) #tsContactDock .ts-contact-logos { gap: 8px !important; }
+    body:has(.ts-home-main) #tsContactDock #tsContactPopover {
+      bottom: auto !important;
+      top: calc(100% + 6px);
+      right: -38px !important;
+    }
+  }
+}
