@@ -66,6 +66,9 @@
 .ts-services summary:hover { color: #006552; }
 .ts-services details > :not(summary) { margin-bottom: 1.5rem; }
 #app .ts-services .wrap { max-width: 100%; min-width: 0; }
+.ts-services #faq dl { max-width: 50rem; margin-top: 0; line-height: 1.8; }
+.ts-services #faq dt { font-weight: 700; }
+.ts-services #faq dd { margin: .3rem 0 1.2rem; }
 .ts-services .video-sec { margin-block: 2rem; }
 @media (max-width: 600px) {
   .ts-home-main [id] { scroll-margin-top: 6.5rem; }
