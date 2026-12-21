@@ -31,12 +31,14 @@
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (Math.abs(dx) < 10 || Math.abs(dx) <= Math.abs(dy)) return;
       if (!track.hasPointerCapture(e.pointerId)) track.setPointerCapture(e.pointerId);
+      track.classList.add('is-dragging');
       track.style.setProperty('--pull', Math.max(-55, Math.min(55, dx * .32)) + 'px');
     });
     function release(e) {
       if (drag?.id !== e.pointerId) return;
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       drag = null;
+      track.classList.remove('is-dragging');
       track.style.removeProperty('--pull');
       if (e.type === 'pointerup' && Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy)) {
         swallow = true;
@@ -67,11 +69,21 @@
     dialog.append(close, detail);
     book.append(dialog);
     dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    // The cropped posters can reach the browser's lazy-load threshold
+    // long before the stage. Keep the real image URLs and reserve the frame.
+    const pending = window.IntersectionObserver && new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        delete entry.target.dataset.waiting;
+        pending.unobserve(entry.target);
+      }
+    }, {rootMargin: '850px 0px'});
     book.querySelectorAll('[data-lk]').forEach(mount);
     if (![...book.querySelectorAll('.lk-picked')].some(panel => !panel.hidden)) {
       book.querySelector('.lk-strip').hidden = true;
       book.querySelector('.lk-next-section').href = '#sport-catalog';
     }
+    return () => pending?.disconnect();
     function mount(scene) {
       const type = scene.dataset.lk, hero = type === 'look';
       const stage = scene.querySelector('.lk-stage');
@@ -103,6 +115,10 @@
         }
         return;
       }
+      if (pending && !hero && type !== 'football') {
+        stage.dataset.waiting = '';
+        pending.observe(stage);
+      }
       const canSelect = ['look', 'football', 'training', 'shell'].includes(type);
       const wrap = n => ((n % count) + count) % count;
       const browse = scene.querySelector('.lk-browse');
@@ -133,7 +149,10 @@
       wheel.addEventListener('input', () => select(+wheel.value - 1));
       const tabs = products.map((it, i) => {
         const tab = button('lk-tab', it.name + 'を表示', () => { pause(); select(i); }, pad(i + 1));
-        if (hero) tab.append(node('span', '', it.name));
+        if (hero) {
+          it.link.querySelector('.lk-pin').textContent = pad(i + 1);
+          tab.append(node('span', '', it.name));
+        }
         jump.append(tab);
         return tab;
       });
@@ -175,7 +194,8 @@
       });
       function select(i) {
         const next = wrap(i);
-        if (next !== active) size = '';
+        if (next === active && tabs[next].hasAttribute('aria-pressed')) return;
+        size = '';
         active = next;
         const it = products[active];
         products.forEach(({link}, n) => {
@@ -185,7 +205,6 @@
           link.tabIndex = pos === 0 ? 0 : -1;
           link.setAttribute('aria-hidden', String(Math.abs(pos) > (hero ? 1 : 2)));
           tabs[n].setAttribute('aria-pressed', String(pos === 0));
-          if (hero) link.querySelector('.lk-pin').textContent = pad(n + 1);
         });
         if (hero) {
           const list = scene.querySelector('.lk-items');

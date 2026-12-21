@@ -19,7 +19,7 @@
   height:clamp(550px,53vw,765px);background:#dedbd3;user-select:none;-webkit-user-select:none;
   touch-action:pan-y pinch-zoom;
 }
-.ts-store:not([data-ready]) .ts-store-stage {height:112px}
+.ts-store:not([data-ready],[data-pending]) .ts-store-stage {height:112px}
 .ts-store-viewport {
   position:absolute;inset:0;cursor:grab;
 }
@@ -232,6 +232,14 @@
   .ts-store-inspect {gap:5%}
   .ts-inspect-info {width:43%;padding:22px}
   .ts-inspect-display {height:54%;width:39%}
+}
+/* Keep the room and gestures on phones without stacking blur passes on
+   every hanger, including those outside the narrow camera view. */
+@media (max-width:700px), (pointer:coarse) {
+  .ts-wall { background:radial-gradient(ellipse at 50% 25%, #f9f8f3, var(--shop-wall) 75%) }
+  .ts-wall .ts-piece::before, .ts-wall .ts-garment { filter:none }
+  .ts-wall .ts-pick .ts-garment { filter:drop-shadow(5px 12px 5px #30261436) }
+  .ts-store-ground { background:linear-gradient(#d3cfc7,#ebe8e0) }
 }
 @media (max-width:700px) {
   .ts-store {width:100%}

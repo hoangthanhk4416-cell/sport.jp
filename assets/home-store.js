@@ -46,7 +46,36 @@
       return {slug,title,type,wall,pieces,selected: type==='rail' ? Math.floor(pieces.length/2) : Math.min(1,pieces.length-1)}
     })
     if (shop.some(rack=> !rack.pieces.length)) return
-    root.dataset.ready = 'true'
+    // Prepare the room in idle time, or sooner if the visitor jumps to it.
+    let observer, resize, idle
+    const cancelPending = () => {
+      observer?.disconnect()
+      if (idle != null) window.cancelIdleCallback(idle)
+      root.removeEventListener('focusin', start)
+    }
+    const start = () => {
+      cancelPending()
+      if (!root.isConnected || root.dataset.ready) return
+      root.dataset.ready = 'true'
+      delete root.dataset.pending
+      resize = buildStore(stage, tabs, lookup, shop)
+    }
+    if (window.IntersectionObserver) {
+      root.dataset.pending = 'true'
+      observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) start()
+      }, {rootMargin: '1000px 0px'})
+      observer.observe(root)
+      if (window.requestIdleCallback) idle = window.requestIdleCallback(start)
+      root.addEventListener('focusin', start, {once: true})
+    } else start()
+    return () => {
+      cancelPending()
+      resize?.disconnect()
+    }
+  }
+  function buildStore(stage, tabs, lookup, shop) {
+    let width = stage.clientWidth, height = stage.clientHeight
     stage.insertAdjacentHTML('afterbegin',
       '<div class="ts-store-viewport"><div class="ts-store-world"><div class="ts-store-ground"></div><div class="ts-store-ceiling"></div></div></div>' +
       '<div class="ts-store-id"><span></span><b></b></div><button class="ts-store-zoom" type="button"></button>' +
@@ -60,11 +89,12 @@
     const product = idx => lookup.get('teamspirit-' + active.pieces[idx][0])
     const url = p => '/products/' + encodeURIComponent(p.seoSlug || p.id) + '/'
     const load = rack => rack.el.querySelectorAll('[data-photo]').forEach(img => {
+      if (rack === shop[0]) img.loading = 'lazy'
       img.src = img.dataset.photo
       img.removeAttribute('data-photo')
     })
     const setCamera = () => {
-      const w = stage.clientWidth, h = stage.clientHeight
+      const w = width, h = height
       if (!w || !h) return
       const perspective = Math.max(h*.80, Math.min(w*.45, h*1.07))
       stage.style.setProperty('--ts-lens', (closer ? perspective*1.18 : perspective) + 'px')
@@ -81,7 +111,6 @@
     function arrange(rack) {
       const {buttons,selected,type} = rack
       const count = buttons.length
-      const width = stage.clientWidth
       const spread = Math.min(91,Math.max(0,(width-680)*.36))
       const center = (count - 1) / 2
       buttons.forEach((btn,i) => {
@@ -104,7 +133,9 @@
       name.setAttribute('aria-label', product(selected).name+'の詳細を表示')
     }
     function choose(idx) {
-      active.selected = wrap(idx, active.pieces.length)
+      const next = wrap(idx, active.pieces.length)
+      if (next === active.selected) return
+      active.selected = next
       arrange(active)
     }
     function rotate(to) {
@@ -144,7 +175,7 @@
         button.setAttribute('aria-haspopup','dialog')
         button.innerHTML = '<span class="ts-garment">' + hanger + uniform(piece) + '</span>'
         button.addEventListener('pointerenter', event => {
-          if (event.pointerType!=='mouse' || dragging || active!==rack || performance.now()<ignoreHover || stage.clientWidth<930) return
+          if (event.pointerType!=='mouse' || dragging || active!==rack || performance.now()<ignoreHover || width<930) return
           choose(index)
         })
         button.addEventListener('focus',()=>{ if (active===rack && !dragging && button.matches(':focus-visible')) choose(index) })
@@ -306,10 +337,14 @@
     rotate(0)
     if (window.ResizeObserver) {
       const resize = new ResizeObserver(() => {
-        if (!root.isConnected) resize.disconnect()
-        else setCamera()
+        const w = stage.clientWidth, h = stage.clientHeight
+        if (width === w && height === h) return
+        width = w
+        height = h
+        setCamera()
       })
       resize.observe(stage)
+      return resize
     }
   }
 })()

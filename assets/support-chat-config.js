@@ -22,6 +22,10 @@ window.TEAMSPIRIT_SUPPORT_CONFIG = Object.assign({
     document.head.appendChild(st);
   }
 
+  // The storefront theme hides the legacy panorama. Keep the layout fixes
+  // above, but skip its image, WebGL contexts and animation loop entirely.
+  if (document.querySelector('link[rel="stylesheet"][href="/assets/theme.css"], link[rel="stylesheet"][href^="/assets/theme.css?"]')) return;
+
   function initTeamSpirit2K() {
     if (window.TeamSpiritBackground && !window.__teamSpiritBgInstance) {
       window.__teamSpiritBgInstance = new window.TeamSpiritBackground({
