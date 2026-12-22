@@ -95,12 +95,12 @@
   left:var(--space);
   pointer-events:none;
 }
-.ts-lookbook .lk-title p {
+.ts-lookbook .lk-title h2 {
   font:800 clamp(48px,5.05vw,94px)/.95 var(--display);
   letter-spacing:-.029em;
 }
-.ts-lookbook .lk-title p span { color:var(--grass) }
-.ts-lookbook .lk-title h1 { font-size:clamp(11px,.95vw,16px); font-weight:650; margin:11px 0 0 2px; letter-spacing:.015em }
+.ts-lookbook .lk-title h2 span { color:var(--grass) }
+.ts-lookbook .lk-title p { font-size:clamp(11px,.95vw,16px); font-weight:650; margin:11px 0 0 2px; letter-spacing:.015em }
 .ts-lookbook .lk-stage { position:relative; overflow:hidden; user-select:none; touch-action:pan-y pinch-zoom; isolation:isolate }
 .ts-lookbook .lk-show .lk-stage {
   background:#fff;
@@ -226,7 +226,7 @@
 }
 .ts-lookbook .lk-row:hover i { transform:rotate(90deg) }
 .ts-lookbook .lk-next-section { display:flex; align-items:center; justify-content:center; gap:12px; font-size:12px; font-weight:600; min-height:44px }
-.ts-lookbook .lk-next-section::after { content:"↓"; font-size:17px }
+.ts-lookbook .lk-next-section::after { content:"↑"; font-size:17px }
 .ts-lookbook .lk-next-section:hover { color:var(--grass) }
 .ts-lookbook .lk-empty { min-height:160px; display:block }
 .ts-lookbook .lk-empty .lk-show { height:160px }
@@ -242,7 +242,12 @@
   overflow-x:auto;
   scrollbar-width:thin;
 }
-.ts-lookbook .lk-strip strong { margin-right:auto; font:800 24px/1 var(--display); color:var(--fluor) }
+.ts-lookbook .lk-strip h1 { display:grid; gap:5px; margin-right:auto }
+.ts-lookbook .lk-strip h1 span { font-size:11px; font-weight:500 }
+@media (max-width:1299px) {
+  .ts-lookbook .lk-strip h1 span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+}
+.ts-lookbook .lk-strip strong { font:800 24px/1 var(--display); color:var(--fluor) }
 .ts-lookbook .lk-strip a { font-size:clamp(12px,.97vw,16px); padding:15px 0 }
 .ts-lookbook .lk-strip a:hover { color:var(--fluor) }
 .ts-lookbook .lk-strip a:last-child { display:flex; gap:10px; padding-left:1.7vw; border-left:1px solid #ffffff45 }
@@ -471,7 +476,7 @@ html:has(.ts-lookbook dialog[open]) { overflow:hidden }
   .ts-lookbook .lk-show { height:clamp(470px,71vw,595px); grid-template-rows:1fr 62px }
   .ts-lookbook .lk-show .lk-sku { width:48%; height:91% }
   .ts-lookbook .lk-title { top:20px }
-  .ts-lookbook .lk-title h1 { margin-top:6px }
+  .ts-lookbook .lk-title p { margin-top:6px }
   .ts-lookbook .lk-rail { padding:12px var(--space); border:0; border-top:1px solid var(--line); gap:10px }
   .ts-lookbook .lk-rail-head { display:none }
   .ts-lookbook .lk-items { display:flex; justify-content:space-between; gap:18px }
@@ -481,7 +486,8 @@ html:has(.ts-lookbook dialog[open]) { overflow:hidden }
   .ts-lookbook .lk-rail-actions { display:flex; align-items:center; justify-content:center; gap:28px }
   .ts-lookbook .lk-rail-actions .lk-primary { min-width:260px; min-height:46px }
   .ts-lookbook .lk-strip { flex-wrap:wrap; gap:0 20px; padding-block:8px; min-height:0 }
-  .ts-lookbook .lk-strip strong { font-size:20px; margin-right:0 }
+  .ts-lookbook .lk-strip h1 { margin-right:0 }
+  .ts-lookbook .lk-strip strong { font-size:20px }
   .ts-lookbook .lk-strip a { padding-block:9px }
   .ts-lookbook .lk-scene > .lk-choices { min-width:220px }
   .ts-lookbook .lk-scene > .lk-browse { width:39%; gap:2px }
@@ -496,8 +502,8 @@ html:has(.ts-lookbook dialog[open]) { overflow:hidden }
   .ts-lookbook .lk-show { grid-template-rows:1fr 58px; height:clamp(365px,93vw,520px) }
   .ts-lookbook .lk-show .lk-sku { height:77%; width:53% }
   .ts-lookbook .lk-title { top:16px }
-  .ts-lookbook .lk-title p { font-size:clamp(35px,7.8vw,50px) }
-  .ts-lookbook .lk-title h1 { font-size:11px; margin-left:0 }
+  .ts-lookbook .lk-title h2 { font-size:clamp(35px,7.8vw,50px) }
+  .ts-lookbook .lk-title p { font-size:11px; margin-left:0 }
   .ts-lookbook .lk-show .lk-sku[data-pos="-1"] { --x:13 }
   .ts-lookbook .lk-show .lk-sku[data-pos="+1"] { --x:87 }
   .ts-lookbook .lk-show .lk-sku:not([data-pos="0"]) { --scale:.75 }
@@ -514,7 +520,8 @@ html:has(.ts-lookbook dialog[open]) { overflow:hidden }
   .ts-lookbook .lk-row small { font-size:11px }
   .ts-lookbook .lk-rail-actions .lk-primary { flex:1; min-height:45px }
   .ts-lookbook .lk-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 6px; padding:8px 14px }
-  .ts-lookbook .lk-strip strong { font-size:19px; grid-row:1; grid-column:1 }
+  .ts-lookbook .lk-strip h1 { grid-row:1; grid-column:1 }
+  .ts-lookbook .lk-strip strong { font-size:19px }
   .ts-lookbook .lk-strip .lk-shortcut { grid-row:1 }
   .ts-lookbook .lk-strip a { min-height:38px; font-size:11px; white-space:normal; display:flex; align-items:center; justify-content:center; text-align:center }
   .ts-lookbook .lk-strip a.lk-shortcut { font-size:11px; white-space:nowrap }

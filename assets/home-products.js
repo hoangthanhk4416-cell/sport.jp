@@ -237,9 +237,10 @@
   }
 
   window.mountHomeProducts = function (root, visibleProducts) {
-    const book = root.querySelector('.ts-lookbook');
+    const books = root.querySelectorAll('.ts-lookbook');
+    const book = books[0];
     if (!book || book.dataset.mounted) return;
-    book.dataset.mounted = 'true';
+    books.forEach(group => group.dataset.mounted = 'true');
     const catalog = Array.isArray(visibleProducts) ?
       new Map(visibleProducts.map(product => [product.id, product])) : null;
     const dialog = node('dialog', 'lk-detail');
@@ -260,10 +261,10 @@
     }, {rootMargin: '850px 0px'});
     const navigation = sectionLinks(root);
     const cleanup = [navigation.destroy];
-    book.querySelectorAll('[data-lk]').forEach(mount);
-    if (![...book.querySelectorAll('.lk-picked')].some(panel => !panel.hidden)) {
+    root.querySelectorAll('.ts-lookbook [data-lk]').forEach(mount);
+    if (!root.querySelector('.lk-picked:not([hidden])')) {
       book.querySelector('.lk-strip').hidden = true;
-      book.querySelector('.lk-next-section').href = '#sport-catalog';
+      root.querySelector('.lk-next-section')?.setAttribute('href','#sport-catalog');
     }
     return {
       scrollTo: navigation.scrollTo,
@@ -303,7 +304,7 @@
         }
         return;
       }
-      if (pending && !hero && type !== 'football') {
+      if (pending && type !== 'football') {
         stage.dataset.waiting = '';
         pending.observe(stage);
       }
@@ -419,7 +420,7 @@
         a.dataset.row = i;
         a.setAttribute('aria-label', it.name + 'の詳細');
         const photo = node('img');
-        photo.width = 720; photo.height = 900; photo.alt = ''; photo.src = it.shots[1];
+        photo.width = 720; photo.height = 900; photo.alt = ''; photo.loading = 'lazy'; photo.src = it.shots[1];
         const label = node('span');
         label.append(node('small','',it.kind), node('b','',it.name), node('small','',it.tone));
         a.append(node('span','lk-seq',pad(i+1)),photo,label,node('i'));
