@@ -11,10 +11,10 @@
   const answers = {
     price: "価格表示のある商品は、商品ページで内容を選び、例「45枚はいくら？」と入力すると商品代の目安を確認できます。価格表示のない商品は、LINEで品番と数量をお知らせください。",
     size: "上着は90(S)〜120(4XL)を目安にお選びいただけます。商品ページの画像2と下部のサイズ表で、着丈・身幅・肩幅・袖丈・身長・体重の目安をご確認ください。",
-    order: "商品ページまたは商品一覧の「注文・無料サンプル」ボタンから、サイズ、カラー、数量、背番号、マーキング名、ご要望、配送情報を入力してご注文いただけます。詳しいご相談は、下のLINEからお気軽にお問い合わせください。",
-    sample: "商品ページまたは商品一覧の「注文・無料サンプル」ボタンからお申し込みいただけます。担当者がサンプル条件と製作内容を確認します。詳しいご相談は、下のLINEからお気軽にお問い合わせください。",
+    order: "ご注文はLINEまたはInstagramで承ります。商品名やURL、希望サイズ・カラー、数量、背番号、マーキング名、ご要望をお知らせください。配送先は担当者が確認します。",
+    sample: "LINEまたはInstagramからお申し込みいただけます。担当者がサンプル条件と製作内容を確認します。詳しいご相談は、下のLINEからお気軽にお問い合わせください。",
     delivery: "デザイン確定後、製作・処理・配送を含む目安は約14〜21日です。お届け希望日がある場合は、LINEで品番と数量を添えてご相談ください。",
-    custom: "はい。チームロゴ、カラー、背番号、選手名、フォントなどを変更でき、ご希望に合わせたオリジナルデザインも承ります。高品質な生地を幅広くご用意し、先進的なプリント技術で製作します。「注文・無料サンプル」ボタン、または下のLINEからお気軽にご相談ください。",
+    custom: "はい。チームロゴ、カラー、背番号、選手名、フォントなどを変更でき、ご希望に合わせたオリジナルデザインも承ります。高品質な生地を幅広くご用意し、先進的なプリント技術で製作します。LINEまたはInstagramからお気軽にご相談ください。",
     tracking: "注文番号（例：TS-20260815-ABC123）または注文時の電話番号を入力してください。この画面でGoogle Sheetsの最新状況を確認します。",
     contact: "担当者への個別相談は、下のLINEまたはInstagramをご利用ください。"
   };
@@ -52,8 +52,8 @@
     const unit = currentUnitPrice(); if (!unit) return "";
     const total = unit * quantity, format = value => new Intl.NumberFormat("ja-JP").format(value);
     const lang=questionLanguage(question);
-    if(lang==="vi") return `${quantity} áo × ¥${format(unit)} = ¥${format(total)}.\nĐây là giá sản phẩm tạm tính theo đơn giá hiển thị. Giá cuối cùng, nội dung thiết kế và phí giao hàng sẽ được nhân viên xác nhận trước khi sản xuất. Bạn có thể bấm “Đặt hàng/Mẫu thử miễn phí” hoặc liên hệ LINE để được tư vấn chi tiết nhé.`;
-    if(lang==="en") return `${quantity} items × ¥${format(unit)} = ¥${format(total)}.\nThis is an estimate based on the displayed unit price. Staff will confirm customization, shipping and the final total before production. Please use the Order/Free Sample button or contact us on LINE for details.`;
+    if(lang==="vi") return `${quantity} áo × ¥${format(unit)} = ¥${format(total)}.\nĐây là giá sản phẩm tạm tính theo đơn giá hiển thị. Giá cuối cùng, nội dung thiết kế và phí giao hàng sẽ được nhân viên xác nhận trước khi sản xuất. Bạn có thể liên hệ qua LINE hoặc Instagram để được tư vấn chi tiết nhé.`;
+    if(lang==="en") return `${quantity} items × ¥${format(unit)} = ¥${format(total)}.\nThis is an estimate based on the displayed unit price. Staff will confirm customization, shipping and the final total before production. Please contact us on LINE or Instagram for details.`;
     return `${quantity}枚 × ¥${format(unit)} = ¥${format(total)}です。\nこれは表示単価による商品代の概算です。カスタム内容・送料などを含む最終金額は、製作前に担当者が確認します。`;
   }
   const catalogCollections = [
@@ -147,29 +147,29 @@
       const viMatch=text.match(/(?:giao hàng|giao hang|ship)(?:\s+(?:đến|tới|về|den|toi|ve))?\s+([^?!.]+)/i),enMatch=text.match(/(?:ship|shipping|deliver|delivery)(?:\s+(?:to|in))?\s+([^?!.]+)/i);
       const cleanDestination=value=>String(value||"").replace(/\s+(?:không|khong|ko|được không|duoc khong|không ạ|khong a|available).*$/i,"").replace(/^(?:hàng|hang)\s+/i,"").trim();
       const destination=cleanDestination(lang==="vi"?viMatch?.[1]:lang==="en"?enMatch?.[1]:"");
-      if(lang==="vi") return destination?`Có nhé. TEAMSPIRIT-JP có thể giao hàng đến ${destination} cho các đơn hàng số lượng lớn. Chi phí, phương thức vận chuyển và thời gian giao hàng sẽ được nhân viên xác nhận theo địa chỉ và số lượng. Bạn hãy bấm “Đặt hàng/Mẫu thử miễn phí” hoặc liên hệ LINE để được tư vấn chi tiết nhé.`:"Có nhé. TEAMSPIRIT-JP nhận giao hàng quốc tế cho các đơn hàng số lượng lớn. Chi phí, phương thức vận chuyển và thời gian giao hàng sẽ được xác nhận theo quốc gia, địa chỉ và số lượng. Bạn hãy bấm “Đặt hàng/Mẫu thử miễn phí” hoặc liên hệ LINE để được tư vấn chi tiết nhé.";
-      if(lang==="en") return destination?`Yes. TEAMSPIRIT-JP can deliver large-quantity orders to ${destination}. Shipping cost, method and delivery time are confirmed according to the address and order quantity. Please use the Order/Free Sample button or contact us on LINE for details.`:"Yes. TEAMSPIRIT-JP offers international delivery for large-quantity orders. Shipping cost, method and delivery time are confirmed according to the destination and quantity. Please use the Order/Free Sample button or contact us on LINE for details.";
-      return "はい。TEAMSPIRIT-JPでは、大口注文を対象に海外配送に対応しています。送料・配送方法・お届け日数は、配送先の国・住所・注文数量に応じて担当者が確認します。「注文・無料サンプル」ボタン、またはLINEから詳細をご相談ください。";
+      if(lang==="vi") return destination?`Có nhé. TEAMSPIRIT-JP có thể giao hàng đến ${destination} cho các đơn hàng số lượng lớn. Chi phí, phương thức vận chuyển và thời gian giao hàng sẽ được nhân viên xác nhận theo địa chỉ và số lượng. Bạn hãy liên hệ qua LINE hoặc Instagram để được tư vấn chi tiết nhé.`:"Có nhé. TEAMSPIRIT-JP nhận giao hàng quốc tế cho các đơn hàng số lượng lớn. Chi phí, phương thức vận chuyển và thời gian giao hàng sẽ được xác nhận theo quốc gia, địa chỉ và số lượng. Bạn hãy liên hệ qua LINE hoặc Instagram để được tư vấn chi tiết nhé.";
+      if(lang==="en") return destination?`Yes. TEAMSPIRIT-JP can deliver large-quantity orders to ${destination}. Shipping cost, method and delivery time are confirmed according to the address and order quantity. Please contact us on LINE or Instagram for details.`:"Yes. TEAMSPIRIT-JP offers international delivery for large-quantity orders. Shipping cost, method and delivery time are confirmed according to the destination and quantity. Please contact us on LINE or Instagram for details.";
+      return "はい。TEAMSPIRIT-JPでは、大口注文を対象に海外配送に対応しています。送料・配送方法・お届け日数は、配送先の国・住所・注文数量に応じて担当者が確認します。LINEまたはInstagramから詳細をご相談ください。";
     }
     if (/^(?:xin chào|chào|hello|hi|hey|こんにちは|こんばんは|おはよう)(?:[!！,.。\s]|$)/i.test(text)) {
-      if(lang==="vi") return "Xin chào! TEAMSPIRIT-JP rất vui được hỗ trợ bạn. Bạn muốn tìm mẫu sản phẩm, xem giá, chọn kích cỡ, đặt hàng hay yêu cầu thiết kế riêng? Bạn cũng có thể bấm nút “Đặt hàng/Mẫu thử miễn phí” hoặc liên hệ LINE để được tư vấn chi tiết nhé.";
-      if(lang==="en") return "Hello! Welcome to TEAMSPIRIT-JP. How can we help you with product models, prices, sizing, ordering or a custom design? You can also use the Order/Free Sample button or contact us on LINE for detailed advice.";
-      return "こんにちは！TEAMSPIRIT-JPへようこそ。商品モデル、価格、サイズ、注文方法、オリジナルデザインについてお気軽にご質問ください。「注文・無料サンプル」ボタン、またはLINEからも詳しくご相談いただけます。";
+      if(lang==="vi") return "Xin chào! TEAMSPIRIT-JP rất vui được hỗ trợ bạn. Bạn muốn tìm mẫu sản phẩm, xem giá, chọn kích cỡ, đặt hàng hay yêu cầu thiết kế riêng? Bạn cũng có thể liên hệ qua LINE hoặc Instagram để được tư vấn chi tiết nhé.";
+      if(lang==="en") return "Hello! Welcome to TEAMSPIRIT-JP. How can we help you with product models, prices, sizing, ordering or a custom design? You can also contact us on LINE or Instagram for detailed advice.";
+      return "こんにちは！TEAMSPIRIT-JPへようこそ。商品モデル、価格、サイズ、注文方法、オリジナルデザインについてお気軽にご質問ください。LINEまたはInstagramからも詳しくご相談いただけます。";
     }
     if (/(?:在庫|在庫あり|在庫切れ|品切れ|売り切れ|(?:商品|製品|TEAMSPIRIT-[A-Z0-9-]+).*(?:ある|あります|ございます|扱い)|モデル|デザイン|mẫu|mau|còn hàng|con hang|hết hàng|het hang)/i.test(text)) {
-      if(lang==="vi") return "Website hiện vẫn có đầy đủ nhiều mẫu sản phẩm để bạn lựa chọn. Ngoài các mẫu đang hiển thị, chúng tôi còn nhận thiết kế riêng theo yêu cầu, có nhiều loại vải cao cấp và sử dụng công nghệ in tiên tiến. Bạn có thể bấm nút “Đặt hàng/Mẫu thử miễn phí” hoặc liên hệ LINE để được tư vấn chi tiết nhé.";
-      if(lang==="en") return "The website currently offers a wide selection of product models. You can also request a custom design made with high-quality fabrics and advanced printing technology. Please use the Order/Free Sample button or contact us on LINE for detailed advice.";
-      return "ウェブサイトには現在も豊富な商品モデルをご用意しています。掲載モデルから選べるほか、ご希望に合わせたオリジナルデザインも承ります。高品質な生地を幅広く取り揃え、先進的なプリント技術で製作します。「注文・無料サンプル」ボタン、または下のLINEからお気軽にご相談ください。";
+      if(lang==="vi") return "Website hiện vẫn có đầy đủ nhiều mẫu sản phẩm để bạn lựa chọn. Ngoài các mẫu đang hiển thị, chúng tôi còn nhận thiết kế riêng theo yêu cầu, có nhiều loại vải cao cấp và sử dụng công nghệ in tiên tiến. Bạn có thể liên hệ qua LINE hoặc Instagram để được tư vấn chi tiết nhé.";
+      if(lang==="en") return "The website currently offers a wide selection of product models. You can also request a custom design made with high-quality fabrics and advanced printing technology. Please contact us on LINE or Instagram for detailed advice.";
+      return "ウェブサイトには現在も豊富な商品モデルをご用意しています。掲載モデルから選べるほか、ご希望に合わせたオリジナルデザインも承ります。高品質な生地を幅広く取り揃え、先進的なプリント技術で製作します。LINEまたはInstagramからお気軽にご相談ください。";
     }
     if (/(?:注文方法|注文したい|購入したい|申し込み|申込み|無料サンプル|発注|đặt hàng|dat hang|đăng ký|dang ky|mua hàng|mua hang)/i.test(text)) {
-      if(lang==="vi") return "Bạn có thể bấm nút “Đặt hàng/Mẫu thử miễn phí” trên trang sản phẩm hoặc danh sách sản phẩm, sau đó nhập kích cỡ, màu sắc, số lượng, số áo, tên in và thông tin giao hàng. Nếu cần hỗ trợ chi tiết, hãy liên hệ với chúng tôi qua LINE nhé.";
-      if(lang==="en") return "Use the Order/Free Sample button on a product page or product list, then enter the size, color, quantity, number, printed name and delivery information. Please contact us on LINE if you need detailed assistance.";
+      if(lang==="vi") return "Bạn gửi tên hoặc link sản phẩm, kích cỡ, màu, số lượng và nội dung muốn in qua LINE hoặc Instagram để đặt hàng hay xin mẫu miễn phí nhé.";
+      if(lang==="en") return "To place an order or request a free sample, send the product link, size, color, quantity and printing details via LINE or Instagram.";
       return answers.order;
     }
     if (/(?:生地|素材|布|プリント|印刷|昇華|刺繍|fabric|vải|vai|chất liệu|chat lieu|in ấn|in an)/i.test(text)) {
-      if(lang==="vi") return "Chúng tôi có nhiều loại vải cao cấp phù hợp với từng mục đích sử dụng và có thể in logo, số áo, chữ, màu sắc bằng công nghệ in tiên tiến. Bạn hãy bấm “Đặt hàng/Mẫu thử miễn phí” để gửi yêu cầu hoặc liên hệ LINE để được tư vấn chi tiết nhé.";
-      if(lang==="en") return "We offer a range of high-quality fabrics and can produce logos, numbers, lettering and colors using advanced printing technology. Send your request through the Order/Free Sample button or contact us on LINE for details.";
-      return "用途やご希望に合わせて、高品質な生地を幅広くご用意しています。ロゴ・番号・文字・カラーは、先進的なプリント技術を使って製作できます。「注文・無料サンプル」ボタンからご要望を送るか、下のLINEから詳しくご相談ください。";
+      if(lang==="vi") return "Chúng tôi có nhiều loại vải cao cấp phù hợp với từng mục đích sử dụng và có thể in logo, số áo, chữ, màu sắc bằng công nghệ in tiên tiến. Bạn hãy liên hệ qua LINE hoặc Instagram để được tư vấn chi tiết nhé.";
+      if(lang==="en") return "We offer a range of high-quality fabrics and can produce logos, numbers, lettering and colors using advanced printing technology. contact us on LINE or Instagram for details.";
+      return "用途やご希望に合わせて、高品質な生地を幅広くご用意しています。ロゴ・番号・文字・カラーは、先進的なプリント技術を使って製作できます。LINEまたはInstagramから詳しくご相談ください。";
     }
     return "";
   }

@@ -298,14 +298,6 @@
         for (const child of stage.children) child.inert=false
         name.focus({preventScroll:true})
       }
-      const add = document.createElement('button')
-      add.type = 'button'
-      add.textContent = 'サイズ・数量を選択'
-      add.addEventListener('click', () => {
-        exit()
-        window.openProductOptions(product(active.selected).id)
-      })
-      info.append(add)
       // Slide a second hanger into the same space during the gesture.
       const display = detail.querySelector('.ts-inspect-display')
       const travel = width < 650 ? .55 : .76
@@ -342,7 +334,6 @@
         info.querySelector('h3').textContent = p.name.replace(/^TEAMSPIRIT\s*/, '')
         info.querySelector('p').textContent = p.orderByInquiry ? '価格はお問い合わせください' : p.setPrice ? '上下セット ' + p.setPrice : p.price || ''
         link.href = url(p)
-        add.hidden = p.orderByInquiry || !p.price || typeof window.openProductOptions !== 'function'
         load({el:detail})
       }
       function move(step) {

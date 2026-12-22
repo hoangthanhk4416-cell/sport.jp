@@ -19,7 +19,8 @@ main:has(> .product-grid, > .article-grid) > :is(.page-heading, .collection-head
   padding: clamp(24px, 3.4vw, 46px);
   border: 0 !important;
   border-radius: 16px;
-  background: linear-gradient(112deg, var(--ts-ink), #073c33 66%, var(--ts-green));
+  background: linear-gradient(108deg,#091631 17%,#0b1a3cfa 41%,#123476c9 73%,#173d9659),
+    url("/assets/about/print-pattern.webp") center 40%/cover;
   text-align: left;
   backdrop-filter: none;
 }
@@ -38,7 +39,7 @@ body > main > :is(.page-heading, .collection-heading)::after {
     linear-gradient(90deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0),
     radial-gradient(circle, transparent 19%, currentColor 19% calc(19% + 2px), transparent 0);
   border: 2px solid;
-  color: rgb(213 250 85 / .17);
+  color: rgb(180 219 255 / .17);
 }
 
 main:has(> .product-grid, > .article-grid) > :is(.page-heading, .collection-heading) h1 {
@@ -65,7 +66,7 @@ body > main > .page-heading h1:first-child::before {
 main:has(> .product-grid, > .article-grid) > :is(.page-heading, .collection-heading) p {
   max-width: 48em;
   margin: 10px 0 0;
-  color: #e2f0eb !important;
+  color: #d4dfef !important;
   font-size: clamp(14px, 1.2vw, 16px);
   line-height: 1.8;
 }
@@ -98,9 +99,9 @@ body > main > .chips.catalog-tabs .chip {
 }
 
 body > main > .chips.catalog-tabs .chip:hover {
-  background: #e4f2eb !important;
+  background: #eff4fc !important;
   color: var(--ts-green) !important;
-  border-color: #97bfae !important;
+  border-color: #93a6c6 !important;
 }
 
 body > main > .chips.catalog-tabs .chip:is(.active, [aria-current="page"]) {
@@ -186,7 +187,7 @@ body > main:is(.guide-page, .order-guide, .faq-page) {
   color: var(--ts-ink) !important;
   border-radius: 16px !important;
   padding: clamp(20px, 4.2vw, 58px) !important;
-  box-shadow: 0 6px 24px rgb(16 37 33 / .035) !important;
+  box-shadow: 0 6px 24px rgb(11 24 52 / .035) !important;
   backdrop-filter: none;
   overflow-wrap: anywhere;
 }
@@ -214,7 +215,7 @@ body > main:is(.guide-page, .order-guide, .faq-page) :is(.guide-head p, .guide-m
   color: var(--ts-muted);
   line-height: 1.85;
 }
-main .article :is(.lead, .article-lead) { font-size: clamp(16px, 1.4vw, 18px); }
+body > main .article :is(.lead, .article-lead) { color: var(--ts-muted) !important; font-size: clamp(16px, 1.4vw, 18px); }
 main .article h2,
 main:is(.guide-page, .order-guide, .faq-page) h2 {
   color: var(--ts-ink) !important;
@@ -242,7 +243,17 @@ main :is(.quick-guide, .guide-links, .order-closing) a {
   max-width: 100%;
 }
 main .article :is(.muted, .policy-updated) { color: var(--ts-muted); font-size: 14px; }
-main .article .contact-actions { gap: 16px; }
+main .article .contact-actions { gap: 12px; }
+body > main .article .legal-table a { color: var(--ts-green) !important; }
+body > main .article .article-contact-button.line { background: #007e45 !important; }
+body > main .article .contact-actions .field-contact-link {
+  padding: 12px; flex: 1 1 180px; display: flex; gap: 10px;
+  align-items: center; justify-content: center; border-radius: 8px;
+  color: #fff !important; font-weight: 750; text-decoration: none; font-size: 16px;
+}
+.field-contact-link.is-line { background: #007e45; }
+.field-contact-link.is-instagram { background: linear-gradient(110deg,#b32851,#7531a0); }
+.field-contact-link:hover { filter: brightness(.92); }
 main .article .contact-icon { box-shadow: none; border-radius: 12px; }
 main .article .legal-table-wrap {
   margin: 26px 0;
@@ -267,7 +278,7 @@ main .article .legal-table :is(th, td) {
   overflow-wrap: anywhere;
 }
 main .article .legal-table tr + tr { border-top: 1px solid var(--ts-line); }
-main .article .legal-table th { color: var(--ts-green); background: #f0f6f3; }
+main .article .legal-table th { color: var(--ts-green); background: #f5f7fb; }
 
 /* Order help and accordions */
 body > main:is(.guide-page, .order-guide, .faq-page) {
@@ -280,13 +291,13 @@ main :is(.guide-image, .order-form-image) { border: 1px solid var(--ts-line); bo
 main .article :is(.policy-note, .article-contact),
 main.faq-page .notice {
   color: var(--ts-ink);
-  background: #eff6f2;
+  background: #edf4ff;
   padding: clamp(16px, 2vw, 24px);
   border-radius: 12px;
 }
 main.faq-page .faq-item { border-color: var(--ts-line); border-radius: 12px; }
-main.faq-page .faq-item:is(:hover, [open]) { border-color: #99bdad; }
-main.faq-page .faq-item[open] summary { background: #eff6f2; color: var(--ts-green); }
+main.faq-page .faq-item:is(:hover, [open]) { border-color: #93a6c6; }
+main.faq-page .faq-item[open] summary { background: #edf4ff; color: var(--ts-green); }
 main.faq-page .faq-item summary::after { color: var(--ts-green); }
 main.faq-page .faq-answer { color: var(--ts-muted); border-color: var(--ts-line); }
 main.faq-page .faq-contact { background: var(--ts-ink); border-radius: 14px; padding: clamp(18px, 2.5vw, 30px); }
@@ -325,7 +336,7 @@ main.ts-about-page .ts-about {
   --ink: var(--ts-ink);
   --muted: var(--ts-muted);
   --paper: var(--ts-paper);
-  --soft: #e8eeeb;
+  --soft: #f5f7fb;
   --purple: var(--ts-lime);
   --dark-purple: var(--ts-ink);
   --white: #fff;
@@ -337,17 +348,17 @@ main .ts-about :is(.hero, .hero-photo, .stories-section, .cta .button, .product-
   background: var(--ts-ink);
 }
 main .ts-about .hero-photo::after {
-  background: linear-gradient(90deg, var(--ts-ink), transparent 20%), linear-gradient(0deg, rgb(16 37 33 / .66), transparent 23%);
+  background: linear-gradient(90deg, var(--ts-ink), transparent 20%), linear-gradient(0deg, rgb(11 24 52 / .66), transparent 23%);
 }
 main .ts-about :is(.story-quote, .production-section, .detail-cards img) { background: var(--soft); }
 main .ts-about :is(.story, .craft, .details-section, .production-section, .promise-section) .tag,
 main .ts-about :is(.story-quote cite, .quote-open, .promises .label, .promises a, .factory-principles .step-no),
 main .ts-about .specs li::before { color: var(--ts-green); }
-main .ts-about :is(.process-steps, .process-steps li, .team-order-facts, .team-order-facts div + div) { border-color: #4c645c; }
+main .ts-about :is(.process-steps, .process-steps li, .team-order-facts, .team-order-facts div + div) { border-color: #526079; }
 main .ts-about :is(.process-steps p, .process .body-copy, .stories-section .body-copy, .team-order-facts dt, .stories-section .image-note) {
-  color: #cedcd6;
+  color: #d4dfef;
 }
-main .ts-about :is(.promises article, .factory-principles li) { border-color: #b3c3be; }
+main .ts-about :is(.promises article, .factory-principles li) { border-color: #d4dfef; }
 main .ts-about .detail-cards article { border-top-color: var(--ts-green); }
 main .ts-about .cta { color: var(--ts-ink); }
 main .ts-about .cta .button:hover { background: var(--ts-green); }
@@ -372,7 +383,7 @@ main .ts-about .cta .button:hover { background: var(--ts-green); }
   main.login-page .login-form { grid-template-columns: minmax(0, 1fr); }
   main.login-page .primary-login { grid-column: 1; grid-row: auto; height: 48px; }
   main .ts-about .hero-photo::after {
-    background: linear-gradient(0deg, var(--ts-ink), rgb(16 37 33 / .55) 14%, transparent 40%);
+    background: linear-gradient(0deg, var(--ts-ink), rgb(11 24 52 / .55) 14%, transparent 40%);
   }
   main .article .legal-table :is(th, td) { display: block; width: 100%; text-align: left; }
   main .article .legal-table th { padding-block: 7px; }

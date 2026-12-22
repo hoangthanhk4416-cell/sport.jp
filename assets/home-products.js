@@ -197,7 +197,7 @@
     function follow(event) {
       if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey ||
           event.shiftKey || event.altKey || reduced.matches) return;
-      const link = event.target.closest('.lk-strip a[href^="#"],.lk-next-section');
+      const link = event.target.closest('.lk-strip a[href^="#"],.field-hero a[href^="#"],.field-proof a[href^="#"],.lk-next-section');
       const section = link && document.getElementById(link.hash.slice(1));
       if (!section || !root.contains(section)) return;
       event.preventDefault();
@@ -289,8 +289,7 @@
         return {link, shots, alt: image.alt, name: d.lkName, kind: d.lkKind,
           code: d.lkCode, tone: d.lkTone, href: link.getAttribute('href'),
           price: priced ? product?.setPrice || product?.price || '¥4,800' : '',
-          action: priced && type === 'football' ? '詳細・注文へ' :
-            type === 'basketball' || type === 'volley' ? '詳細・ご相談へ' : '詳細・お見積もりへ'};
+          action: priced || type === 'basketball' || type === 'volley' ? '詳細・ご相談へ' : '詳細・お見積もりへ'};
       });
       const count = products.length;
       if (!count) {

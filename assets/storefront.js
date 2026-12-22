@@ -167,12 +167,10 @@
     const info = detail?.querySelector('.product-info');
     const heading = info?.querySelector('h1');
     if (!heading) return;
-    const price = info.querySelector('.current-price');
-    const priced = Boolean(price);
-    const quote = info.querySelector('.catalog-line-quote');
+    const price = info.querySelector('.current-price, .product-price strong');
     const options = info.querySelector('.product-options h2');
-    const configuredQuote = Boolean(info.dataset.orderQuote && options && quote);
-    if (!priced && !quote) return;
+    const channels = info.querySelector('.contact-order-actions, .catalog-order');
+    if (!channels) return;
 
     const summary = create('div', 'storefront-product-summary');
     const summaryName = create('p', 'storefront-summary-title', heading.textContent.trim());
@@ -184,60 +182,80 @@
     const actions = create('div', 'storefront-early-actions');
     const bar = create('div', 'storefront-order-bar');
     const barPrice = create('span', 'storefront-bar-price');
-    const order = create('a', 'storefront-action', priced ? '注文・無料サンプル' : configuredQuote ? '見積もりに進む' : quote.textContent.trim());
-    if (priced) {
-      const pricing = price.closest('.product-pricing');
-      heading.after(pricing, actions);
-      order.href = options?.id ? '#' + options.id : '#';
-      order.addEventListener('click', event => {
-        const original = info.querySelector('.ts-order-button');
-        if (!original) return;
-        event.preventDefault();
-        original.click();
+    const pricing = price?.closest('.product-pricing, .product-price');
+    if (pricing) heading.after(pricing);
+    if (info.querySelector('.current-price')) enableProductSwipe();
+    const gallery = detail.querySelector('.catalog-photos');
+    if (gallery) enhanceInquiryGallery(gallery);
+    if (gallery) enhanceInquirySizeGuide(detail.querySelector('#sizeGuideCard'));
+
+    const jumps = create('div', 'field-jumps');
+    const reviews = document.querySelector('.customer-reviews-container');
+    if (reviews && !reviews.id) reviews.id = 'customer-voices';
+    function jump(url, label) {
+      const a = create('a', 'field-jump', label);
+      a.href = url;
+      jumps.append(a);
+    }
+    if (options?.id) jump('#' + options.id, 'オプションを選ぶ');
+    if (document.getElementById('team-photos')) jump('#team-photos', '着用写真');
+    else jump('/#works', '製作実績');
+    jump(reviews ? '#' + reviews.id : '/#customer-voices', 'お客様の声');
+    bar.append(barPrice);
+    for (const [selector, name, label] of [
+      ['a[href^="https://lin.ee/"]', 'line', 'LINEで相談'],
+      ['a[href^="https://www.instagram.com/"]', 'ig', 'Instagramで相談']
+    ]) {
+      const source = channels.querySelector(selector);
+      if (!source) continue;
+      const link = create('a', 'storefront-action field-' + name, label);
+      link.href = source.href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      actions.append(link);
+      bar.append(link.cloneNode(true));
+    }
+    // A short product description only needs one pair of contacts.
+    if (options) {
+      (pricing || info.querySelector('.catalog-quote-price') || heading).after(actions, jumps);
+      const copy = create('button', 'field-copy', '商品・選択内容をコピー');
+      copy.type = 'button';
+      const status = create('span', 'field-copy-status');
+      status.setAttribute('role', 'status');
+      copy.addEventListener('click', async () => {
+        const size = info.querySelector('.product-size.active')?.dataset.size;
+        const quantity = info.querySelector('#productQuantity')?.value;
+        const text = [
+          'こちらの商品について相談したいです。',
+          heading.textContent.trim(),
+          info.querySelector('#selectedSetType')?.textContent.trim(),
+          size && 'サイズ：' + size,
+          quantity && '数量：' + quantity,
+          location.origin + location.pathname
+        ].filter(Boolean).join('\n');
+        try {
+          await navigator.clipboard.writeText(text);
+          status.textContent = 'コピーしました。LINEまたはInstagramに貼り付けてください。';
+        } catch {
+          const fallback = create('textarea', 'field-message');
+          fallback.setAttribute('aria-label', 'ご相談内容を選択してコピー');
+          fallback.readOnly = true;
+          fallback.value = text;
+          status.replaceChildren(fallback);
+          fallback.select();
+        }
       });
-      enableProductSwipe();
+      channels.before(copy, status);
     } else {
-      order.href = quote.href;
-      order.target = quote.target;
-      order.rel = quote.rel;
-      const gallery = detail.querySelector('.catalog-photos');
-      if (gallery) enhanceInquiryGallery(gallery);
-      enhanceInquirySizeGuide(detail.querySelector('#sizeGuideCard'));
-      if (configuredQuote) {
-        heading.after(actions);
-        order.href = '#' + options.id;
-        order.removeAttribute('target');
-        order.removeAttribute('rel');
-        order.addEventListener('click', event => {
-          const original = info.querySelector('.ts-order-button:not([hidden])');
-          if (!original) return;
-          event.preventDefault();
-          original.click();
-        });
-      }
+      channels.after(jumps);
     }
-    const mobileOrder = order.cloneNode(true);
-    if (priced || configuredQuote) {
-      actions.append(order);
-      if (options?.id) {
-        const select = create('a', 'storefront-option-link', 'オプションを選ぶ');
-        select.href = '#' + options.id;
-        actions.append(select);
-      }
-      mobileOrder.addEventListener('click', event => {
-        if (!info.querySelector('.ts-order-button')) return;
-        event.preventDefault();
-        order.click();
-      });
-    }
-    bar.append(barPrice, mobileOrder);
     detail.closest('main').before(bar);
     document.body.classList.add('storefront-with-order-bar');
 
     function updatePrice() {
       const value = price?.textContent.trim() || info.querySelector('.catalog-quote-price')?.textContent.trim() || '';
       summaryPrice.textContent = value;
-      barPrice.textContent = value;
+      barPrice.textContent = price ? value : '';
     }
     updatePrice();
     if (price) {
@@ -250,14 +268,48 @@
     const dialog = gallery?.querySelector('.real-photo-dialog');
     if (!dialog || typeof dialog.showModal !== 'function') return;
     const image = dialog.querySelector('img');
-    let trigger;
-    gallery.querySelectorAll('.real-photo-card a').forEach(link => {
+    const photos = Array.from(gallery.querySelectorAll('.real-photo-card a'));
+    if (!photos.length) return;
+    const more = create('a', 'field-gallery-more', '製作実績をもっと見る ↗');
+    more.href = '/#works';
+    gallery.querySelector('.real-photos-grid').append(more);
+    const counter = create('span', 'field-image-title');
+    counter.setAttribute('aria-live', 'polite');
+    const back = create('button', 'field-prev', '‹');
+    const next = create('button', 'field-next', '›');
+    back.type = next.type = 'button';
+    back.setAttribute('aria-label', '前の写真');
+    next.setAttribute('aria-label', '次の写真');
+    dialog.querySelector('form').prepend(counter, back, next);
+    let trigger, index;
+    function show(i) {
+      index = (i + photos.length) % photos.length;
+      const photo = photos[index];
+      image.alt = photo.querySelector('img').alt;
+      image.src = photo.href;
+      counter.textContent = (index + 1) + ' / ' + photos.length + '　' + (photo.parentNode.querySelector('p')?.textContent.trim() || image.alt);
+    }
+    back.addEventListener('click', () => show(index - 1));
+    next.addEventListener('click', () => show(index + 1));
+    dialog.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') show(index + 1);
+      if (e.key === 'ArrowLeft') show(index - 1);
+    });
+    let x, y;
+    image.addEventListener('touchstart', e => {
+      x = e.touches[0].clientX;
+      y = e.touches[0].clientY;
+    }, {passive:true});
+    image.addEventListener('touchend', e => {
+      const dx = x - e.changedTouches[0].clientX;
+      if (Math.abs(dx) > Math.max(45, Math.abs(y - e.changedTouches[0].clientY)*1.5)) show(index + Math.sign(dx));
+    }, {passive:true});
+    photos.forEach((link, i) => {
       link.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         trigger = link;
-        image.alt = link.querySelector('img').alt;
-        image.src = link.href;
+        show(i);
         dialog.showModal();
       });
     });

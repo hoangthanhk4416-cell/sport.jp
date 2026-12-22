@@ -145,7 +145,7 @@ body :is(.commerce-panel, .seo-cart-panel, .contact-dialog) {
   min-height: 46px;
   padding: 9px 12px;
   background: white;
-  border: 1px solid #b7c9c3;
+  border: 1px solid #d4dfef;
   border-radius: 9px;
   color: var(--ts-ink);
   font-size: 16px;
@@ -198,7 +198,7 @@ body :is(.commerce-panel, .seo-cart-panel, .contact-dialog) {
   min-height: 42px;
   font-weight: 700;
   color: var(--ts-ink);
-  border: 1px solid #c4d3ce;
+  border: 1px solid #ced9e9;
   border-radius: 8px;
 }
 .option-panel .option-sizes .active {
@@ -217,7 +217,7 @@ body :is(.commerce-panel, .seo-cart-panel, .contact-dialog) {
 .contact-dialog .contact-option, .ts-support-panel .ts-support-links a {
   background: white;
   color: var(--ts-ink);
-  border: 1px solid #c4d3ce;
+  border: 1px solid #ced9e9;
   border-radius: 10px;
   font-size: 14px;
   display: flex;
@@ -295,7 +295,7 @@ body main:is(.login-page, .tracking-main) {
 main.tracking-main {
   --line: var(--ts-line);
   --ink: var(--ts-ink);
-  --soft: #e1f1e9;
+  --soft: #eff4fc;
 }
 main.tracking-main :is(.tracking-intro h1, .tracking-intro p, .privacy-note) {
   color: var(--ts-muted) !important;
@@ -303,7 +303,7 @@ main.tracking-main :is(.tracking-intro h1, .tracking-intro p, .privacy-note) {
 }
 main.tracking-main .tracking-intro h1 { color: var(--ts-ink) !important; }
 .tracking-main .tracking-icon, .login-panel .auth-note {
-  background: #e6f1ec;
+  background: #eff4fc;
   border-radius: 14px;
 }
 .tracking-main .tracking-icon {
@@ -320,7 +320,7 @@ main.tracking-main .tracking-intro h1 { color: var(--ts-ink) !important; }
   overflow-wrap: anywhere;
   background: white;
   border-radius: 16px;
-  box-shadow: 0 6px 24px rgb(16 37 33 / 4%);
+  box-shadow: 0 6px 24px rgb(11 24 52 / 4%);
 }
 .tracking-main :is(.order-head, .order-code) { flex-wrap: wrap; }
 .tracking-main .copy-code {
@@ -330,7 +330,7 @@ main.tracking-main .tracking-intro h1 { color: var(--ts-ink) !important; }
   background: white;
 }
 .tracking-main .order-summary { background: var(--ts-paper); }
-.tracking-main .order-notice { background: #eef8f6; border-color: #cce9e4; }
+.tracking-main .order-notice { background: #f5f7fb; border-color: #d4dfef; }
 .tracking-main .customer-notice { background: #fff8dd; border-color: #f1d77a; }
 .tracking-main .status-step { font-size: 12px; color: var(--ts-muted); }
 .tracking-main .status-step.current::before { background: var(--ts-lime); }
@@ -347,7 +347,7 @@ main.tracking-main .tracking-intro h1 { color: var(--ts-ink) !important; }
   border-top: 1px solid var(--ts-line);
 }
 .login-panel .social-login { border-radius: 10px; }
-.login-panel .social-login:is(.line, .naver) { color: #06291d; }
+.login-panel .social-login:is(.line, .naver) { color: #0b1834; }
 .login-panel .auth-note { border-radius: 9px; color: var(--ts-muted); }
 .login-panel .auth-status:empty { margin: 0; min-height: 0; }
 
@@ -377,7 +377,7 @@ body > .floating-tools :is(.cart, .order-lookup) {
   color: white;
   border-radius: 12px;
 }
-body > .floating-tools .cart-count { background: #c13538; }
+body > .floating-tools .cart-count { background: #c83323; }
 body > .floating-toast {
   color: white;
   background: var(--ts-ink);
@@ -392,7 +392,7 @@ body #tsSupportLauncher {
   margin: 0;
   padding: 0;
   font-size: 12px;
-  color: #e0eee8;
+  color: #eff4fc;
   text-underline-offset: 3px;
 }
 #tsSupportPanel .ts-support-body {
@@ -428,7 +428,7 @@ body #tsSupportLauncher {
   .option-sizes button:not(.active):hover, #tsSupportPanel .ts-support-question:hover,
   #tsSupportPanel .ts-support-links a:hover, .cart-panel .cart-order-actions :is(.instagram, .line):hover,
   #tsContactDock .ts-contact-option:hover, .contact-dialog .contact-option:hover {
-    background: #eff8f3;
+    background: #eff4fc;
     border-color: var(--ts-green);
   }
 }

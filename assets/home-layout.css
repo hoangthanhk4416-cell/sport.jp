@@ -1,11 +1,11 @@
 /* The shopping guide fits between the product lookbook and the virtual store. */
 .ts-home-main {
   font-family: var(--ts-font);
-  color: #15251e;
-  background: #faf9f5;
+  color: #0b1834;
+  background: #f4f6fa;
 }
 .ts-home-main [id] { scroll-margin-top: 8rem; }
-.ts-home-main :focus-visible { outline: 3px solid #006552; outline-offset: 4px; }
+.ts-home-main :focus-visible { outline: 3px solid #1743a6; outline-offset: 4px; }
 #app .ts-home-main .sport-catalog-head {
   display: flex;
   align-items: baseline;
@@ -14,7 +14,7 @@
   gap: .6rem 1.5rem;
 }
 .ts-all-products, .ts-services-head a {
-  color: #174f41;
+  color: #153873;
   font-size: .85rem;
   font-weight: 700;
   text-decoration: underline;
@@ -23,7 +23,7 @@
 .ts-home-main .ts-services {
   width: min(92vw, 1380px);
   margin: clamp(2.5rem, 5vw, 5rem) auto;
-  color: #132b21;
+  color: #0b1834;
 }
 .ts-services-head {
   display: flex;
@@ -40,9 +40,9 @@
   letter-spacing: -.045em;
 }
 .ts-services details {
-  border-top: 1px solid #ccd4cb;
+  border-top: 1px solid #ced9e9;
 }
-.ts-services details:last-child { border-bottom: 1px solid #ccd4cb; }
+.ts-services details:last-child { border-bottom: 1px solid #ced9e9; }
 .ts-services summary {
   display: flex;
   align-items: center;
@@ -57,13 +57,13 @@
 .ts-services summary::-webkit-details-marker { display: none; }
 .ts-services summary::after {
   content: "+";
-  color: #285243;
+  color: #153873;
   line-height: 1;
   font-size: 1.4rem;
   font-weight: 400;
 }
 .ts-services details[open] > summary::after { content: "−"; }
-.ts-services summary:hover { color: #006552; }
+.ts-services summary:hover { color: #1743a6; }
 .ts-services details > :not(summary) { margin-bottom: 1.5rem; }
 #app .ts-services .wrap { max-width: 100%; min-width: 0; }
 .ts-services #faq dl { max-width: 50rem; margin-top: 0; line-height: 1.8; }
@@ -88,7 +88,7 @@ body:has(.ts-home-main) > #tsSupportLauncher {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: #0b2b26;
+  background: #0b1834;
   color: var(--ts-lime);
   font: 600 12px/1 var(--ts-font);
   filter: none;
@@ -141,7 +141,7 @@ body:has(.ts-home-main) > #tsSupportLauncher:hover { color: white; }
     padding-right: calc(var(--ts-gutter) + 106px) !important;
   }
   @media (max-width: 900px) {
-    body:has(.ts-home-main) .head { background: #0b2b26 !important; }
+    body:has(.ts-home-main) .head { background: #0b1834 !important; }
     body:has(.ts-home-main) .head .top { min-height: 40px !important; }
     body:has(.ts-home-main):has(> #tsSupportLauncher) .head .top { margin-right: 122px !important; }
     body:has(.ts-home-main) > #tsSupportLauncher {
@@ -149,7 +149,7 @@ body:has(.ts-home-main) > #tsSupportLauncher:hover { color: white; }
       bottom: auto !important;
       right: 4px !important;
       height: 40px !important;
-      background: #0b2b26 !important;
+      background: #0b1834 !important;
       border-radius: 0 !important;
     }
     body:has(.ts-home-main) > #tsContactDock {

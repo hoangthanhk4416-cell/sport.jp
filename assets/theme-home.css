@@ -30,7 +30,7 @@
     mask-image: none;
     background: transparent !important;
   }
-  #app .head { background: #0b2b26 !important; }
+  #app .head { background: #0b1834 !important; }
   #app .top .top-track:not(.is-static) {
     white-space: nowrap !important;
     position: absolute !important;
@@ -61,7 +61,7 @@
   #app .hero {
     position: relative !important;
     overflow: hidden !important;
-    background: #082d28 !important;
+    background: #0b1834 !important;
     width: 100% !important; max-width: none !important;
     height: auto !important;
     margin: 0 !important; padding: 0 !important;
@@ -93,7 +93,7 @@
   #app .hero-slide::before {
     content: ""; position: absolute; inset: 0; z-index: 1;
     background:
-      linear-gradient(90deg,#061f1d 0%,#082d28 23%,#082d28f0 29%,#082d28a6 41%,#082d280b 58%,transparent 80%),
+      linear-gradient(90deg,#0b1834 0%,#0b1834 23%,#082d28f0 29%,#082d28a6 41%,#082d280b 58%,transparent 80%),
       linear-gradient(0deg,#00130f57,transparent 38%) !important;
   }
   #app .hero-copy {
@@ -146,7 +146,7 @@
   }
   #app .hero h1 span { color: var(--ts-lime) !important; }
   #app .hero p {
-    color: #eff9f4 !important;
+    color: #eff4fc !important;
     font: 550 clamp(13px,1.06vw,17px)/1.8 var(--ts-font) !important;
     letter-spacing: .01em !important;
     text-shadow: 0 1px 5px #00181175 !important;
@@ -238,7 +238,7 @@
       object-position: 50% 32% !important;
     }
     #app .hero-slide::before {
-      background: linear-gradient(0deg,#082d28 22%,#082d28e8 36%,#062b27a6 51%,transparent 76%) !important;
+      background: linear-gradient(0deg,#0b1834 22%,#082d28e8 36%,#062b27a6 51%,transparent 76%) !important;
     }
     #app .hero-copy { width: 100% !important; }
     #app .hero-kicker { font-size: 10px !important; margin-bottom: 10px !important; }
@@ -337,7 +337,7 @@
     border: 0 !important; border-radius: 0 !important;
     overflow-x: auto !important;
     scrollbar-width: thin;
-    scrollbar-color: #adc3ba transparent;
+    scrollbar-color: #ced9e9 transparent;
   }
   #app .sport-catalog-chip {
     display: flex !important; flex-direction: column !important;
@@ -355,8 +355,8 @@
   }
   #app .sport-catalog-chip:hover { border-color: var(--ts-green) !important; }
   #app .sport-catalog-chip[aria-current] {
-    background: #093e34 !important;
-    border-color: #093e34 !important;
+    background: #153873 !important;
+    border-color: #153873 !important;
     color: white !important;
   }
   #app .sport-catalog-chip > span:first-child {
@@ -391,7 +391,7 @@
   }
   #app :is(.sport-catalog-controls,.kit-controls,.car-nav) > button, #app .carousel-arrow-btn {
     display: inline-grid !important; place-items: center !important;
-    border: 1px solid #b0c5bc !important;
+    border: 1px solid #d4dfef !important;
     color: var(--ts-ink) !important;
     background: #fff !important;
     min-width: 42px !important; min-height: 42px !important;
@@ -449,7 +449,7 @@
     color: var(--ts-muted) !important; margin: 0 !important;
   }
   #app .star-combo-banner {
-    background: linear-gradient(120deg,#072922 42%,#0a493e) !important;
+    background: linear-gradient(120deg,#0b1834 42%,#153873) !important;
     color: white !important;
     padding: clamp(18px,3vw,44px) !important;
     border: 0 !important; border-radius: 16px !important;
@@ -463,7 +463,7 @@
   }
   #app .star-combo-img-wrap img { object-fit: contain !important; }
   #app .star-combo-img-label {
-    background: #09221ff0 !important; color: #fff !important;
+    background: #0b1834 !important; color: #fff !important;
     padding: 6px 2px !important; font: 750 clamp(10px,.87vw,13px)/1.5 var(--ts-font) !important;
   }
   #app .star-combo-plus { color: var(--ts-lime) !important; }
@@ -481,9 +481,9 @@
     margin: 0 0 14px !important; color: #fff !important;
     text-wrap: pretty;
   }
-  #app .star-combo-breakdown { color: #d7e7e2 !important; font-size: 14px !important; line-height: 1.8 !important; }
+  #app .star-combo-breakdown { color: #d4dfef !important; font-size: 14px !important; line-height: 1.8 !important; }
   #app .star-combo-pricing { align-items: center !important; gap: 6px 12px !important; }
-  #app .star-combo-pricing del { color: #c5d9d6 !important; }
+  #app .star-combo-pricing del { color: #d4dfef !important; }
   #app .star-combo-pricing strong { font-size: clamp(28px,2.5vw,36px) !important; color: white !important; }
   #app .star-combo-pricing .discount-chip {
     padding: 5px 10px !important;
@@ -494,7 +494,7 @@
     min-height: 46px !important; border-radius: 8px !important; padding: 10px 14px !important;
     font: 800 14px/1.5 var(--ts-font) !important;
     color: white !important; background: transparent !important;
-    text-decoration: none !important; border: 1px solid #bbdad2 !important;
+    text-decoration: none !important; border: 1px solid #d4dfef !important;
   }
   #app .star-combo-actions .line-btn {
     color: var(--ts-ink) !important; background: var(--ts-lime) !important; border-color: var(--ts-lime) !important;
@@ -508,7 +508,7 @@
   }
   #app .combo-carousel-track {
     gap: 16px !important;
-    scrollbar-color: #adc3ba transparent !important;
+    scrollbar-color: #ced9e9 transparent !important;
     padding-bottom: 12px !important;
   }
   #app .combo-card { flex-basis: clamp(184px,19vw,250px) !important; }
@@ -543,7 +543,7 @@
     background: none !important; text-shadow: none !important;
   }
   #app .shortcut .ico { margin-inline: auto !important; }
-  #app .shortcut:is(:hover,:focus-visible) { background: #e8f4ef !important; }
+  #app .shortcut:is(:hover,:focus-visible) { background: #eff4fc !important; }
   #app .shortcut .ico {
     filter: brightness(0) saturate(100%) invert(27%) sepia(43%) saturate(1037%) hue-rotate(118deg) brightness(90%) !important;
   }
@@ -551,7 +551,7 @@
   #app .tool { background: white !important; color: var(--ts-ink) !important; border-color: var(--ts-line) !important; }
   #app .tool.active { color: var(--ts-red) !important; }
   #app .teamkits {
-    background: #e4ece8 !important; border: 0 !important;
+    background: #f5f7fb !important; border: 0 !important;
     padding: clamp(36px,4vw,62px) 0 !important; margin: var(--section-gap) 0 0 !important;
   }
   #app .teamkits > .wrap { margin: 0 auto !important; }
@@ -588,7 +588,7 @@
     background: #082b26dc !important; color: #fff !important;
     text-shadow: none !important; border-radius: 6px; margin: 12px; padding: 5px 10px;
   }
-  #app .kit-dot { background-color: #849b92 !important; }
+  #app .kit-dot { background-color: #93a6c6 !important; }
   #app .kit-dot.active { background-color: var(--ts-green) !important; }
   #app .video-sec .video {
     aspect-ratio: 16/9 !important;

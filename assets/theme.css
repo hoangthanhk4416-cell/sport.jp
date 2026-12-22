@@ -1,19 +1,19 @@
 /* TEAMSPIRIT-JP | Shared storefront shell. The legacy templates contain
    unlayered !important day/night rules. Isolate their replacements here. */
 :root {
-  --ts-ink: #102521;
-  --ts-muted: #52665f;
-  --ts-green: #006552;
-  --ts-lime: #d5fa55;
-  --ts-line: #dce4e1;
-  --ts-paper: #f4f6f5;
-  --ts-red: #bc3038;
-  --ts-font: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+  --ts-ink: #0b1834;
+  --ts-muted: #485973;
+  --ts-green: #1743a6;
+  --ts-lime: #b4dbff;
+  --ts-line: #e0e5ef;
+  --ts-paper: #f4f6fa;
+  --ts-red: #c83323;
+  --ts-font: "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Yu Gothic UI", Meiryo, sans-serif;
   --ts-width: 1380px;
   --ts-gutter: max(4vw, (100vw - var(--ts-width)) / 2);
   --ts-mark: url("/assets/theme-mark.svg") center / contain no-repeat;
-  --ts-shadow: 0 12px 34px -18px rgb(16 37 33 / .25);
-  --ts-shadow-high: 0 18px 44px -18px rgb(16 37 33 / .35);
+  --ts-shadow: 0 12px 34px -18px rgb(11 24 52 / .25);
+  --ts-shadow-high: 0 18px 44px -18px rgb(11 24 52 / .35);
   --ts-ease: .2s ease;
 }
 @layer tsShell {
@@ -30,7 +30,7 @@
   }
   ::selection { background: var(--ts-lime); color: var(--ts-ink); }
   :is(a, button, summary, [tabindex]):focus-visible {
-    outline: 3px solid #159985 !important;
+    outline: 3px solid #1743a6 !important;
     outline-offset: 3px !important;
   }
   :is(header, .footer, .hero) :is(a, button) { cursor: pointer; }
@@ -57,7 +57,7 @@
   .head .top, .head .util, .full-head :is(.article-top, .full-util) {
     display: flex !important;
     align-items: center !important;
-    background: #0b2b26 !important;
+    background: #0b1834 !important;
     color: #fff !important;
     margin: 0 !important;
     height: auto !important;
@@ -87,7 +87,7 @@
   :is(.head .util,.full-util) > :is(a,button) {
     text-decoration: none !important;
     font: inherit !important;
-    color: #e7f3ee !important;
+    color: #eff4fc !important;
     padding: 6px 0 !important;
   }
   :is(.head .util,.full-util) > :is(a:first-child,a:hover,button:hover) {
@@ -225,7 +225,7 @@
     text-shadow: none !important;
   }
   .head :is(.search-results,.mobile-category-panel,.product-category-dropdown) :is(button,a):hover {
-    background: #e9f5ed !important;
+    background: #eff4fc !important;
     color: var(--ts-green) !important;
   }
   @media (max-width:900px) {
@@ -307,7 +307,7 @@
     padding: 0 !important;
     transition: border-color var(--ts-ease), box-shadow var(--ts-ease), transform var(--ts-ease) !important;
     &:is(:hover,:focus-within) {
-      border-color: #92afa7 !important;
+      border-color: #93a6c6 !important;
       box-shadow: var(--ts-shadow) !important;
     }
     & > a:not(.sport-catalog-order) {
@@ -376,8 +376,8 @@
     & :is(.sale, .discount-rate) { color: var(--ts-red) !important; font-size: 14px !important; }
     & :is(.card-pricing-badge,.combo-card-tag,.catalog-inquiry) {
       margin: 0 var(--inset) var(--inset) !important;
-      background: #edf6f2 !important;
-      color: #155947 !important;
+      background: #eff4fc !important;
+      color: #153873 !important;
       padding: 7px 8px !important;
       border: 0 !important;
       border-radius: 6px !important;
@@ -436,11 +436,11 @@
   }
 
   body > footer, .footer {
-    background: #092722 !important;
+    background: #0b1834 !important;
     border: 0 !important;
     border-top: 4px solid var(--ts-lime) !important;
     padding: clamp(32px,4vw,64px) var(--ts-gutter) 30px !important;
-    color: #d4e0db !important;
+    color: #e0e5ef !important;
     text-shadow: none !important;
     text-align: left !important;
     width: 100% !important;
@@ -463,33 +463,33 @@
   .footer :is(.foot-brand-title,.foot-links-title) { color: white !important; margin-bottom: 18px !important; }
   .footer .foot-brand-title::before { background: var(--ts-lime) !important; }
   :is(body > footer, .footer) :is(a,p,.info-label,.phone-text,.email-link,.sns-btn,.foot-info-item) {
-    color: #d4e0db !important;
+    color: #e0e5ef !important;
     text-shadow: none !important;
     font-size: 13px !important;
     line-height: 1.65 !important;
     text-decoration: none !important;
   }
-  .footer .sns-btn { background: transparent !important; border-color: #44675f !important; }
+  .footer .sns-btn { background: transparent !important; border-color: #526079 !important; }
   .footer .foot-policy-grid a::before { color: var(--ts-lime) !important; }
   :is(body > footer, .footer) a:hover { color: var(--ts-lime) !important; }
   .footer .foot-bottom {
-    border-top: 1px solid #31504a !important;
+    border-top: 1px solid #526079 !important;
     padding: 20px 0 0 !important;
     margin-top: 28px !important;
   }
-  .footer .foot-copyright { color: #b8cbc4 !important; font-size: 12px !important; }
+  .footer .foot-copyright { color: #d4dfef !important; font-size: 12px !important; }
   @media (max-width:800px) {
     .footer .foot-main-row { grid-template-columns: 1fr !important; gap: 26px !important; }
     .footer .foot-sns-row { flex-wrap: wrap !important; }
     .footer .foot-policy-grid { grid-template-columns: 1fr 1fr !important; gap: 10px 14px !important; }
     .footer .foot-policy-grid a { font-size: 12px !important; }
   }
-  body > .notice { background: #0b2b26 !important; color: #fff !important; }
+  body > .notice { background: #0b1834 !important; color: #fff !important; }
   .storefront-header .storefront-header-actions > a {
     color: var(--ts-ink) !important; border: 1px solid var(--ts-line) !important;
     border-radius: 50% !important;
   }
-  .storefront-header .storefront-header-actions > a:hover { color: var(--ts-green) !important; background: #ebf4ef !important; }
+  .storefront-header .storefront-header-actions > a:hover { color: var(--ts-green) !important; background: #eff4fc !important; }
   .ts-not-found { width: min(94%,560px); box-sizing: border-box; }
   .ts-not-found span { color: var(--ts-green); font-weight: 800; letter-spacing: .12em; }
   .ts-not-found h1 { font-size: clamp(22px,3vw,34px); }
