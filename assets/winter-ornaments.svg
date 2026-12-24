@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 190 206" width="380" height="412">
+  <defs>
+    <radialGradient id="apple" cx=".29" cy=".2" r=".84">
+      <stop stop-color="#fff1c2"/><stop offset=".14" stop-color="#ff9781"/><stop offset=".41" stop-color="#ff392a"/>
+      <stop offset=".74" stop-color="#cd0925"/><stop offset=".92" stop-color="#800c27"/><stop offset="1" stop-color="#e64e4f"/>
+    </radialGradient>
+    <radialGradient id="bell" cx=".32" cy=".23" r=".88">
+      <stop stop-color="#ffffe7"/><stop offset=".32" stop-color="#ffe7a2"/><stop offset=".61" stop-color="#e9ac38"/>
+      <stop offset=".85" stop-color="#ae580e"/><stop offset="1" stop-color="#ffeaa6"/>
+    </radialGradient>
+    <linearGradient id="silk">
+      <stop stop-color="#ca7926"/><stop offset=".4" stop-color="#fff2a0"/><stop offset=".8" stop-color="#e29831"/><stop offset="1" stop-color="#f7e096"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#fff" stop-opacity=".84"/><stop offset=".18" stop-color="#ffd673" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#ffdb7e" stop-opacity="0"/>
+    </radialGradient>
+    <g id="hook">
+      <circle cy="-8" r="3.5" stroke="#f9ce7a" stroke-width="1.5" fill="none"/>
+      <rect x="-6.5" y="-6" width="13" height="8" rx="1.7" fill="url(#silk)"/>
+    </g>
+    <g id="ice">
+      <path d="M0-20V20M-3-19L0-15L3-19M-6-14L0-9L6-14M-3 19L0 15L3 19M-6 14L0 9L6 14" fill="none" stroke="#fff9d8" stroke-width="1.7" stroke-linecap="round"/>
+    </g>
+    <g id="light">
+      <circle r="21" fill="url(#aura)"/><path fill="#fffce1" d="M0-13Q1-1 9 0Q1 1 0 13Q-1 1-9 0Q-1-1 0-13"/>
+    </g>
+    <path id="point" d="M0 0L0-24L5.5-7.5Z" fill="#fff3b9"/>
+    <g id="ray"><use xlink:href="#point"/><use xlink:href="#point" transform="scale(-1 1)" style="opacity:.46"/></g>
+    <style>
+      .shimmer { animation:pulse 2.4s ease-in-out alternate infinite }
+      .sway { animation:swing 4s ease-in-out alternate infinite }
+      @keyframes pulse { from {opacity:.42} to {opacity:1} }
+      @keyframes swing { from { transform:rotate(-1.9deg) } to { transform:rotate(2deg) } }
+    </style>
+  </defs>
+  <g class="sway" style="transform-origin:45px 0">
+    <path d="M45 0V81" stroke="#ffd782" stroke-width="1.2"/>
+    <circle cx="45" cy="25" r="3" fill="#fff3ac"/>
+    <circle cx="45" cy="36" r="1.7" fill="#ffee9b"/>
+    <use xlink:href="#hook" x="45" y="89"/>
+    <circle cx="45" cy="117" r="29" fill="url(#apple)" stroke="#f1b877"/>
+    <path d="M17 110Q51 127 72 107M17 122Q51 142 72 121" fill="none" stroke="#ffd899" stroke-dasharray="1.2 3.3"/>
+    <g transform="translate(45 119) scale(.9)"><use xlink:href="#ice"/><use xlink:href="#ice" transform="rotate(60)"/><use xlink:href="#ice" transform="rotate(120)"/></g>
+    <use xlink:href="#light" x="30" y="99" class="shimmer"/>
+  </g>
+  <g class="sway" style="transform-origin:100px 0;animation-delay:-3s">
+    <path d="M100 0V145" stroke="#ffd891"/>
+    <circle cx="100" cy="72" r="3.2" fill="url(#bell)"/>
+    <circle cx="100" cy="59" r="1.6" fill="#ffd891"/>
+    <use xlink:href="#light" x="100" y="104" class="shimmer" style="animation-delay:-1s"/>
+    <use xlink:href="#hook" transform="translate(100 148) scale(.7)"/>
+    <circle cx="100" cy="165" r="18" stroke="#ffe195" fill="url(#bell)"/>
+    <path d="M82 166Q100 183 118 166M83 159Q100 177 117 159" fill="none" stroke="#fff8c3" stroke-width="1.3"/>
+  </g>
+  <g class="sway" style="transform-origin:149px 0;animation-delay:-1.2s">
+    <path d="M149 0V61" stroke="#ffd891"/>
+    <g transform="translate(149 85)">
+      <circle r="41" fill="url(#aura)" class="shimmer"/>
+      <path d="M0-26L6-8L25-8L10 4L15 23L0 11L-15 23L-10 4L-25-8L-6-8Z" fill="url(#silk)" stroke="#ffdd94"/>
+      <use xlink:href="#ray"/><use xlink:href="#ray" transform="rotate(72)"/><use xlink:href="#ray" transform="rotate(144)"/><use xlink:href="#ray" transform="rotate(216)"/><use xlink:href="#ray" transform="rotate(288)"/>
+    </g>
+  </g>
+  <use xlink:href="#light" x="56" y="181" class="shimmer" style="animation-delay:-1.7s"/>
+  <use xlink:href="#light" transform="translate(143 135) scale(.6)"/>
+</svg>
