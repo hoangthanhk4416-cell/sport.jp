@@ -2,13 +2,11 @@
 (() => {
   'use strict';
   if (document.getElementById('ts-winter')) return;
-  const key = 'ts-winter-motion-v1';
+  // Start on every page, even if the previous version saved a pause.
+  // The pause control is local to this document, independent of audio.
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const light = navigator.connection?.saveData || navigator.deviceMemory <= 2;
-  let enabled = !reduced.matches && !navigator.connection?.saveData;
-  try {
-    if (localStorage.getItem(key) === 'off') enabled = false;
-  } catch { /* Storage is optional. */ }
+  let enabled = true;
 
   const root = document.createElement('div');
   root.id = 'ts-winter';
@@ -201,12 +199,13 @@
     size = Math.max(136, Math.min(304, width*(width<760 ? .42 : .205)));
     size = Math.min(size, height*.39);
     santa.style.width = (size*2)+'px';
-    const target = Math.round(Math.min(180, 30+pixels/10600)*(light ? .68 : 1));
+    const target = Math.round(Math.min(180, 36+pixels/9800)*(reduced.matches ? .38 : light ? .68 : 1));
     if (particles.length > target) particles.length = target;
     particles.forEach(p => { if (p.x > width+50 || p.y>height) Object.assign(p,seed(true)); });
     while (particles.length < target) particles.push(seed(true));
   }
   function drawWeather(seconds, dt) {
+    if (reduced.matches) dt *= .38;
     const breeze = Math.sin(seconds*.49)*13+6;
     for (let i=0; i<particles.length; i++) {
       const p = particles[i];
@@ -236,50 +235,63 @@
 
   // Place the flight through the open part of the banner. Elsewhere it crosses
   // the upper third of the viewport, clear of the fixed navigation and contact bar.
-  let time = 0, lastFrame = 0, lastPaint = 0, nextFlight = 0, flight, frame = 0;
+  let time = 0, lastFrame = 0, lastPaint = 0, flight, frame = 0;
   const trail = Array.from({length:38}, (_,i) => ({
     offset:i/38, size:2+Math.random()*3.8, spread:Math.random()-.5, star:i%5===0
   }));
-  function launch() {
+  function launch(direction = 1, first = true) {
     const hero = document.querySelector('.field-hero')?.getBoundingClientRect();
     const compact = width <= 760;
     const banner = hero && hero.top >= 0 && hero.top < height*.45;
-    const price = banner && !compact ? document.querySelector('.field-price strong')?.getBoundingClientRect() : null;
-    const from = price ? Math.max(.455, (price.right+42+size*.32)/width) : .455;
-    const start = banner ? (compact ? .06 : Math.min(.65,from)) : -.5*size/width;
+    const intro = banner && !compact ? document.querySelector('.field-cta')?.getBoundingClientRect() : null;
+    const safeX = intro ? Math.min(.76,(intro.right + size*.36)/width) : .46;
     const y = banner ? (compact ? hero.top + Math.min(width*.36,205) :
-      hero.top + hero.height*.735) : Math.min(height*.37, Math.max(178, height*.29));
+      hero.top + hero.height*.72) : Math.min(height*.37, Math.max(178, height*.29));
+    // Reverse just past the edge so the illustration never flips in view.
+    const edge = (banner ? .48 : .44) * size / width * (reduced.matches ? .75 : 1);
+    const leftEdge = banner && !compact ? edge*.45 : edge;
+    const start = first ? (banner && !compact ? Math.max(.46,safeX) : .085) :
+      -(direction > 0 ? leftEdge : edge);
+    const span = 1 + (direction > 0 ? edge : leftEdge) - start;
     flight = {
-      start, y, compact, banner, at:time,
-      duration: (1-start+size*.62/width)*(compact ? 6.6 : 10.8)
+      direction, first, start, span, y, compact, banner, safeX,
+      lower: intro ? (intro.bottom+hero.bottom)/2 : y,
+      at:time, duration:span*(compact ? 5.6 : 8.6)*(reduced.matches ? 1.8 : 1)
     };
     santa.hidden = false;
     santa.style.willChange = 'transform, opacity';
   }
   function glide(p) {
-    const {banner, compact, start, y} = flight;
-    const x = width*(start+(1-start+size*.62/width)*p);
-    const arc = banner && !compact ? -.25*p-.19*Math.sin(Math.PI*p) :
-      compact ? .105*Math.sin(tau*p) : -.29*Math.sin(tau*p);
-    const scale = (banner ? Math.min(1, .89+p*.74) : .88) + .035*Math.sin(p*tau);
-    return {x, y:y+size*(arc+.02*Math.sin(4*tau*p)), scale};
+    const {banner, compact, start, span, y, direction, safeX, lower} = flight;
+    const travel = start + span*p;
+    const u = direction > 0 ? travel : 1-travel;
+    const wave = Math.sin(tau*p);
+    let arc = compact ? .092*wave : -.24*wave;
+    let scale = (banner ? .94 : .86) + .035*wave;
+    if (banner && !compact) {
+      // Fly below the text and buttons, then climb on the photo side.
+      const blend = Math.max(0, Math.min(1, (safeX+.115-u)/.19));
+      const dip = blend*blend*(3-2*blend);
+      arc = (-.16-.175*Math.sin(Math.PI*p))*(1-dip) + dip*(lower-y)/size;
+      scale *= 1-.55*dip;
+    }
+    if (reduced.matches) scale *= .75;
+    return {x:width*u, y:y+size*(arc+.018*Math.sin(4*tau*p)), scale};
   }
   function drawFlight(tick) {
-    if (!flight && time>=nextFlight && santa.complete && santa.naturalWidth) launch();
+    if (!flight && santa.complete && santa.naturalWidth) launch();
     if (!flight) return;
-    const p = (time-flight.at) / flight.duration;
-    if (p>=1) {
-      flight = null;
-      nextFlight = time + 13;
-      santa.hidden = true;
-      santa.style.willChange = 'auto';
-      return;
+    let p = (time-flight.at) / flight.duration;
+    if (p >= 1) {
+      launch(-flight.direction, false);
+      p = 0;
     }
     const {x,y,scale} = glide(p);
-    const opacity = Math.min(1,p*13);
-    const angle = Math.sin(p*tau*1.65)*3.5-3.5;
+    const direction = flight.direction;
+    const opacity = flight.first ? Math.min(1,(time-flight.at)*3) : 1;
+    const angle = direction*(Math.sin(p*tau*1.65)*3.5-3.5);
     santa.style.opacity = opacity;
-    santa.style.transform = 'translate3d('+(x-size)+'px,'+(y-size*174/440)+'px,0) rotate('+angle+'deg) scale('+(scale/2)+')';
+    santa.style.transform = 'translate3d('+(x-size)+'px,'+(y-size*174/440)+'px,0) rotate('+angle+'deg) scale('+(direction*scale/2)+','+(scale/2)+')';
     if (!tick) return;
     // The sparkle tail follows the path the runners have just travelled.
     const unit = size*density;
@@ -288,7 +300,7 @@
       const old = p-age*1.15/flight.duration;
       if (old < 0) continue;
       const pos = glide(old);
-      const tx = pos.x*density - unit*pos.scale*.412;
+      const tx = pos.x*density - direction*unit*pos.scale*.412;
       const ty = pos.y*density + unit*(pos.scale*.18 + bit.spread*(.03+age*.24)+.05*age*age);
       const glow = .62+.38*Math.cos(6*time+bit.offset*28);
       const r = bit.size*density*(1-age*.5)*(bit.star ? 2.25 : 1)*(1+glow*.3);
@@ -341,7 +353,6 @@
       cancelAnimationFrame(frame);
       frame = lastFrame = lastPaint = 0;
       flight = null;
-      nextFlight = time + (enabled ? 3 : 0);
       canvas.hidden = santa.hidden = true;
       santa.style.opacity = '0';
       santa.style.willChange = 'auto';
@@ -349,11 +360,10 @@
   }
   button.addEventListener('click', () => {
     enabled = !enabled;
-    try { localStorage.setItem(key,enabled ? 'on' : 'off'); } catch { /* session only */ }
     refresh();
   });
-  reduced.addEventListener('change', e => {
-    if (e.matches) { enabled = false; refresh(); }
+  reduced.addEventListener?.('change', () => {
+    if (frame) resize();
   });
   let sync = 0;
   function schedule() {
@@ -369,7 +379,6 @@
       if (Math.abs(width-root.clientWidth)>100) {
         flight = null;
         santa.hidden = true;
-        nextFlight = time+.1;
       }
       resize();
     }
