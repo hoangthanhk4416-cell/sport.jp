@@ -1,4 +1,5 @@
-(() => {
+window.tsPageModules ||= {};
+window.tsPageModules['order-tracking'] = () => {
  "use strict";
 
  const config = window.TEAMSPIRIT_ORDER_CONFIG || {};
@@ -221,4 +222,5 @@
  input.value = initialOrderId;
  submitLookup();
  }
-})();
+};
+if (!document.currentScript?.hasAttribute('data-ts-load')) window.tsPageModules['order-tracking']();

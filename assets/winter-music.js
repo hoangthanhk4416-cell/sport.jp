@@ -14,7 +14,11 @@
     try { return JSON.parse(sessionStorage.getItem(key)) || {}; }
     catch { return {}; }
   };
-  const saved = read();
+  // A fresh external visit should not inherit an old paused tab. Within the
+  // current visit, keep intentional pauses through history and refreshes.
+  const fresh = performance.getEntriesByType('navigation')[0]?.type === 'navigate' &&
+    !document.referrer.startsWith(location.origin + '/');
+  const saved = fresh ? {} : read();
   let muted = saved.muted === true;
   let offset = Number(saved.position) || 0;
   let pending = false, leaving = false, ready = false;
@@ -41,6 +45,7 @@
     '@media(max-width:355px){body>header.storefront-header:has(#ts-music-toggle)>.brand{scale:.85;transform-origin:left center}}',
     '@media print{#ts-music-toggle{display:none!important}}'
   ].join('\n');
+  css.id = 'tsMusicStyles';
   document.head.append(css);
   function place() {
     if (player.error) return;
@@ -68,10 +73,11 @@
     ready = true;
   }
   player.addEventListener('loadedmetadata',seek);
-  player.addEventListener('playing',show);
+  player.addEventListener('playing',()=>{ player.autoplay = false; show(); });
   player.addEventListener('pause',show);
   player.addEventListener('error',()=>{ button.remove(); css.remove(); });
   button.addEventListener('click',()=>{
+    player.autoplay = false;
     muted = !player.paused || pending;
     if (muted) player.pause();
     else start();
@@ -80,10 +86,15 @@
   });
   const gesture = e => {
     if (!e.isTrusted || button.contains(e.target) || e.metaKey || e.altKey || e.ctrlKey) return;
-    if (e.type === 'keydown' && !['Enter',' '].includes(e.key)) return;
+    if (e.type === 'keydown' && (e.repeat || ['Escape','Shift','Meta','Alt','Control'].includes(e.key))) return;
     start();
   };
-  for (const name of ['pointerup','click','keydown']) document.addEventListener(name,gesture,true);
+  // Unlock on the first ordinary interaction when audible autoplay was denied.
+  // Never rely on a particular button or start again after the visitor muted it.
+  for (const name of ['pointerdown','pointerup','touchend','click','keydown']) {
+    document.addEventListener(name,gesture,{capture:true,passive:true});
+  }
+  window.addEventListener('ts:mounted',place);
   window.addEventListener('pagehide',()=>{
     leaving = true;
     save();
@@ -99,7 +110,10 @@
     start();
     show();
   });
-  document.addEventListener('visibilitychange',()=>{ if (document.hidden && !leaving) save(); });
+  document.addEventListener('visibilitychange',()=>{
+    if (document.hidden && !leaving) save();
+    else if (!document.hidden) start();
+  });
   // Start as soon as the async script arrives, without waiting for the page
   // or its photos. Only the controls need the finished header.
   if (document.readyState === 'loading') {
@@ -110,6 +124,7 @@
       document.addEventListener('DOMContentLoaded',place,{once:true});
     }
   }
+  player.autoplay = !muted;
   player.src = src;
   if (offset > 0) player.currentTime = offset;
   show();

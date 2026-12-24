@@ -1,5 +1,6 @@
 // Keep the product configurator and size deep links. Orders are discussed on LINE or Instagram.
-(() => {
+window.tsPageModules ||= {};
+window.tsPageModules['order-flow'] = () => {
  'use strict';
  function enhanceQuoteOptions(productInfo) {
   const options = productInfo.querySelector(".product-options");
@@ -39,4 +40,5 @@
  }
  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
  else init();
-})();
+};
+if (!document.currentScript?.hasAttribute('data-ts-load')) window.tsPageModules['order-flow']();

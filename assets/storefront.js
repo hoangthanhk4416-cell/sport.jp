@@ -1,4 +1,9 @@
-(() => {
+window.tsPageModules ||= {};
+window.tsPageModules['storefront'] = () => {
+  // Drop document and media-query listeners when the next view takes over.
+  const lifetime = new AbortController();
+  const {signal} = lifetime;
+  document.addEventListener('ts:leave', () => lifetime.abort(), {once:true});
   const mobile = matchMedia('(max-width: 900px)');
   const searchIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>';
 
@@ -37,13 +42,13 @@
     toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('click', event => {
       if (!header.contains(event.target)) setMenu(false);
-    });
+    }, {signal});
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
       setMenu(false);
       toggle.focus();
-    });
-    mobile.addEventListener('change', () => setMenu(false));
+    }, {signal});
+    mobile.addEventListener('change', () => setMenu(false), {signal});
   }
 
   function simplifyCards() {
@@ -97,7 +102,7 @@
     previous.addEventListener('click', () => move(-1));
     next.addEventListener('click', () => move(1));
     gallery.addEventListener('scroll', update, {passive: true});
-    mobile.addEventListener('change', update);
+    mobile.addEventListener('change', update, {signal});
     update();
   }
 
@@ -259,7 +264,9 @@
     }
     updatePrice();
     if (price) {
-      new MutationObserver(updatePrice).observe(price, {childList: true, characterData: true, subtree: true});
+      const observer = new MutationObserver(updatePrice);
+      observer.observe(price, {childList:true, characterData:true, subtree:true});
+      signal.addEventListener('abort', () => observer.disconnect(), {once:true});
     }
   }
 
@@ -323,4 +330,5 @@
   simplifyCards();
   enhanceProduct();
   enhanceRealPhotos();
-})();
+};
+if (!document.currentScript?.hasAttribute('data-ts-load')) window.tsPageModules['storefront']();

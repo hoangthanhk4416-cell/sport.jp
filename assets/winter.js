@@ -373,6 +373,7 @@
   for (const event of ['click','keydown','focusin','focusout','close','hashchange','pageshow']) {
     window.addEventListener(event,schedule,true);
   }
+  document.addEventListener('ts:mounted',refresh);
   document.addEventListener('visibilitychange',refresh);
   window.addEventListener('resize', () => {
     if (frame && (width!==root.clientWidth || height!==root.clientHeight)) {
