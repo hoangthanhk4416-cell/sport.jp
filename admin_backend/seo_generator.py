@@ -13,8 +13,9 @@ BRAND = "TEAMSPIRIT-JP"
 INSTAGRAM_URL = "https://www.instagram.com/teamspirit_jp/"
 SHIPPING_FEE_JPY = 600
 FREE_SHIPPING_THRESHOLD_JPY = 10000
-MIN_FULFILLMENT_DAYS = 3
-MAX_FULFILLMENT_DAYS = 9
+# The estimate on /shipping/ includes both preparation and domestic transit.
+MIN_DELIVERY_DAYS, MAX_DELIVERY_DAYS = 14, 21
+MIN_TRANSIT_DAYS, MAX_TRANSIT_DAYS = 1, 3
 ADULT_SIZE_OPTIONS = ["S", "M", "L", "XL", "2XL", "3XL", "4XL"]
 KIDS_SIZE_OPTIONS = ["キッズ 120", "キッズ 130", "キッズ 140", "キッズ 150", "キッズ 160"]
 DEFAULT_SIZE_OPTIONS = ADULT_SIZE_OPTIONS + KIDS_SIZE_OPTIONS
@@ -569,6 +570,45 @@ def real_photo_section(extra_html=""):
     </section>'''
 
 
+def merchant_policies():
+    """Return fresh Japanese shipping and returns data for each priced offer."""
+    return {
+        "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+                "@type": "MonetaryAmount",
+                "value": SHIPPING_FEE_JPY,
+                "currency": "JPY",
+            },
+            "shippingDestination": {
+                "@type": "DefinedRegion",
+                "addressCountry": "JP",
+            },
+            "deliveryTime": {
+                "@type": "ShippingDeliveryTime",
+                "handlingTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": MIN_DELIVERY_DAYS - MIN_TRANSIT_DAYS,
+                    "maxValue": MAX_DELIVERY_DAYS - MAX_TRANSIT_DAYS,
+                    "unitCode": "DAY",
+                },
+                "transitTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": MIN_TRANSIT_DAYS,
+                    "maxValue": MAX_TRANSIT_DAYS,
+                    "unitCode": "DAY",
+                },
+            },
+        },
+        "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "JP",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+            "merchantReturnLink": SITE_URL + "/returns/",
+        },
+    }
+
+
 def volleyball_product_page(product, site):
     slug = slugify(product.get("id"))
     path = f"/products/{slug}/"
@@ -595,7 +635,7 @@ def volleyball_product_page(product, site):
 <section class="product-info"><p class="eyebrow">TEAMSPIRIT VOLLEYBALL COLLECTION</p><h1>{escape(name)}</h1><p class="lead">{escape(description)}</p><div class="product-price"><del>{escape(old_price)}</del> <strong>{escape(price)}</strong> <span>{discount}% OFF</span></div><p>セット内容：バレーボールシャツ・ショーツ。サイズやチーム名・背番号などのカスタム内容はご注文前にご相談ください。</p><a class="button" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener">サイズ・団体注文をLINEで相談</a></section></article>
 <section class="volleyball-details" aria-labelledby="vb-details-title"><h2 id="vb-details-title">価格・セット内容・サイズ</h2><div class="vb-price-row"><div class="vb-price-label">上下セット（バレーボールシャツ＋ショーツ）<small>表示価格は上下セットの価格です。チーム名・背番号などのご希望はご注文前にご相談ください。</small></div><div class="vb-price"><del>{escape(old_price)}</del><strong>{escape(price)}</strong><em>{discount}% OFF</em></div></div>
 <h3 style="margin-top:22px">シャツのサイズ表（製品実寸）</h3><div class="vb-size-table-wrap"><table class="vb-size-table"><thead><tr><th scope="col">サイズ</th>{sizes}</tr></thead><tbody><tr><th scope="row">着丈（cm）</th>{cells("length")}</tr><tr><th scope="row">身幅（cm）</th>{cells("chest")}</tr><tr><th scope="row">身長目安（cm）</th>{cells("height")}</tr></tbody></table></div>
-<p class="vb-size-note">サイズ表はシャツの実寸です。測定方法により1〜2cm程度の誤差が生じる場合があります。ショーツのサイズ、単品価格、サイズ選びについてはご注文前にお問い合わせください。</p><p class="vb-price-note">セット内容：シャツ・ショーツ。デザイン、チーム名・背番号の追加方法、納期はご注文内容に合わせてご案内します。</p><div class="vb-order-cta"><a class="vb-line" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener">LINEでサイズ・注文を相談</a><a class="vb-contact" href="/contact/">お問い合わせフォーム</a></div></section>
+<p class="vb-size-note">サイズ表はシャツの実寸です。測定方法により1〜2cm程度の誤差が生じる場合があります。ショーツのサイズ、単品価格、サイズ選びについてはご注文前にお問い合わせください。</p><p class="vb-price-note">セット内容：シャツ・ショーツ。デザイン、チーム名・背番号の追加方法、納期はご注文内容に合わせてご案内します。</p><p class="vb-price-note">デザイン確定・ご入金確認後、通常約{MIN_DELIVERY_DAYS}〜{MAX_DELIVERY_DAYS}日でお届けします。<a href="/shipping/">送料・配送について</a></p><div class="vb-order-cta"><a class="vb-line" href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener">LINEでサイズ・注文を相談</a><a class="vb-contact" href="/contact/">お問い合わせフォーム</a></div></section>
 <section class="product-description"><h2>{escape(name)}について</h2><p>{escape(description)}</p><h2>カスタムバレーボールウェア</h2><p>サイズ、チーム名、背番号、カラーのご希望を伺い、注文内容と納期をご案内します。サイズ表はシャツの実寸です。ショーツの寸法や単品価格は事前にお問い合わせください。</p></section>'''
     schema = {
         "@context": "https://schema.org",
@@ -609,6 +649,7 @@ def volleyball_product_page(product, site):
         "offers": {
             "@type": "Offer", "url": SITE_URL + path, "priceCurrency": "JPY",
             "price": price_number(price), "availability": "https://schema.org/InStock",
+            **merchant_policies(),
             "itemCondition": "https://schema.org/NewCondition",
         },
     }
@@ -989,39 +1030,7 @@ if(sizeCard){
             "name": BRAND,
             "url": SITE_URL + "/"
         },
-        "shippingDetails": {
-            "@type": "OfferShippingDetails",
-            "shippingRate": {
-                "@type": "MonetaryAmount",
-                "value": SHIPPING_FEE_JPY,
-                "currency": "JPY",
-            },
-            "shippingDestination": {
-                "@type": "DefinedRegion",
-                "addressCountry": "JP",
-            },
-            "deliveryTime": {
-                "@type": "ShippingDeliveryTime",
-                "handlingTime": {
-                    "@type": "QuantitativeValue",
-                    "minValue": MIN_FULFILLMENT_DAYS,
-                    "maxValue": MAX_FULFILLMENT_DAYS,
-                    "unitCode": "DAY",
-                },
-                "transitTime": {
-                    "@type": "QuantitativeValue",
-                    "minValue": 1,
-                    "maxValue": 3,
-                    "unitCode": "DAY",
-                },
-            },
-        },
-        "hasMerchantReturnPolicy": {
-            "@type": "MerchantReturnPolicy",
-            "applicableCountry": "JP",
-            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
-            "merchantReturnLink": SITE_URL + "/returns/",
-        },
+        **merchant_policies(),
     }
     
     product_schema = {
@@ -1214,7 +1223,7 @@ def collection_page(slug, products, site):
 BUSINESS_PAGES = {
     "about": ("私たちについて", "カスタムサッカーユニフォームと団体チームウェアを製作するTEAMSPIRIT-JPをご紹介します。", "TEAMSPIRIT-JPは、チームの個性をユニフォームに表現するカスタムスポーツウェアショップです。デザイン相談からロゴ・背番号の配置、製作案内までサポートします。"),
     "contact": ("お問い合わせ", "LINEまたはInstagramからカスタムユニフォーム製作をご相談ください。", "商品名、予定数量、希望カラー、チームロゴ、希望納期をご用意いただくとスムーズにご案内できます。下記の公式相談窓口をご利用ください。"),
-    "shipping": ("配送について", "カスタム製作商品の送料、製作期間、配送手順をご案内します。", "送料は全国一律600円、10,000円以上のご注文で送料無料です。デザイン確定後に製作を開始し、製作・処理・配送を含む目安は約14〜21日です。"),
+    "shipping": ("配送について", "カスタム製作商品の送料、製作期間、配送手順をご案内します。", f"送料は全国一律600円、10,000円以上のご注文で送料無料です。デザイン確定後に製作を開始し、製作・処理・配送を含む目安は約{MIN_DELIVERY_DAYS}〜{MAX_DELIVERY_DAYS}日です。"),
     "returns": ("返品・交換について", "カスタム製作商品の返品、交換、キャンセル条件をご確認ください。", "ロゴ、氏名、背番号などを個別に製作するため、製作開始後のお客様都合によるキャンセルや交換は制限される場合があります。誤配送や製作不良は、受取後すぐに写真と注文情報をお送りください。"),
     "privacy": ("プライバシーポリシー", "注文フォームでお預かりする情報とGoogleカスタマーレビューの利用についてご案内します。", "このサイトではカートとお気に入り商品をブラウザに保存する場合があります。注文フォームで入力された氏名、電話番号、配送先住所、注文内容は、注文受付、内容確認、製作・配送の連絡に使用します。メールアドレスは Google カスタマーレビューのアンケート案内に使用します。注文後、アンケート案内を表示するため、注文番号、メールアドレス、配送先国、配送予定日を Google に送信します。アンケートへの参加は任意です。Google のプライバシーポリシーが適用されます。アンケートへの参加は任意で、Google のプライバシーポリシーが適用されます。"),
     "tokushoho": ("特定商取引法に基づく表記", "特定商取引に関する法律に基づく事業者情報、販売価格、支払方法、配送期間および返品ポリシーを開示しています。", "TEAMSPIRIT-JPは特定商取引法を遵守し、透明性の高いサービスを提供しています。オーダーメイド製作のため、デザイン確定後のキャンセルは制限されます。不良品は到着後7日以内に無償交換いたします。"),
