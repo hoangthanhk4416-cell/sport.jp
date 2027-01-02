@@ -16,7 +16,7 @@
   const meta = 'meta[name="description"],meta[name="keywords"],meta[name="robots"],' +
     'meta[name^="twitter:"],meta[property^="og:"],meta[property^="product:"],' +
     'link[rel="canonical"],link[rel="alternate"],script[type="application/ld+json"]';
-  const shell = 'script,noscript,style,iframe,#ts-season-audio,#ts-winter,#ts-music-toggle,' +
+  const shell = 'script,noscript,style,iframe,#ts-season-audio,#ts-winter,#ts-ny-banner,#ts-music-toggle,' +
     '#tsSupportLauncher,#tsSupportPanel,#tsContactDock';
   const modules = ['storefront','order-flow','product-fabric-notice','order-tracking'];
   const libraries = ['order-config','uniform-size-chart','sport-catalog','field','home-products','home-store'];
