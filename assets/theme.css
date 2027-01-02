@@ -515,3 +515,5 @@
     #tsContactDock #tsContactPopover { right: 0 !important; bottom: calc(100% + 12px) !important; }
   }
 }
+
+@layer tsShell { #app .head > .top,#app .head > .util,.full-head > .article-top,.full-head > .full-util{display:none!important} }

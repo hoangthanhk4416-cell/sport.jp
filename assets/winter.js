@@ -7,15 +7,16 @@
   root.id = 'ts-winter';
   const style = document.createElement('style');
   style.textContent = `
+    @layer tsShell { #app .head > .top,#app .head > .util,.full-head > .article-top,.full-head > .full-util{display:none!important} }
     #ts-ny-banner{position:relative;z-index:20;overflow:hidden;background:#101c36;color:#fff3d5;border-bottom:1px solid #bc9658;font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.04em}
-    #ts-ny-banner .ny-track{display:flex;width:max-content;animation:tsNyMarquee 24s linear infinite}
+    #ts-ny-banner .ny-track{display:flex;width:max-content;animation:tsNyMarquee 18s linear infinite!important}
     #ts-ny-banner .ny-group{display:flex;flex:none;min-width:100vw;box-sizing:border-box;align-items:center;justify-content:space-around;gap:22px;padding:9px 22px;white-space:nowrap}
     #ts-ny-banner a{color:#ffe2a2;text-decoration:underline;text-underline-offset:3px}
     #ts-ny-banner:focus-within .ny-track{animation-play-state:paused}
     @keyframes tsNyMarquee{to{transform:translateX(-50%)}}
     #ts-winter{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
     #ts-winter canvas{width:100%;height:100%;display:block}
-    @media(prefers-reduced-motion:reduce){#ts-ny-banner .ny-track{animation:none}#ts-ny-banner{overflow:auto}#ts-winter{display:none}}
+    @media(prefers-reduced-motion:reduce){#ts-ny-banner .ny-track{animation:none!important}#ts-ny-banner{overflow:auto}#ts-winter{display:none}}
     @media print{#ts-ny-banner,#ts-winter{display:none}}
   `;
   document.head.append(style);
