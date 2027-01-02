@@ -899,7 +899,6 @@ body main .customer-review-card .review-body-text { margin:0; line-height:1.9; c
 body main .customer-review-card > div:last-child { margin-top:auto; gap:5px; flex-wrap:wrap }
 body main .customer-review-card .customer-review-header { margin:0; gap:10px }
 @media(max-width:900px) {
-  body.storefront-with-order-bar #tsContactDock { display:none!important }
   body.storefront-with-order-bar .storefront-product-summary { background:#fff; border-left:3px solid #1743a6 }
   body.storefront-with-order-bar .storefront-order-bar .storefront-bar-price { text-align:center }
 }
