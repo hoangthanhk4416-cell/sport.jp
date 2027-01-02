@@ -8,15 +8,9 @@
   const style = document.createElement('style');
   style.textContent = `
     @layer tsShell { #app .head > .top,#app .head > .util,.full-head > .article-top,.full-head > .full-util{display:none!important} }
-    #ts-ny-banner{position:relative;z-index:20;overflow:hidden;background:#101c36;color:#fff3d5;border-bottom:1px solid #bc9658;font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.04em}
-    #ts-ny-banner .ny-track{display:flex;width:max-content;animation:tsNyMarquee 18s linear infinite!important}
-    #ts-ny-banner .ny-group{display:flex;flex:none;min-width:100vw;box-sizing:border-box;align-items:center;justify-content:space-around;gap:22px;padding:9px 22px;white-space:nowrap}
-    #ts-ny-banner a{color:#ffe2a2;text-decoration:underline;text-underline-offset:3px}
-    #ts-ny-banner:focus-within .ny-track{animation-play-state:paused}
-    @keyframes tsNyMarquee{to{transform:translateX(-50%)}}
     #ts-winter{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
     #ts-winter canvas{width:100%;height:100%;display:block}
-    @media(prefers-reduced-motion:reduce){#ts-ny-banner .ny-track{animation:none!important}#ts-ny-banner{overflow:auto}#ts-winter{display:none}}
+    @media(prefers-reduced-motion:reduce){#ts-winter{display:none}}
     @media print{#ts-ny-banner,#ts-winter{display:none}}
   `;
   document.head.append(style);
@@ -27,17 +21,58 @@
   banner.style.cssText='all:initial!important;display:block!important;position:sticky!important;top:0!important;width:100%!important;max-width:100%!important;height:34px!important;overflow:hidden!important;z-index:2147483000!important;background:#101c36!important;';
   const shadow=banner.attachShadow({mode:'open'});
   const message='🎍 謹賀新年！チームユニフォームのご注文が新春15％OFF。2027年1月15日まで。お見積もりは <a href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener">LINE</a> または <a href="https://www.instagram.com/teamspirit_jp/" target="_blank" rel="noopener">Instagram</a> へ。　✦　';
-  shadow.innerHTML='<style>:host{box-sizing:border-box} .track{display:flex;width:max-content;height:34px;align-items:center;animation:scroll 24s linear infinite;will-change:transform} .group{display:block;flex:none;white-space:nowrap;color:#fff0cc;font:600 13px/34px system-ui,sans-serif;letter-spacing:.03em} a{color:#ffdb8c;text-decoration:underline} @keyframes scroll{to{transform:translateX(-50%)}} .track:focus-within{animation-play-state:paused} @media(prefers-reduced-motion:reduce){.track{animation:none;will-change:auto} :host{overflow:auto!important}}</style><div class="track"></div>';
-  const track=shadow.querySelector('.track');
-  function fill(){
-    const group=document.createElement('div');
-    group.className='group';
-    group.innerHTML=message;
+  shadow.innerHTML = `
+    <style>
+      .track {
+        display: flex;
+        width: max-content;
+        height: 34px;
+        align-items: center;
+        animation: marquee var(--duration, 18s) linear infinite;
+      }
+      .group {
+        flex: none;
+        white-space: nowrap;
+        color: #fff0cc;
+        font: 600 13px/1.4 system-ui, sans-serif;
+        letter-spacing: .03em;
+      }
+      a { color: #ffdb8c; text-underline-offset: 2px; }
+      button {
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 34px;
+        border: 0;
+        background: #101c36;
+        color: #ffe2a2;
+        cursor: pointer;
+      }
+      @keyframes marquee { to { transform: translateX(-50%); } }
+      .track.paused, .track:has(a:focus-visible) { animation-play-state: paused; }
+      @media (hover:hover) { .track:has(a:hover) { animation-play-state: paused; } }
+    </style>
+    <div class="track"></div>
+    <button type="button" aria-label="お知らせを一時停止">Ⅱ</button>`;
+  const track = shadow.querySelector('.track');
+  const pause = shadow.querySelector('button');
+  pause.addEventListener('click', () => {
+    const paused = track.classList.toggle('paused');
+    pause.textContent = paused ? '▶' : 'Ⅱ';
+    pause.setAttribute('aria-label', paused ? 'お知らせを再生' : 'お知らせを一時停止');
+  });
+  function fill() {
+    const group = document.createElement('div');
+    group.className = 'group';
+    group.innerHTML = message;
     track.replaceChildren(group);
-    while(group.getBoundingClientRect().width < innerWidth && group.children.length < 200 && group.getBoundingClientRect().width > 0) group.insertAdjacentHTML('beforeend',message);
-    const copy=group.cloneNode(true);
-    copy.setAttribute('aria-hidden','true');
-    copy.querySelectorAll('a').forEach(a=>a.tabIndex=-1);
+    const width = group.getBoundingClientRect().width;
+    if (!width) return;
+    const repeats = Math.ceil(innerWidth / width);
+    for (let i = 1; i < repeats; i++) group.insertAdjacentHTML('beforeend', message);
+    track.style.setProperty('--duration', (width * repeats / 60) + 's');
+    const copy = group.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('a').forEach(a => a.tabIndex = -1);
     track.append(copy);
   }
   const canvas=root.querySelector('canvas'), ctx=canvas.getContext('2d');

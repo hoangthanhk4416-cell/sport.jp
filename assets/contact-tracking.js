@@ -42,7 +42,9 @@
 
   function trackLink(event) {
     if (event.button !== (event.type === "auxclick" ? 1 : 0)) return;
-    const link = event.target.closest?.("a[href]");
+    // The campaign banner uses a shadow root. At document level its host is the target.
+    const origin = event.composedPath?.()[0] || event.target;
+    const link = origin.closest?.("a[href]");
     if (link && !link.hasAttribute("download")) track(event, link.href);
   }
 
