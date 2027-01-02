@@ -21,12 +21,25 @@
   `;
   document.head.append(style);
   root.innerHTML = '<canvas aria-hidden="true"></canvas>';
-  const banner = document.createElement('aside');
+  const banner = document.createElement('div');
   banner.id='ts-ny-banner';
   banner.lang='ja';
-  banner.setAttribute('aria-label','新年キャンペーン');
-  const message='<span>🎍 謹賀新年</span><strong>チームユニフォームのご注文が新春15%OFF</strong><span>2027年1月15日まで</span><span>お見積もりは <a href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener">LINE</a> または <a href="https://www.instagram.com/teamspirit_jp/" target="_blank" rel="noopener">Instagram</a> へ</span><span>✦</span>';
-  banner.innerHTML='<div class="ny-track"><div class="ny-group">'+message+'</div><div class="ny-group" aria-hidden="true" inert>'+message+'</div></div>';
+  banner.style.cssText='all:initial!important;display:block!important;position:sticky!important;top:0!important;width:100%!important;max-width:100%!important;height:34px!important;overflow:hidden!important;z-index:2147483000!important;background:#101c36!important;';
+  const shadow=banner.attachShadow({mode:'open'});
+  const message='🎍 謹賀新年！チームユニフォームのご注文が新春15％OFF。2027年1月15日まで。お見積もりは <a href="https://lin.ee/qE1TJJ5" target="_blank" rel="noopener">LINE</a> または <a href="https://www.instagram.com/teamspirit_jp/" target="_blank" rel="noopener">Instagram</a> へ。　✦　';
+  shadow.innerHTML='<style>:host{box-sizing:border-box} .track{display:flex;width:max-content;height:34px;align-items:center;animation:scroll 24s linear infinite;will-change:transform} .group{display:block;flex:none;white-space:nowrap;color:#fff0cc;font:600 13px/34px system-ui,sans-serif;letter-spacing:.03em} a{color:#ffdb8c;text-decoration:underline} @keyframes scroll{to{transform:translateX(-50%)}} .track:focus-within{animation-play-state:paused} @media(prefers-reduced-motion:reduce){.track{animation:none;will-change:auto} :host{overflow:auto!important}}</style><div class="track"></div>';
+  const track=shadow.querySelector('.track');
+  function fill(){
+    const group=document.createElement('div');
+    group.className='group';
+    group.innerHTML=message;
+    track.replaceChildren(group);
+    while(group.getBoundingClientRect().width < innerWidth && group.children.length < 200 && group.getBoundingClientRect().width > 0) group.insertAdjacentHTML('beforeend',message);
+    const copy=group.cloneNode(true);
+    copy.setAttribute('aria-hidden','true');
+    copy.querySelectorAll('a').forEach(a=>a.tabIndex=-1);
+    track.append(copy);
+  }
   const canvas=root.querySelector('canvas'), ctx=canvas.getContext('2d');
   let w=0,h=0,frame=0,last=0,next=0;
   const bursts=[], colors=['#ffc96b','#ff687b','#fff2c0','#8ee1ff'];
@@ -70,9 +83,9 @@
     if(!banner.isConnected)document.body.prepend(banner);
     if(!root.isConnected)document.body.append(root);
   }
-  function init(){mount();resize();sync();}
+  function init(){mount();fill();resize();sync();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-  window.addEventListener('resize',resize,{passive:true});
+  window.addEventListener('resize',()=>{resize();fill();},{passive:true});
   document.addEventListener('visibilitychange',sync);
   reduced.addEventListener('change',sync);
   window.addEventListener('ts:mounted',mount);
