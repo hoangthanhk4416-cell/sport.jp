@@ -8,10 +8,10 @@
   const style = document.createElement('style');
   style.textContent = `
     #ts-ny-banner{position:relative;z-index:20;overflow:hidden;background:#101c36;color:#fff3d5;border-bottom:1px solid #bc9658;font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.04em}
-    #ts-ny-banner .ny-track{display:flex;width:max-content;animation:tsNyMarquee 32s linear infinite}
-    #ts-ny-banner .ny-group{display:flex;align-items:center;gap:22px;padding:9px 22px;white-space:nowrap}
+    #ts-ny-banner .ny-track{display:flex;width:max-content;animation:tsNyMarquee 24s linear infinite}
+    #ts-ny-banner .ny-group{display:flex;flex:none;min-width:100vw;box-sizing:border-box;align-items:center;justify-content:space-around;gap:22px;padding:9px 22px;white-space:nowrap}
     #ts-ny-banner a{color:#ffe2a2;text-decoration:underline;text-underline-offset:3px}
-    #ts-ny-banner:hover .ny-track,#ts-ny-banner:focus-within .ny-track{animation-play-state:paused}
+    #ts-ny-banner:focus-within .ny-track{animation-play-state:paused}
     @keyframes tsNyMarquee{to{transform:translateX(-50%)}}
     #ts-winter{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
     #ts-winter canvas{width:100%;height:100%;display:block}
